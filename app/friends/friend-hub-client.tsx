@@ -1642,7 +1642,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     📅 pick a date
                     <input type="datetime-local" value={newAct.happens_at} onChange={(e) => setNewAct({ ...newAct, happens_at: e.target.value })}
                       min={localDT(new Date())} max={localDT(new Date(Date.now() + 60 * 24 * 3600 * 1000))}
-                      style={{ flex: 1, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.3rem 0.5rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                      style={{ flex: 1, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.3rem 0.5rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   </div>
                   {newAct.happens_at && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.82rem', color: LINE_DEEP }}>✓ {friendlyWhen(newAct.happens_at)}</div>}
                 </div>
@@ -1666,9 +1666,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 </div>
                 <div className={s.wizLabel}>age range (optional)</div>
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMin} onChange={(e) => setNewAct({ ...newAct, audMin: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMin} onChange={(e) => setNewAct({ ...newAct, audMin: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   <span style={{ color: 'var(--h-text-dim)' }}>–</span>
-                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMax} onChange={(e) => setNewAct({ ...newAct, audMax: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMax} onChange={(e) => setNewAct({ ...newAct, audMax: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                 </div>
                 {newAct.audGenders.length > 0 && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.75rem', color: 'var(--h-text-dim)', marginTop: '0.7rem' }}>a same-gender plan stays {newAct.audGenders.includes('f') ? 'women' : newAct.audGenders.includes('m') ? 'men' : 'group'}-run — you can only open it to a group you’re part of.</div>}
                 <div className={s.stepFooter}>{back(2)}<button onClick={() => setComposerStep(4)} className={s.navBtn}>next →</button></div>
@@ -1681,11 +1681,11 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                   <button onClick={() => { setNewAct((s) => ({ ...s, area: '', location: '' })); setComposerStep(5); }} style={opt(false)}>📍 My area{myArea ? ` (${myArea})` : ''}</button>
                   <div style={{ ...opt(false) }}>
                     <div style={{ marginBottom: '0.4rem' }}>🗺 Pick a neighborhood</div>
-                    <select value={newAct.area} onChange={(e) => setNewAct({ ...newAct, area: e.target.value })} style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }}>
+                    <select value={newAct.area} onChange={(e) => setNewAct({ ...newAct, area: e.target.value })} style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }}>
                       <option value="">— choose —</option>
                       {NEIGHBORHOODS.map((n) => <option key={n} value={n}>{n}</option>)}
                     </select>
-                    <input type="text" value={newAct.location} onChange={(e) => setNewAct({ ...newAct, location: e.target.value })} maxLength={120} placeholder="exact spot? (e.g. Tatte, Charles River loop)" style={{ width: '100%', marginTop: '0.4rem', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem 0.55rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                    <input type="text" value={newAct.location} onChange={(e) => setNewAct({ ...newAct, location: e.target.value })} maxLength={120} placeholder="exact spot? (e.g. Tatte, Charles River loop)" style={{ width: '100%', marginTop: '0.4rem', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem 0.55rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   </div>
                   <button onClick={() => { setNewAct((s) => ({ ...s, area: '', location: '' })); setComposerStep(5); }} style={opt(false)}>🤷 Decide later</button>
                 </div>
@@ -1699,12 +1699,12 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                   placeholder={isPost ? `what's on your mind, ${firstName.toLowerCase()}?` : (WHAT_CARDS.find((c) => c.category === newAct.category)?.ph || 'what’s the move?')}
                   style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 12, padding: '0.75rem 1rem', fontSize: '1rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                 {!isPost && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.8rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>
-                    👥 cap <input type="number" min={2} max={10} placeholder="4" value={newAct.capacity} onChange={(e) => setNewAct({ ...newAct, capacity: e.target.value })} style={{ width: 70, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.35rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} /> <span>people including you (default 4)</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.8rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>
+                    👥 cap <input type="number" min={2} max={10} placeholder="4" value={newAct.capacity} onChange={(e) => setNewAct({ ...newAct, capacity: e.target.value })} style={{ width: 70, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.35rem', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} /> <span>people including you (default 4)</span>
                   </div>
                 )}
                 {!isPost && (
-                  <div style={{ marginTop: '1rem', padding: '0.7rem 0.85rem', background: 'var(--h-surface-2)', borderRadius: 10, fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
+                  <div style={{ marginTop: '1rem', padding: '0.7rem 0.85rem', background: 'var(--h-surface-2)', borderRadius: 10, fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
                     {newAct.happens_at ? `🕒 ${friendlyWhen(newAct.happens_at)}` : '🕒 anytime'} · {newAct.audGenders.length ? `👥 ${newAct.audGenders.includes('f') ? 'women' : newAct.audGenders.includes('m') ? 'men' : newAct.audGenders[0]} only` : '👥 everyone'}{newAct.datingFriendly ? ' · 💘 dating-friendly' : ''} · 📍 {newAct.location || newAct.area || 'TBD'}
                   </div>
                 )}
@@ -2109,7 +2109,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                             return (
                               <div key={mm.id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
                                 {sender?.photo_url ? <img src={sender.photo_url} alt="" style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, objectFit: 'cover' }} /> : <div style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, background: 'var(--h-surface-3)' }} />}
-                                <div><span style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
+                                <div><span style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
                                   <div style={{ background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, borderRadius: 12, padding: '0.45rem 0.75rem', fontSize: '0.9rem', maxWidth: 520 }}>{mm.body}</div>
                                   {sender && !sender.isMe && <FriendReportButton reportedId={mm.sender_id} contextType="circle" contextId={chat.circleId} onReported={() => void loadChat(true)} />}
                                 </div>
@@ -2185,7 +2185,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.18rem', lineHeight: 1 }}>{l.title}</div>
                         {l.description && <div style={{ fontSize: '0.78rem', color: 'var(--h-text-dim)', marginTop: '0.1rem', lineHeight: 1.35 }}>{l.description}</div>}
-                        <div style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
+                        <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
                       </div>
                       <span style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, flexShrink: 0 }}>join →</span>
                     </a>
@@ -2236,7 +2236,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                         <button onClick={async () => { if (await confirmDialog({ title: `report "${c.name}"?`, body: 'The team reviews every report. Clubs with repeat reports are hidden automatically.', confirmLabel: 'report it', danger: true })) { await clubAct(c.id, 'report'); await loadClubs(); toast('thanks — the team will take a look', 'success'); } }} title="report this club" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--h-text-faint)', fontSize: '0.85rem', flexShrink: 0 }}>⚑</button>
                       </div>
                       {c.description && <p style={{ margin: '0.5rem 0 0', fontSize: '0.86rem', lineHeight: 1.45, color: 'var(--h-text-dim)' }}>{c.description}</p>}
-                      <div style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.35rem' }}>{[c.cadence && c.cadence !== 'ongoing' ? c.cadence : 'forming now', c.nextMeetAt ? `next: ${friendlyWhen(c.nextMeetAt)}` : '', c.joinMode === 'open' ? 'open join' : 'organizer approval'].filter(Boolean).join(' · ')}</div>
+                      <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.35rem' }}>{[c.cadence && c.cadence !== 'ongoing' ? c.cadence : 'forming now', c.nextMeetAt ? `next: ${friendlyWhen(c.nextMeetAt)}` : '', c.joinMode === 'open' ? 'open join' : 'organizer approval'].filter(Boolean).join(' · ')}</div>
                       <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.7rem', flexWrap: 'wrap' }}>
                         {c.myStatus === 'owner' ? (<>
                           <button onClick={() => openClubManage(c)} className={s.pulseBtn}>requests{c.pendingCount ? ` (${c.pendingCount})` : ''}</button>
