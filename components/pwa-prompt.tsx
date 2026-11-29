@@ -54,8 +54,9 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
   const setupRoute = pathname === "/quiz" || pathname === "/login" || pathname === "/friends/quiz" || pathname === "/friends/profile";
   // Public marketing pages are where people meet NotCupid for the first time
   // from a shared link. Asking them to install before they know what it is
-  // reads as spam, so the install card only appears inside the app.
-  const marketingRoute = ["/", "/how-it-works", "/friend-line", "/faq", "/about", "/safety", "/privacy", "/terms", "/law-enforcement"].includes(pathname || "");
+  // reads as spam, so the install card only appears inside the app. City,
+  // personality-type and invite landings are shared links too.
+  const marketingRoute = ["/", "/how-it-works", "/friend-line", "/faq", "/about", "/safety", "/privacy", "/terms", "/law-enforcement"].includes(pathname || "") || /^\/(city|type|join)\//.test(pathname || "");
   const [showPush, setShowPush] = useState(false);
   const [showInstall, setShowInstall] = useState<
     false | "native" | "ios" | "fallback"
