@@ -15,7 +15,7 @@ export default function Wordmark({
   const mark = (
     <span
       style={{
-        fontFamily: "'Space Grotesk', system-ui, sans-serif",
+        fontFamily: "'Inter', system-ui, sans-serif",
         fontStyle: 'normal',
         fontWeight: 700,
         fontSize: `${size}rem`,
@@ -33,14 +33,14 @@ export default function Wordmark({
       {mark}
       <span
         style={{
-          fontFamily: "'DM Sans', system-ui, sans-serif",
+          fontFamily: "'Inter', system-ui, sans-serif",
           fontSize: `${size * 0.34}rem`,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
         }}
       >
-        <span style={{ color: '#064c48' }}>your connection </span>
-        <span style={{ color: '#8a6500' }}>destination.</span>
+        <span style={{ color: '#141414' }}>your connection </span>
+        <span style={{ color: '#d0402a' }}>destination.</span>
       </span>
     </span>
   ) : (

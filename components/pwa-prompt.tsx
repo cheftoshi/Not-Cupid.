@@ -49,7 +49,7 @@ function getInstallMode(): false | "native" | "ios" | "fallback" {
   return false;
 }
 
-export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
+export default function PwaPrompt({ accent = "#141414" }: { accent?: string }) {
   const pathname = usePathname();
   const setupRoute = pathname === "/quiz" || pathname === "/login" || pathname === "/friends/quiz" || pathname === "/friends/profile";
   // Public marketing pages are where people meet NotCupid for the first time
@@ -273,7 +273,7 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
     color: accent,
     borderRadius: 999,
     padding: "0.64rem 1rem",
-    fontFamily: "'DM Sans', system-ui, sans-serif",
+    fontFamily: "'Inter', system-ui, sans-serif",
     fontWeight: 500,
     fontSize: "0.95rem",
     cursor: "pointer",
@@ -328,7 +328,7 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
             <div style={{ minWidth: 0, flex: 1 }}>
               <div
                 style={{
-                  fontFamily: "'Space Grotesk', system-ui, sans-serif",
+                  fontFamily: "'Inter', system-ui, sans-serif",
                   fontWeight: 600,
                   fontSize: "1.06rem",
                   lineHeight: 1.15,
@@ -339,7 +339,7 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
               </div>
               <div
                 style={{
-                  fontFamily: "'DM Sans', system-ui, sans-serif",
+                  fontFamily: "'Inter', system-ui, sans-serif",
                   fontSize: "0.82rem",
                   lineHeight: 1.35,
                   color: "var(--h-text-dim)",
@@ -356,7 +356,7 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
           <div style={{ display: "grid", gap: "0.55rem" }}>
             <div
               style={{
-                fontFamily: "'DM Sans', system-ui, sans-serif",
+                fontFamily: "'Inter', system-ui, sans-serif",
                 fontSize: "0.9rem",
                 lineHeight: 1.4,
                 color: "var(--h-text)",
@@ -434,7 +434,7 @@ export default function PwaPrompt({ accent = "#064c48" }: { accent?: string }) {
             border: "none",
             cursor: "pointer",
             color: "var(--h-text-dim)",
-            fontFamily: "'DM Sans', system-ui, sans-serif",
+            fontFamily: "'Inter', system-ui, sans-serif",
             fontSize: "0.8rem",
             padding: "0.3rem 0.7rem",
           }}

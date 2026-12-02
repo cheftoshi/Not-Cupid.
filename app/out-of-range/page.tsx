@@ -45,7 +45,7 @@ export default function OutOfRange() {
             <p style={{fontFamily:'DM Sans, system-ui, sans-serif',fontSize:'.62rem',letterSpacing:'.2em',textTransform:'uppercase',color:'var(--h-accent)',marginBottom:'1.5rem'}}>
               Outside the Northeast — for now
             </p>
-            <h1 style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'clamp(2.5rem,7vw,5rem)',lineHeight:.9,color:'var(--h-text)',marginBottom:'1rem'}}>
+            <h1 style={{fontFamily: 'var(--font-serif)', fontWeight: 400,fontSize:'clamp(2.5rem,7vw,5rem)',lineHeight:.9,color:'var(--h-text)',marginBottom:'1rem'}}>
               THE ALGO IS<br/>COMING TO<br/>YOUR CITY.
             </h1>
             <p style={{fontSize:'.88rem',color:'var(--h-text-dim)',lineHeight:1.75,maxWidth:'380px',margin:'0 auto 2.5rem'}}>
@@ -102,7 +102,7 @@ export default function OutOfRange() {
             <p style={{fontFamily:'DM Sans, system-ui, sans-serif',fontSize:'.62rem',letterSpacing:'.2em',textTransform:'uppercase',color:'var(--h-accent)',marginBottom:'1.5rem'}}>
               You're on the list
             </p>
-            <h1 style={{fontFamily:'Space Grotesk,sans-serif',fontSize:'clamp(2.5rem,7vw,5rem)',lineHeight:.9,color:'var(--h-text)',marginBottom:'1rem'}}>
+            <h1 style={{fontFamily: 'var(--font-serif)', fontWeight: 400,fontSize:'clamp(2.5rem,7vw,5rem)',lineHeight:.9,color:'var(--h-text)',marginBottom:'1rem'}}>
               THE ALGO<br/>WILL FIND YOU.
             </h1>
             <p style={{fontSize:'.88rem',color:'var(--h-text-dim)',lineHeight:1.75,maxWidth:'380px',margin:'0 auto 2rem'}}>

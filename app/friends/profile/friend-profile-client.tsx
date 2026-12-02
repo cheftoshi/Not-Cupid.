@@ -7,9 +7,9 @@ import p from './profile.module.css';
 import RefreshProfileButton from '@/components/refresh-profile-button';
 import { compressImage } from '@/lib/compress-image';
 
-const INK = 'var(--h-border)', LINE = '#064c48', LINE_DEEP = 'var(--h-accent)', CREAM = 'var(--h-surface)';
-const chip: React.CSSProperties = { fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.25rem 0.6rem' };
-const label: React.CSSProperties = { fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.3rem', letterSpacing: '0.04em', margin: '1.5rem 0 0.6rem' };
+const INK = 'var(--h-border)', LINE = '#141414', LINE_DEEP = 'var(--h-accent)', CREAM = 'var(--h-surface)';
+const chip: React.CSSProperties = { fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.25rem 0.6rem' };
+const label: React.CSSProperties = { fontFamily: "'Inter', sans-serif", fontSize: '1.3rem', letterSpacing: '0.04em', margin: '1.5rem 0 0.6rem' };
 
 type Init = { name: string; photo_url: string | null; gallery: string[]; bio: string; occupation: string; music: string[]; food: string[]; hobbies: string[] };
 
@@ -117,7 +117,7 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
             {photo ? <img src={photo} alt="" style={{ width: 96, height: 96, borderRadius: 14, objectFit: 'cover', border: '1px solid var(--h-border)' }} />
               : <div className={p.photoEmpty}>No photo</div>}
             <div>
-              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.3rem' }}>Main photo</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.3rem' }}>Main photo</div>
               <label style={{ ...chip, cursor: 'pointer', display: 'inline-block', marginTop: '0.4rem' }}>
                 {photo ? 'Change' : 'Upload'} <input type="file" accept="image/*" onChange={uploadPhoto} aria-label="Main photo" disabled={busy}  />
               </label>
@@ -156,11 +156,11 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
         {/* INTERESTS */}
         <div className={p.section}>Your interests</div>
         <div className={p.card}>
-          <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginBottom: '0.4rem' }}>music</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginBottom: '0.4rem' }}>music</div>
           <TagField value={music} onChange={setMusic} placeholder="add a genre / artist…" />
-          <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>food</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>food</div>
           <TagField value={food} onChange={setFood} placeholder="add a cuisine / spot…" />
-          <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>hobbies &amp; obsessions</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>hobbies &amp; obsessions</div>
           <TagField value={hobbies} onChange={setHobbies} placeholder="add a hobby…" />
         </div>
 
@@ -170,7 +170,7 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
           </button>
           {msg && <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: LINE_DEEP }}>{msg}</span>}
         </div>
-        <p style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.6rem' }}>
+        <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.6rem' }}>
           photos save instantly · bio &amp; interests save when you hit the button
         </p>
 
@@ -180,7 +180,7 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.85rem', color: 'var(--h-text)', margin: '0 0 0.6rem' }}>
             Vibes changed? Re-take the friend quiz to update your activities, who you&apos;re open to, and your age range. Your crews stay put.
           </p>
-          <a href="/friends/quiz?retake=1" style={{ display: 'inline-block', background: 'var(--h-surface)', color: LINE_DEEP, fontFamily: "'Space Grotesk', sans-serif", fontSize: '1rem', letterSpacing: '0.06em', padding: '0.55rem 1.2rem', borderRadius: 10, border: '1px solid var(--h-border)', boxShadow: 'none', textDecoration: 'none' }}>
+          <a href="/friends/quiz?retake=1" style={{ display: 'inline-block', background: 'var(--h-surface)', color: LINE_DEEP, fontFamily: "'Inter', sans-serif", fontSize: '1rem', letterSpacing: '0.06em', padding: '0.55rem 1.2rem', borderRadius: 10, border: '1px solid var(--h-border)', boxShadow: 'none', textDecoration: 'none' }}>
             Retake Friend quiz →
           </a>
         </div>

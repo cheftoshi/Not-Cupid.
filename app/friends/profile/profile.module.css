@@ -7,6 +7,9 @@
 .section { font: 600 1.375rem/1.4 var(--font-display); margin: 24px 0 16px; }
 .photoEmpty { width: 96px; height: 96px; flex: none; border: 1px solid var(--app-line); border-radius: 12px; background: var(--h-surface-2); display: grid; place-items: center; font-size: .875rem; }
 .save { composes: primary from '../../../components/signedin-surface.module.css'; }
-.profile label:focus-within { outline: 3px solid var(--h-accent, #064c48); outline-offset: 3px; }
+.profile label:focus-within { outline: 3px solid var(--h-accent, #141414); outline-offset: 3px; }
 .profile input[type=file] { position: absolute; width: 1px; height: 1px; min-height: 1px !important; padding: 0; overflow: hidden; clip-path: inset(50%); }
 @media(max-width:600px) { .wrap { padding: 24px 16px 48px; } .card { padding: 16px; } }
+
+/* Page titles use the display serif (December 2026 overhaul). */
+.title{font-family:var(--font-serif);font-weight:400;font-style:normal;letter-spacing:-.01em}

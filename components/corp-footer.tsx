@@ -10,7 +10,7 @@ export default function CorpFooter() {
         padding: '2.4rem 1rem 2.6rem',
         borderTop: '1px solid var(--h-border)',
         background: 'var(--h-surface)',
-        fontFamily: "'DM Sans', system-ui, sans-serif",
+        fontFamily: "'Inter', system-ui, sans-serif",
       }}
     >
       <div style={{ marginBottom: '1rem' }}><Wordmark size={1.5} href="/" /></div>

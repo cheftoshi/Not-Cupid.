@@ -16,22 +16,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
-          background: 'linear-gradient(135deg, #f6f6f6 0%, #eef2ff 55%, #fff5cf 100%)',
+          background: 'linear-gradient(135deg, #f6f6f6 0%, #eef2ff 55%, #f5f5f4 100%)',
           position: 'relative',
         }}
       >
-        <div style={{ position: 'absolute', top: 54, display: 'flex', fontSize: 26, letterSpacing: 8, textTransform: 'uppercase', color: '#064c48', fontWeight: 600 }}>
+        <div style={{ position: 'absolute', top: 54, display: 'flex', fontSize: 26, letterSpacing: 8, textTransform: 'uppercase', color: '#141414', fontWeight: 600 }}>
           ✦ A NOTCUPID TYPE
         </div>
-        <div style={{ display: 'flex', fontSize: 92, fontStyle: 'italic', fontWeight: 700, color: '#0b0b0b', textAlign: 'center', padding: '0 80px', lineHeight: 1.05 }}>
+        <div style={{ display: 'flex', fontSize: 92, fontStyle: 'italic', fontWeight: 700, color: '#141414', textAlign: 'center', padding: '0 80px', lineHeight: 1.05 }}>
           {t.name}
         </div>
-        <div style={{ display: 'flex', marginTop: 28, fontSize: 30, letterSpacing: 4, textTransform: 'uppercase', color: '#765600', fontWeight: 600 }}>
+        <div style={{ display: 'flex', marginTop: 28, fontSize: 30, letterSpacing: 4, textTransform: 'uppercase', color: '#d0402a', fontWeight: 600 }}>
           {t.tag}
         </div>
-        <div style={{ position: 'absolute', bottom: 48, display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, color: '#6b6975' }}>
-          <span style={{ color: '#064c48', fontWeight: 700 }}>Not</span>
-          <span style={{ color: '#8a6500', fontWeight: 700, marginLeft: -12 }}>Cupid</span>
+        <div style={{ position: 'absolute', bottom: 48, display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, color: '#6b6b6b' }}>
+          <span style={{ color: '#141414', fontWeight: 700 }}>Not</span>
+          <span style={{ color: '#d0402a', fontWeight: 700, marginLeft: -12 }}>Cupid</span>
           <span>· find your type at notcupid.com</span>
         </div>
       </div>

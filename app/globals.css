@@ -1,46 +1,46 @@
-@font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('/fonts/DMSans.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/fonts/InstrumentSerif.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/fonts/InstrumentSerif-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
   /* Shared public brand tokens; authenticated theme overrides remain intact. */
-  --brand-green:#064c48;
-  --brand-cream:#f7f3ea;
-  --brand-paper:#fffdf8;
-  --brand-yellow:#f3c64a;
-  --brand-ink:#18211f;
-  --brand-muted:#5f6b67;
-  --brand-line:#e6dfd0;
-  --brand-mint:#d8ece5;
+  --brand-green:#141414;
+  --brand-cream:#fafaf9;
+  --brand-paper:#ffffff;
+  --brand-yellow:#141414;
+  --brand-ink:#141414;
+  --brand-muted:#6b6b6b;
+  --brand-line:#e7e5e4;
+  --brand-mint:#f5f5f4;
   --brand-radius:18px;
 
-  /* ── NotCupid Brand Kit v1 ──────────────────────────────
-     Legacy variable names below support existing app themes. Public brand
-     tokens above define the green, cream and yellow palette. Lemon Labs property. */
-  --bg:#f8f7f3;
+  /* ── NotCupid Brand Kit, legacy aliases ─────────────────
+     The live palette is the ink + vermilion block further down. */
+  --bg:#ffffff;
 
-  --blue:#064c48;
-  --blue-deep:#064c48;
-  --blue-pale:#e5eee8;
-  --blue-mid:rgba(6,76,72,0.10);
+  --blue:#141414;
+  --blue-deep:#141414;
+  --blue-pale:#f5f5f4;
+  --blue-mid:rgba(20,20,20,0.10);
 
-  --orange:#8a6500;
-  --orange-deep:#765600;
-  --orange-pale:#fff5cf;
-  --orange-mid:rgba(244,197,66,0.10);
-  --rose:#e0457f;
-  --rose-mid:rgba(224,69,127,0.10);
+  --orange:#d0402a;
+  --orange-deep:#d0402a;
+  --orange-pale:#f5f5f4;
+  --orange-mid:rgba(20,20,20,0.10);
+  --rose:#d0402a;
+  --rose-mid:rgba(208,64,42,0.10);
 
   /* Legacy --lav* aliases now point at brand blue so every existing
      var()-based surface shifts to the new palette automatically. */
-  --lav:#064c48;
-  --lav-deep:#064c48;
-  --lav-pale:#e5eee8;
-  --lav-mid:rgba(6,76,72,0.10);
+  --lav:#141414;
+  --lav-deep:#141414;
+  --lav-pale:#f5f5f4;
+  --lav-mid:rgba(20,20,20,0.10);
 
-  --ink:#0b0b0b;
-  --ink2:#6b6b76;
+  --ink:#141414;
+  --ink2:#6b6b6b;
   --ink3:#cbcbd4;
   --border:rgba(11,11,11,0.07);
   --border-md:rgba(11,11,11,0.13);
@@ -51,11 +51,11 @@
      orange inline on .screen (friend-quiz-client ORANGE_VARS). They were defined
      NOWHERE, so the Love quiz rendered colorless (no selected-option fill, a
      colorless progress bar, broken result accents). */
-  --accent:#064c48;
-  --accent-dim:rgba(6,76,72,0.12);
-  --accent-mid:rgba(6,76,72,0.40);
-  --gold:#064c48;
-  --gold-dim:rgba(27,70,201,0.14);
+  --accent:#141414;
+  --accent-dim:rgba(20,20,20,0.12);
+  --accent-mid:rgba(20,20,20,0.40);
+  --gold:#141414;
+  --gold-dim:rgba(20,20,20,0.14);
   --bg-dark:#14111c;
 
   /* ── Boutique polish: soft elevation, radii, easing ───────────
@@ -103,7 +103,7 @@ html:has(.appTopNav){--app-top-nav-height:calc(3.2rem + var(--app-safe-top))}
 body{
   background:var(--bg);
   color:var(--ink);
-  font-family:'DM Sans',sans-serif;
+  font-family:'Inter',sans-serif;
   font-weight:300;
   min-height:100vh;
   min-height:100dvh;
@@ -140,7 +140,7 @@ body{
 
 .btn-primary{
   background:var(--ink);color:var(--bg);border:none;
-  padding:.95rem 1.9rem;font-family:'DM Sans',monospace;
+  padding:.95rem 1.9rem;font-family:'Inter',system-ui,sans-serif;
   font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
   cursor:pointer;display:inline-block;text-align:center;text-decoration:none;
   border-radius:var(--r-pill);box-shadow:var(--shadow-md);
@@ -153,7 +153,7 @@ body{
 .btn-ghost{
   background:transparent;color:var(--ink2);
   border:1px solid var(--border-md);padding:.9rem 1.9rem;
-  font-family:'DM Sans',monospace;font-size:.65rem;
+  font-family:'Inter',system-ui,sans-serif;font-size:.65rem;
   letter-spacing:.16em;text-transform:uppercase;
   cursor:pointer;display:inline-block;text-align:center;text-decoration:none;
   border-radius:var(--r-pill);
@@ -178,20 +178,20 @@ body{
 /* ── Dark mode (hub-first; opt-in via [data-theme="dark"] on <html>) ──
    Scoped to --h-* / --c-* vars so non-converted pages are unaffected. */
 :root{
-  --h-bg: linear-gradient(180deg, #fffdf8 0%, #f7f5ef 100%);
-  --h-surface: #fffdf8;
-  --h-surface-2: #f3f5f0;
-  --h-surface-3: #f8efe8;
-  --h-text: #0a0a0a;
-  --h-text-dim: #6b6975;
+  --h-bg: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+  --h-surface: #ffffff;
+  --h-surface-2: #f5f5f4;
+  --h-surface-3: #f5f5f4;
+  --h-text: #141414;
+  --h-text-dim: #6b6b6b;
   --h-text-faint: #9a96a8;
-  --h-border: rgba(29,24,18,0.11);
-  --h-accent: #064c48;
-  --h-accent-2: #765600;
-  --h-human: #e0457f;
-  --h-glass: rgba(255,253,248,0.78); /* frosted chrome (nav) */
+  --h-border: rgba(20,20,20,0.11);
+  --h-accent: #141414;
+  --h-accent-2: #d0402a;
+  --h-human: #d0402a;
+  --h-glass: rgba(255,255,255,0.78); /* frosted chrome (nav) */
   /* interest category colors (adapt per theme) */
-  --c-music: #064c48; --c-food: #765600; --c-hobby: #5a2bc4; --c-sport: #1f7a52; --c-vibe: #c01f6f;
+  --c-music: #141414; --c-food: #d0402a; --c-hobby: #5a2bc4; --c-sport: #1f7a52; --c-vibe: #c01f6f;
 }
 :root[data-theme="dark"]{
   --h-bg: linear-gradient(180deg, #14121c 0%, #0c0a12 100%);
@@ -210,16 +210,16 @@ body{
 }
 
 /* dark base: prevents any unconverted gap from flashing white */
-html[data-theme="dark"] body { background: #0c0a12; color: var(--h-text); }
+html[data-theme="dark"] body { background: #0f0f0f; color: var(--h-text); }
 
 /* Friend Line: a committed deep teal-dark surface (regardless of global theme) so
    the connection field + content + teal-tinted borders pop. */
 /* Friend Line = a LIGHT, warm, vibey surface (class name kept for back-compat). */
 .friendDark{
-  --h-bg:linear-gradient(180deg, #fffdf8 0%, #f7f3ed 100%);
-  --h-surface:#fffdf8; --h-surface-2:#f4f2ec; --h-surface-3:#fff5cf;
-  --h-text:#16110d; --h-text-dim:#76695f; --h-text-faint:#a99b91;
-  --h-border:rgba(58,39,24,0.13); --h-accent:#765600; --h-accent-2:#064c48; --h-human:#e0457f;
+  --h-bg:linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+  --h-surface:#ffffff; --h-surface-2:#f5f5f4; --h-surface-3:#f5f5f4;
+  --h-text:#16110d; --h-text-dim:#6b6b6b; --h-text-faint:#9a9a9a;
+  --h-border:rgba(20,20,20,0.13); --h-accent:#d0402a; --h-accent-2:#141414; --h-human:#d0402a;
 }
 
 /* iOS zooms the entire installed PWA when a form control is focused below
@@ -230,37 +230,42 @@ html[data-theme="dark"] body { background: #0c0a12; color: var(--h-text); }
   select { font-size: 16px !important; }
 }
 
-/* Tide + saffron, October 2026. Legacy token names remain compatibility aliases.
-   Saffron is a fill; dark ochre is the accessible text/link counterpart. */
+/* Ink + vermilion, December 2026. Clean, mostly monochrome, one accent.
+   Legacy token names remain compatibility aliases. Primary actions are ink;
+   vermilion is reserved for small highlights (likes, live badges, links). */
 :root{
- --font-display:'Space Grotesk',sans-serif;--font-ui:'DM Sans',sans-serif;
- --brand-teal:#064c48;--brand-saffron:#f4c542;--brand-on-saffron:#493b05;
- --bg:#f7f5ee;--ink:#173c37;--ink2:#52675e;--ink3:#8a9c91;
- --blue:var(--brand-teal);--blue-deep:#064c48;--blue-pale:#e5eee8;--blue-mid:rgba(6,76,72,.10);
+ --font-display:'Inter',system-ui,sans-serif;--font-ui:'Inter',system-ui,sans-serif;--font-serif:'Instrument Serif',Georgia,serif;
+ --brand-accent:#d0402a;--brand-accent-soft:#fbeeeb;
+ --brand-teal:#141414;--brand-saffron:#141414;--brand-on-saffron:#ffffff;
+ --bg:#ffffff;--ink:#141414;--ink2:#6b6b6b;--ink3:#a3a3a3;
+ --blue:var(--brand-teal);--blue-deep:#141414;--blue-pale:#f5f5f4;--blue-mid:rgba(20,20,20,.08);
  --lav:var(--blue);--lav-deep:var(--blue-deep);--lav-pale:var(--blue-pale);--lav-mid:var(--blue-mid);
- --orange:#765600;--orange-deep:#765600;--orange-pale:#fff5cf;--orange-mid:rgba(244,197,66,.16);
- --accent:var(--blue);--accent-dim:var(--blue-mid);--accent-mid:rgba(6,76,72,.35);--gold:#765600;--gold-dim:var(--orange-mid);--bg-dark:#064c48;
- --border:#dce3d9;--border-md:#bdccc0;
- --h-bg:#f7f5ee;--h-surface:#fff;--h-surface-2:#eaf0e7;--h-surface-3:#fff5cf;
- --h-text:#173c37;--h-text-dim:#52675e;--h-text-faint:#60756a;--h-border:#ccd7ca;
- --h-accent:#064c48;--h-accent-2:#765600;--h-glass:rgba(247,245,238,.97);
- --shadow-sm:0 2px 6px #173c3706;--shadow-md:0 5px 18px -9px #173c3720;--shadow-lg:0 14px 36px -15px #173c3733;
- --r-sm:9px;--r-md:14px;--r-lg:22px;
+ --orange:#d0402a;--orange-deep:#d0402a;--orange-pale:#fbeeeb;--orange-mid:rgba(208,64,42,.10);
+ --rose:#d0402a;--rose-mid:rgba(208,64,42,.10);
+ --accent:var(--blue);--accent-dim:var(--blue-mid);--accent-mid:rgba(20,20,20,.35);--gold:#d0402a;--gold-dim:var(--orange-mid);--bg-dark:#141414;
+ --border:#e7e5e4;--border-md:#d6d3d1;
+ --h-bg:#ffffff;--h-surface:#fff;--h-surface-2:#f5f5f4;--h-surface-3:#f5f5f4;
+ --h-text:#141414;--h-text-dim:#6b6b6b;--h-text-faint:#8a8a8a;--h-border:#e7e5e4;
+ --h-accent:#141414;--h-accent-2:#d0402a;--h-human:#d0402a;--h-glass:rgba(255,255,255,.96);
+ --shadow-sm:0 1px 2px rgba(20,20,20,.04);--shadow-md:0 4px 16px -8px rgba(20,20,20,.12);--shadow-lg:0 16px 40px -16px rgba(20,20,20,.18);
+ --r-sm:10px;--r-md:14px;--r-lg:20px;--brand-radius:16px;
 }
 :root[data-theme="dark"]{
- --h-bg:#102620;--h-surface:#18352d;--h-surface-2:#24463a;--h-surface-3:#3d381e;
- --h-text:#f4f5ed;--h-text-dim:#c1d0c6;--h-text-faint:#afc4b6;--h-border:#486354;
- --h-accent:#a8ddca;--h-accent-2:#f4c542;--h-glass:rgba(16,38,32,.97);
+ --h-bg:#0f0f0f;--h-surface:#1a1a1a;--h-surface-2:#232323;--h-surface-3:#2a2a2a;
+ --h-text:#f5f5f4;--h-text-dim:#b5b5b5;--h-text-faint:#8f8f8f;--h-border:#333;
+ --h-accent:#ffffff;--h-accent-2:#ff6a52;--h-human:#ff6a52;--h-glass:rgba(15,15,15,.96);
+ --c-music:#e5e5e5;--c-food:#ff6a52;--c-hobby:#b794ff;--c-sport:#4fce93;--c-vibe:#ff7ab3;
 }
 html[data-theme="dark"] body{background:var(--h-bg)}
-.friendDark{--h-bg:#f7f5ee;--h-surface:#fff;--h-surface-2:#eaf0e7;--h-surface-3:#fff5cf;--h-text:#173c37;--h-text-dim:#52675e;--h-text-faint:#60756a;--h-border:#ccd7ca;--h-accent:#064c48;--h-accent-2:#765600}
+.friendDark{--h-bg:#ffffff;--h-surface:#fff;--h-surface-2:#f5f5f4;--h-surface-3:#f5f5f4;--h-text:#141414;--h-text-dim:#6b6b6b;--h-text-faint:#8a8a8a;--h-border:#e7e5e4;--h-accent:#141414;--h-accent-2:#d0402a}
 body{font-family:var(--font-ui);font-weight:400}
 button,input,textarea,select{font-family:var(--font-ui)}
-h1,h2,h3{font-family:var(--font-display);letter-spacing:-.035em}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em}
+h1{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em;line-height:1.05}
 a,button,input,textarea,select,summary{-webkit-tap-highlight-color:transparent}
 :where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--h-accent);outline-offset:4px}
 .btn-primary,.btn-ghost{font-family:var(--font-ui);font-size:.875rem;font-weight:650;letter-spacing:0;text-transform:none;border-radius:10px}
-.btn-primary{background:var(--brand-teal);color:#fff}.btn-primary:hover{background:#0c6059}
+.btn-primary{background:var(--brand-teal);color:#fff;border-radius:999px}.btn-primary:hover{background:#2b2b2b}
 .appTopNav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 .appTopNavTabs a{font-size:.875rem!important;font-weight:650;letter-spacing:0!important;text-transform:none!important;border-radius:10px!important;min-height:44px;display:inline-flex;align-items:center}
 .appTopNavActions>a,.appTopNavActions>button{font-size:.75rem!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}
@@ -285,7 +290,7 @@ body:has(.appNavigation){padding-bottom:var(--app-bottom-nav-height)}
  .appNavUtilities{margin-top:auto;flex-wrap:wrap;justify-content:center}
 }
 
-.workspaceTabs{display:flex;gap:8px;padding:6px;background:var(--h-surface-2);border:1px solid var(--h-border);border-radius:14px;margin-bottom:24px}.workspaceTabs button{flex:1;min-height:48px;border:0;background:transparent;color:var(--h-text);border-radius:10px;font:600 14px var(--font-ui);cursor:pointer}.workspaceTabs button[aria-pressed=true]{background:var(--h-surface);box-shadow:var(--shadow-sm)}.workspaceTabs span{display:inline-block;margin-left:6px;font-size:11px;padding:4px 6px;background:#f4c542;color:#173c37;border-radius:6px}
+.workspaceTabs{display:flex;gap:8px;padding:6px;background:var(--h-surface-2);border:1px solid var(--h-border);border-radius:14px;margin-bottom:24px}.workspaceTabs button{flex:1;min-height:48px;border:0;background:transparent;color:var(--h-text);border-radius:10px;font:600 14px var(--font-ui);cursor:pointer}.workspaceTabs button[aria-pressed=true]{background:var(--h-surface);box-shadow:var(--shadow-sm)}.workspaceTabs span{display:inline-block;margin-left:6px;font-size:11px;padding:4px 6px;background:#141414;color:#ffffff;border-radius:6px}
 
 .coachNavigation{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--h-border);font-size:13px}.coachNavigation a{color:var(--h-text);min-height:44px;align-content:center}.coachNavigation span{margin-left:auto;color:var(--h-text-dim)}
 

@@ -63,7 +63,7 @@ test.describe('authenticated test-realm mobile path', () => {
       await expect(page).not.toHaveURL(/\/login/);
       await expect(page.locator('body')).toBeVisible();
       // A page without its stylesheet can accidentally pass a width check.
-      await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('DM Sans');
+      await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Inter');
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
       await page.evaluate(() => document.documentElement.style.fontSize = '200%');
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

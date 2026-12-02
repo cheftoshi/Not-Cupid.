@@ -203,7 +203,7 @@ for (const route of routes) {
   test(`${route} renders inside a phone viewport`, async ({ page }) => {
     await page.goto(route, { waitUntil: 'load' });
     await expect(page.locator('body')).toBeVisible();
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('DM Sans');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Inter');
     const overflow = await horizontalOverflow(page);
     expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewportWidth + 1);
     await expect(page.locator('body')).not.toContainText('Application error');
@@ -301,6 +301,7 @@ test('shared public header keeps login beside the wordmark on narrow phones', as
   await expect(preview.getByRole('heading')).toHaveCount(0);
   await expect(page.getByText('Free quiz', {exact:true})).toBeVisible();
   await expect(page.getByText(/questions inspired by the six HEXACO/)).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Meet your people/ })).toBeVisible();
 });
 
 test.describe('quiz drafts and export without live accounts', () => {

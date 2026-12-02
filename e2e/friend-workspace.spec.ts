@@ -73,7 +73,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
  test('clubs remain distinct from external communities and club chat retains its draft',async({page})=>{
   await page.route(`**/api/friend/clubs/${clubId}/messages`,r=>r.fulfill({json:{messages:[]}}));
   await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
-  await expect(page.getByRole('navigation',{name:'Friendship sections'}).getByRole('button',{name:/clubs & communities/})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('navigation',{name:'Friendship sections'}).getByRole('button',{name:'Clubs'})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByText('Clubs meet and chat here. Community links take you to an external group.')).toBeVisible();
   await expect(page.getByRole('link',{name:/QA External Community/})).toHaveAttribute('target','_blank');
   await page.getByRole('button',{name:'chat →',exact:true}).click();await expect(page).toHaveURL(new RegExp(`club=${clubId}`));

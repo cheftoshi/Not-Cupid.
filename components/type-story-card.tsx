@@ -15,10 +15,10 @@ export default function TypeStoryCard({ name, tag }: { name: string; tag: string
       canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas unavailable');
-      ctx.fillStyle = '#f7f3ea'; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.fillStyle = '#0d4a42'; ctx.fillRect(64, 260, 952, 1280);
-      ctx.fillStyle = '#0d4a42'; ctx.font = '700 64px "Space Grotesk"'; ctx.fillText('notcupid.', 86, 160);
-      ctx.fillStyle = '#f3c64a'; ctx.font = '600 28px "DM Sans"'; ctx.fillText('MY PERSONALITY TYPE', 110, 380);
+      ctx.fillStyle = '#fafaf9'; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.fillStyle = '#141414'; ctx.fillRect(64, 260, 952, 1280);
+      ctx.fillStyle = '#141414'; ctx.font = '700 64px "Inter"'; ctx.fillText('notcupid.', 86, 160);
+      ctx.fillStyle = '#141414'; ctx.font = '600 28px "Inter"'; ctx.fillText('MY PERSONALITY TYPE', 110, 380);
       const wrap = (text: string, y: number, lineHeight: number) => {
         let line = '';
         for (const word of text.split(/\s+/)) {
@@ -29,12 +29,12 @@ export default function TypeStoryCard({ name, tag }: { name: string; tag: string
         if (line) ctx.fillText(line, 110, y);
         return y + lineHeight;
       };
-      ctx.fillStyle = '#fffdf8'; ctx.font = '700 88px "Space Grotesk"';
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 88px "Inter"';
       const next = wrap(name, 570, 108);
-      ctx.font = '400 40px "DM Sans"'; wrap(tag, next + 100, 58);
-      ctx.fillStyle = '#d8ece5'; ctx.font = '400 30px "DM Sans"';
+      ctx.font = '400 40px "Inter"'; wrap(tag, next + 100, 58);
+      ctx.fillStyle = '#f5f5f4'; ctx.font = '400 30px "Inter"';
       wrap('A conversation starter, not a diagnosis or a definition of who I am.', 1310, 44);
-      ctx.fillStyle = '#0d4a42'; ctx.font = '600 30px "DM Sans"';
+      ctx.fillStyle = '#141414'; ctx.font = '600 30px "Inter"';
       wrap(`Find your type: notcupid.com/type/${typeSlug(name)}`, 1680, 44);
       const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Export failed')), 'image/png'));
       const url = URL.createObjectURL(blob);

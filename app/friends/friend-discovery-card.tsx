@@ -200,21 +200,17 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
   const shownActivities = showAll ? FRIEND_ACTIVITIES : FRIEND_ACTIVITIES.slice(0, 9);
 
   return (
-    <section className={s.card} style={{ padding: '1rem', marginBottom: '1rem', overflow: 'hidden', background: 'linear-gradient(135deg, color-mix(in srgb, var(--h-surface) 91%, #fff0e5), var(--h-surface))' }}>
+    <section className={s.card} style={{ padding: '1rem', marginBottom: '1rem', overflow: 'hidden', background: 'var(--h-surface)' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem', flexWrap: 'wrap' }}>
         <div style={{ flex: 1, minWidth: 220 }}>
-          <div className={s.sideHd}>your social signal</div>
-          <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.65rem', lineHeight: 1, margin: '0.2rem 0 0' }}>what are you down for?</h2>
-          <p style={{ margin: '0.35rem 0 0', color: 'var(--h-text-dim)', fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.86rem', lineHeight: 1.45 }}>
-            Say one thing. We&apos;ll route it to a plan, recurring group, trusted community, or people who want the same thing.
-          </p>
+          <h3 style={{ font: '600 1.0625rem/1.3 var(--font-ui)', letterSpacing: '-0.01em', margin: 0 }}>What are you up for?</h3>
         </div>
         {data?.myIntent && (
-          <div style={{ border: '1px solid rgba(244,197,66,0.35)', background: 'rgba(244,197,66,0.08)', borderRadius: 14, padding: '0.65rem 0.75rem', minWidth: 180 }}>
-            <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#765600' }}>live signal</div>
+          <div style={{ border: '1px solid rgba(20,20,20,0.35)', background: 'rgba(20,20,20,0.08)', borderRadius: 14, padding: '0.65rem 0.75rem', minWidth: 180 }}>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#d0402a' }}>You’re up for</div>
             <div style={{ fontWeight: 750, marginTop: '0.15rem' }}>{data.myIntent.activity.emoji} {data.myIntent.activity.label}</div>
             <div style={{ fontSize: '0.75rem', color: 'var(--h-text-dim)', marginTop: '0.15rem' }}>{String(data.myIntent.timeWindow).replaceAll('_', ' ')} · {data.myIntent.interestedCount} down too</div>
-            <button onClick={closeIntent} disabled={busy} style={{ marginTop: '0.35rem', padding: 0, border: 0, background: 'none', color: '#a74712', cursor: 'pointer', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', textDecoration: 'underline' }}>close signal</button>
+            <button onClick={closeIntent} disabled={busy} style={{ marginTop: '0.35rem', padding: 0, border: 0, background: 'none', color: '#a74712', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', textDecoration: 'underline' }}>Clear</button>
           </div>
         )}
       </div>
@@ -222,8 +218,8 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
       <div className={s.travelPanel} data-friend-travel>
         <div className={s.travelSummary}>
           <div style={{ flex: 1, minWidth: 210 }}>
-            <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.11em', textTransform: 'uppercase', color: '#a74712' }}>
-              {data?.location?.trip ? (data.location.isTraveling ? '✈ travel friend line active' : '✈ upcoming trip saved') : '✈ going somewhere?'}
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.11em', color: 'var(--h-text-dim)' }}>
+              {data?.location?.trip ? (data.location.isTraveling ? 'Traveling' : 'Trip saved') : 'Going somewhere?'}
             </div>
             {data?.location?.trip ? (
               <div style={{ marginTop: '0.18rem', fontSize: '0.84rem', color: 'var(--h-text-dim)' }}>
@@ -232,12 +228,12 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
                 {' · '}{data.location.isTraveling ? 'plans, groups and matches route there now' : 'activates 30 days before arrival'}
               </div>
             ) : (
-              <div style={{ marginTop: '0.18rem', fontSize: '0.82rem', color: 'var(--h-text-dim)' }}>Find locals, other visitors, plans and communities before you arrive. Your home city stays unchanged.</div>
+              <div style={{ marginTop: '0.18rem', fontSize: '0.82rem', color: 'var(--h-text-dim)' }}>Meet people there before you arrive.</div>
             )}
           </div>
           <div className={s.travelSummaryActions}>
-            <button onClick={openTravel} disabled={travelBusy} className={s.pulseBtnGhost}>{data?.location?.trip ? 'change trip' : 'add a trip'}</button>
-            {data?.location?.trip && <button onClick={cancelTravel} disabled={travelBusy} className={s.pulseBtnGhost} style={{ color: '#a74712' }}>cancel</button>}
+            <button onClick={openTravel} disabled={travelBusy} className={s.pulseBtnGhost}>{data?.location?.trip ? 'Change trip' : 'Add a trip'}</button>
+            {data?.location?.trip && <button onClick={cancelTravel} disabled={travelBusy} className={s.pulseBtnGhost} style={{ color: '#a74712' }}>Cancel</button>}
           </div>
         </div>
 
@@ -272,11 +268,11 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.38rem', marginTop: '0.9rem' }}>
         {shownActivities.map((activity) => (
           <button key={activity.key} onClick={() => { setSelected(activity.key); load(activity.key); }} className={s.chip}
-            style={{ cursor: 'pointer', borderColor: selected === activity.key ? '#8a6500' : undefined, background: selected === activity.key ? 'rgba(244,197,66,0.12)' : 'var(--h-surface)' }}>
+            style={{ cursor: 'pointer', borderColor: selected === activity.key ? '#d0402a' : undefined, background: selected === activity.key ? 'rgba(20,20,20,0.12)' : 'var(--h-surface)' }}>
             {activity.emoji} {activity.label}
           </button>
         ))}
-        <button onClick={() => setShowAll((value) => !value)} className={s.chip} style={{ cursor: 'pointer', background: 'transparent' }}>{showAll ? 'less' : '+ more'}</button>
+        <button onClick={() => setShowAll((value) => !value)} className={s.chip} style={{ cursor: 'pointer', background: 'transparent' }}>{showAll ? 'Less' : 'More'}</button>
       </div>
 
       {selected && (
@@ -284,16 +280,16 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
             {FRIEND_TIME_WINDOWS.map((window) => (
               <button key={window.key} onClick={() => setTimeWindow(window.key)} className={s.chip}
-                style={{ cursor: 'pointer', background: timeWindow === window.key ? '#0b0b0b' : 'var(--h-surface)', color: timeWindow === window.key ? '#fff' : 'var(--h-text)' }}>
+                style={{ cursor: 'pointer', background: timeWindow === window.key ? '#141414' : 'var(--h-surface)', color: timeWindow === window.key ? '#fff' : 'var(--h-text)' }}>
                 {window.label}
               </button>
             ))}
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.55rem', flexWrap: 'wrap' }}>
-            <input value={note} onChange={(event) => setNote(event.target.value)} maxLength={180} placeholder="optional: beginner pace, after work, etc."
+            <input value={note} onChange={(event) => setNote(event.target.value)} maxLength={180} placeholder="Anything else? (optional)"
               className={s.inputStyle} style={{ flex: '1 1 230px' }} />
             <button onClick={setIntent} disabled={busy} className={s.poppyBtn} style={{ opacity: busy ? 0.6 : 1 }}>
-              {busy ? 'routing…' : data?.myIntent ? 'update my signal →' : 'put me in →'}
+              {busy ? 'Saving…' : data?.myIntent ? 'Update' : 'Count me in'}
             </button>
           </div>
         </div>
@@ -301,18 +297,18 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
 
       <div style={{ marginTop: '0.95rem', borderTop: '1px solid var(--h-border)', paddingTop: '0.8rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.55rem' }}>
-          <div className={s.sideHd}>best ways in right now</div>
+          <div className={s.sideHd}>Ways in</div>
           <a href="/hub?discover=1" className={s.pulseBtn}>Find something to do</a>
           {data?.counts && <span style={{ marginLeft: 'auto', color: 'var(--h-text-faint)', fontSize: '0.75rem' }}>{data.counts.plans} plans · {data.counts.clubs + data.counts.communities} groups · {data.counts.people} people</span>}
         </div>
         {loading ? (
-          <div style={{ color: 'var(--h-text-dim)', fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.84rem' }}>routing what&apos;s nearby…</div>
+          <div style={{ color: 'var(--h-text-dim)', fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.84rem' }}>Loading…</div>
         ) : routes.length === 0 ? (
           <div style={{ border: '1px dashed var(--h-border)', borderRadius: 14, padding: '0.8rem' }}>
-            <div style={{ fontSize: '0.86rem', color: 'var(--h-text-dim)' }}>Nothing concrete is live for this yet. Your signal seeds demand so the right plan or group can form.</div>
+            <div style={{ fontSize: '0.86rem', color: 'var(--h-text-dim)' }}>Nothing for this yet.</div>
             <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.55rem', flexWrap: 'wrap' }}>
-              <button onClick={onStartPlan} className={s.poppyBtn}>start the first plan</button>
-              <button onClick={onOpenCommunities} className={s.pulseBtn}>add a community</button>
+              <button onClick={onStartPlan} className={s.poppyBtn}>Start a plan</button>
+              <button onClick={onOpenCommunities} className={s.pulseBtn}>Add a community</button>
             </div>
           </div>
         ) : (
@@ -322,19 +318,19 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
               const action = route.kind === 'event' ? 'I’m in' : route.kind === 'club' ? (route.joined ? 'open' : route.membershipStatus === 'pending' ? 'requested' : route.joinMode === 'open' ? 'join' : 'request') : route.kind === 'community' ? 'open' : route.joined ? 'you’re down' : 'same here';
               const content = (
                 <>
-                  <span style={{ width: 36, height: 36, display: 'grid', placeItems: 'center', borderRadius: 11, background: index === 0 ? 'rgba(244,197,66,0.13)' : 'var(--h-surface-3)', fontSize: '1.15rem', flexShrink: 0 }}>{activity.emoji}</span>
+                  <span style={{ width: 36, height: 36, display: 'grid', placeItems: 'center', borderRadius: 11, background: index === 0 ? 'rgba(20,20,20,0.13)' : 'var(--h-surface-3)', fontSize: '1.15rem', flexShrink: 0 }}>{activity.emoji}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: 'block', fontWeight: 760, lineHeight: 1.2 }}>{route.title}</span>
                     <span style={{ display: 'block', marginTop: '0.16rem', color: 'var(--h-text-dim)', fontSize: '0.75rem' }}>{KIND_LABEL[route.kind]} · {whenLabel(route)}{route.memberCount ? ` · ${route.memberCount} in` : ''}</span>
-                    {route.reasons?.length > 0 && <span style={{ display: 'block', marginTop: '0.13rem', color: '#a74712', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem' }}>{route.reasons.join(' · ')}</span>}
+                    {route.reasons?.length > 0 && <span style={{ display: 'block', marginTop: '0.13rem', color: '#a74712', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem' }}>{route.reasons.join(' · ')}</span>}
                   </span>
-                  <span style={{ flexShrink: 0, fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#765600' }}>{action} →</span>
+                  <span style={{ flexShrink: 0, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text)', fontWeight: 600 }}>{capitalizeFirst(action)}</span>
                 </>
               );
-              const style = { width: '100%', display: 'flex', alignItems: 'center', gap: '0.65rem', textAlign: 'left' as const, border: `1px solid ${index === 0 ? 'rgba(244,197,66,0.38)' : 'var(--h-border)'}`, borderRadius: 14, background: index === 0 ? 'rgba(255,255,255,0.58)' : 'var(--h-surface-2)', padding: '0.62rem 0.7rem', color: 'var(--h-text)', textDecoration: 'none', cursor: 'pointer' };
+              const style = { width: '100%', display: 'flex', alignItems: 'center', gap: '0.65rem', textAlign: 'left' as const, border: `1px solid ${index === 0 ? 'rgba(20,20,20,0.38)' : 'var(--h-border)'}`, borderRadius: 14, background: index === 0 ? 'rgba(255,255,255,0.58)' : 'var(--h-surface-2)', padding: '0.62rem 0.7rem', color: 'var(--h-text)', textDecoration: 'none', cursor: 'pointer' };
               if (route.kind === 'community') return <a key={`${route.kind}-${route.id}`} href={route.url} target="_blank" rel="noopener noreferrer" onClick={() => openCommunity(route)} style={style}>{content}</a>;
               return <button key={`${route.kind}-${route.id}`} disabled={busy || (route.kind === 'intent' && route.joined)} onClick={() => {
-                if (route.kind === 'event') { onRsvp(route.id, 'yes'); toast('you’re in — it’s on your board 🎟️', 'success'); }
+                if (route.kind === 'event') { onRsvp(route.id, 'yes'); toast('You’re in. It’s on your plans.', 'success'); }
                 else if (route.kind === 'club') joinClub(route);
                 else joinIntent(route);
               }} style={{ ...style, opacity: busy ? 0.68 : 1 }}>{content}</button>;
@@ -342,10 +338,12 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
           </div>
         )}
         <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginTop: '0.65rem' }}>
-          <button onClick={onOpenScene} className={s.pulseBtnGhost}>see all plans</button>
-          <button onClick={onOpenCommunities} className={s.pulseBtnGhost}>browse communities</button>
+          <button onClick={onOpenScene} className={s.pulseBtnGhost}>All plans</button>
+          <button onClick={onOpenCommunities} className={s.pulseBtnGhost}>Communities</button>
         </div>
       </div>
     </section>
   );
 }
+
+function capitalizeFirst(text: string) { return text ? text.charAt(0).toUpperCase() + text.slice(1) : text; }
