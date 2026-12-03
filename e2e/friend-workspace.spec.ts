@@ -129,7 +129,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
  });
  test('Friend profile retains unsaved text when an explicit save fails',async({page})=>{
   let saves=0;await page.route('**/api/profile',r=>{if(r.request().method()==='PUT'){saves++;return r.fulfill({status:503,json:{error:'QA save unavailable'}});}return r.continue();});
-  await page.goto('/friends/profile');const bio=page.getByPlaceholder("who are you when you're not working? what's your ideal weekend?");
+  await page.goto('/friends/profile');const bio=page.getByLabel("About you", { exact:true });
   await bio.fill('Keep my Friend profile draft');expect(saves).toBe(0);
   await page.getByRole('button',{name:'Save my card'}).click();
   await expect(page.getByText('QA save unavailable',{exact:true})).toBeVisible();await expect(bio).toHaveValue('Keep my Friend profile draft');expect(saves).toBe(1);
