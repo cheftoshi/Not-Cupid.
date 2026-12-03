@@ -38,10 +38,8 @@
   color: var(--h-text-dim);
   cursor: pointer;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
   padding: 0.5rem 0.8rem;
-  text-transform: uppercase;
 }
 
 .loadOlder:disabled {
@@ -79,10 +77,8 @@
   margin: 0 0 0.3rem 0.2rem;
   color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.48rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .matchPhotoWrap {
@@ -137,11 +133,9 @@
   background: color-mix(in srgb, var(--h-surface) 88%, transparent);
   color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
   padding: 0.36rem 0.62rem;
-  text-transform: uppercase;
   backdrop-filter: blur(12px);
 }
 
@@ -157,10 +151,8 @@
   color: #26161c;
   padding: 0.55rem 0.7rem;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.5rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .matchVideo {
@@ -180,7 +172,6 @@
 .matchFacts span,
 .matchTags span {
   font-family: 'Inter', ui-monospace, monospace;
-  text-transform: uppercase;
 }
 
 .matchPrompts {
@@ -199,9 +190,7 @@
 .matchPrompts span {
   color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.46rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .matchPrompts strong {
@@ -215,8 +204,8 @@
 
 .matchKicker {
   color: #26161c;
-  font-size: 0.52rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .matchProfileBody h2 {
@@ -255,8 +244,7 @@
   border-radius: 999px;
   background: var(--h-surface);
   color: var(--h-text-dim);
-  font-size: 0.52rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
   line-height: 1.15;
   padding: 0.32rem 0.58rem;
 }
@@ -276,10 +264,8 @@
   color: #fff;
   cursor: pointer;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
   line-height: 1.25;
-  text-transform: uppercase;
   padding: 0.58rem 0.72rem;
   text-align: center;
 }
@@ -310,9 +296,7 @@
 .pendingPlanLock span {
   color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .pendingPlanLock strong {
@@ -406,9 +390,7 @@
 }
 .headerArch {
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
   color: var(--h-accent);
   background: var(--h-surface-2);
   padding: 0.12rem 0.5rem;
@@ -416,9 +398,7 @@
 }
 .headerStatus {
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.58rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  font-size: 0.8125rem;
   color: #26161c;
 }
 .headerStatusExpired { color: #c92a2a; }
@@ -444,9 +424,7 @@
   display: block;
   font-family: 'Inter', ui-monospace, monospace;
   font-style: normal;
-  font-size: 0.5rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: #26161c;
   margin-bottom: 0.35rem;
 }
@@ -499,9 +477,7 @@
 .decisionCard span {
   color: #d55314;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .decisionCard strong { color: var(--h-text); font-size: 1rem; }
@@ -524,9 +500,7 @@
 }
 .emptySub {
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: #26161c;
   margin: 0.6rem 0 1.1rem;
 }
@@ -566,9 +540,7 @@
   color: #26161c;
   padding: 0.55rem 0.85rem;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.54rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
@@ -588,9 +560,7 @@
   margin-bottom: 0.35rem;
   color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.5rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .coachCard strong {
@@ -628,7 +598,7 @@
   margin-top: 0.6rem;
   color: var(--h-text-faint);
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.44rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -681,11 +651,9 @@
 
 .bubbleTime {
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
+  font-size: 0.8125rem;
   margin-top: 0.4rem;
   opacity: 0.45;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* ============= INPUT ============= */
@@ -755,9 +723,7 @@
   color: #fff;
   cursor: pointer;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 
 .decisionBar button:last-child { border-color: var(--h-border); background: transparent; color: #a4382d; }
@@ -800,9 +766,7 @@
     color: var(--h-text-dim);
     cursor: pointer;
     font-family: 'Inter', ui-monospace, monospace;
-    font-size: 0.52rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
   }
 
   .mobileMatchTabs button[aria-selected='true'] {

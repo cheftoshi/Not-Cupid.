@@ -635,3 +635,6 @@
 
 /* Page titles use the display serif (December 2026 overhaul). */
 .introH1,.detailsTitle,.resultH1{font-family:var(--font-serif);font-weight:400;font-style:normal;letter-spacing:-.01em}
+/* December 2026: no icon column on path cards; sentence-case labels, no tracked caps. */
+.intentCard,.intentCard{grid-template-columns:minmax(0,1fr) 24px!important}
+.intentEyebrow,.sticker,.stickerGold,.label,.qDim,.resultEyebrow,.profileTitle,.profileLock,.matchBadge,.pathPill,.resendBtn,.resendTimer,.qSkip,.formNote,.verifyNote{text-transform:none!important;letter-spacing:0!important}

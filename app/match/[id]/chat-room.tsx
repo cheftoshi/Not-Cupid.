@@ -14,13 +14,13 @@ import CompatibilityReadPanel from './compatibility-read-panel';
 import { useChatRealtime } from '@/lib/use-chat-realtime';
 import { chatPollDelay } from '@/lib/realtime-policy';
 
-// Emoji labels for a partner's picked interests (mirrors INTEREST_OPTIONS).
+// Labels for a partner's picked interests (mirrors INTEREST_OPTIONS).
 const INTEREST_LABELS: Record<string, string> = {
-  food: '🍜 food', music: '🎵 music', sports: '🏟 sports', comedy: '🎤 comedy',
-  art: '🎨 art', theater: '🎭 theater', outdoor: '🌳 outdoor', nightlife: '🍸 nightlife',
-  coffee: '☕ coffee', films: '🎬 films', books: '📚 books', gaming: '🎮 gaming',
+  food: 'Food', music: 'Music', sports: 'Sports', comedy: 'Comedy',
+  art: 'Art', theater: 'Theater', outdoor: 'Outdoors', nightlife: 'Nightlife',
+  coffee: 'Coffee', films: 'Films', books: 'Books', gaming: 'Gaming',
 };
-const TIER_LABEL: Record<number, string> = { 1: 'the warm-up', 2: 'getting real', 3: 'all in' };
+const TIER_LABEL: Record<number, string> = { 1: 'The warm-up', 2: 'Getting real', 3: 'All in' };
 
 interface Props {
   matchId: string;
@@ -189,14 +189,14 @@ export default function ChatRoom({
   const otherAccepted = isUser1 ? !!liveMatch?.user_2_accepted : !!liveMatch?.user_1_accepted;
   const needsDecision = pendingAccept && !myAccepted && otherAccepted;
   const status = chatExpired
-    ? 'chat ended'
+    ? 'Chat ended'
     : needsDecision
-    ? 'your move · yes or pass'
+    ? 'Your move: yes or pass'
     : pendingAccept && myAccepted
-    ? 'waiting on their answer'
+    ? 'Waiting on their answer'
     : pendingAccept
-    ? 'choose to connect'
-    : 'active';
+    ? 'Choose to connect'
+    : 'Active';
 
   async function answerIncomingChoice(answer: 'yes' | 'pass') {
     if (decisionBusy) return;
@@ -247,7 +247,7 @@ export default function ChatRoom({
         });
       }
     } catch {
-      toast('older messages could not load — try again', 'error');
+      toast('Older messages could not load. Try again.', 'error');
     } finally {
       setLoadingOlder(false);
     }
@@ -293,7 +293,7 @@ export default function ChatRoom({
       await loadVibes();
     } catch {
       setVibesError(true);
-      toast('could not save that date idea — try again', 'error');
+      toast('Could not save that date idea. Try again.', 'error');
     } finally {
       setVibePending(null);
     }
@@ -386,9 +386,9 @@ export default function ChatRoom({
       const response = await fetch(`/api/matches/${matchId}/coach`, { method: 'POST' });
       const data = await parseResponse<{ coach?: LoveCoach; error?: string }>(response);
       if (response.ok && data.coach) setCoach(data.coach);
-      else toast(data.error || 'match coach is taking a breather — try again', 'error');
+      else toast(data.error || 'The match coach is busy. Try again.', 'error');
     } catch {
-      toast('match coach is taking a breather — try again', 'error');
+      toast('The match coach is busy. Try again.', 'error');
     } finally {
       setCoachBusy(false);
     }
@@ -466,7 +466,7 @@ export default function ChatRoom({
           <h1 className={styles.headerName}>{otherUser?.name || 'Match'}</h1>
           <div className={styles.headerMeta}>
             {otherUser?.archetype && <span className={styles.headerArch}>{otherUser.archetype}</span>}
-            {otherUser?.occupation && <span className={styles.headerArch}>💼 {otherUser.occupation}</span>}
+            {otherUser?.occupation && <span className={styles.headerArch}>{otherUser.occupation}</span>}
             <span className={`${styles.headerStatus} ${chatExpired ? styles.headerStatusExpired : ''}`}>
               {status}
             </span>
@@ -491,12 +491,12 @@ export default function ChatRoom({
               <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
               <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: 6, zIndex: 41, background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 12, boxShadow: '0 10px 30px rgba(11,11,11,0.14)', overflow: 'hidden', minWidth: 184 }}>
                 <button onClick={() => { setMenuOpen(false); setEndOpen(true); }}
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '0.8rem 1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.7rem', letterSpacing: '0.05em', color: 'var(--h-text)' }}>
-                  <span style={{ fontSize: '0.95rem' }}>💔</span> End match
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '0.8rem 1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.875rem', color: 'var(--h-text)' }}>
+                  End match
                 </button>
                 <button onClick={() => { setMenuOpen(false); setReportOpen(true); }}
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '0.8rem 1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.7rem', letterSpacing: '0.05em', color: '#c0392b', borderTop: '1px solid rgba(11,11,11,0.07)' }}>
-                  <span style={{ fontSize: '0.95rem' }}>🛡️</span> Report or block
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '0.8rem 1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.875rem', color: '#c0392b', borderTop: '1px solid rgba(11,11,11,0.07)' }}>
+                  Report or block
                 </button>
               </div>
             </>
@@ -512,12 +512,12 @@ export default function ChatRoom({
             aria-pressed={mobilePanel === panel}
             onClick={() => setMobilePanel(panel)}
           >
-            {panel}
+            {panel.charAt(0).toUpperCase() + panel.slice(1)}
           </button>
         ))}
         {!readOnly && (
           <button type="button" className={styles.mobileEndButton} onClick={() => setEndOpen(true)}>
-            end
+            End
           </button>
         )}
       </div>
@@ -530,14 +530,14 @@ export default function ChatRoom({
       <div className={styles.messages} ref={scrollRef} onScroll={trackScroll}>
         {hasOlder && (
           <button type="button" className={styles.loadOlder} onClick={loadOlderMessages} disabled={loadingOlder}>
-            {loadingOlder ? 'loading…' : 'load earlier messages'}
+            {loadingOlder ? 'Loading…' : 'Load earlier messages'}
           </button>
         )}
 
 
         {needsDecision && (
           <div className={styles.decisionCard} role="region" aria-label={`Choose whether to connect with ${firstName}`}>
-            <span>they chose you</span>
+            <span>They chose you</span>
             <strong>Do you want to connect with {firstName}?</strong>
             <p>Review the profile, then choose Yes or Pass. Either answer is okay.</p>
           </div>
@@ -546,13 +546,13 @@ export default function ChatRoom({
         {!readOnly && !pendingAccept && messages.length > 0 && <details className={styles.optionalHelp}><summary>Optional AI conversation help</summary>
         {!readOnly && !pendingAccept && messages.length > 0 && !coach && (
           <button type="button" className={styles.coachTrigger} onClick={loadCoach} disabled={coachBusy}>
-            {coachBusy ? 'thinking…' : '✦ make the next move easier'}
+            {coachBusy ? 'Thinking…' : 'Make the next move easier'}
           </button>
         )}
 
         {!readOnly && !pendingAccept && coach && messages.length > 0 && (
           <div className={styles.coachCard}>
-            <div className={styles.coachKicker}>{coach.source === 'ai' ? '✦ AI match coach' : '✦ match coach'}</div>
+            <div className={styles.coachKicker}>{coach.source === 'ai' ? 'AI match coach' : 'Match coach'}</div>
             <strong>{coach.headline}</strong>
             <p>{coach.nextMove}</p>
             {coach.openers.length > 0 && (
@@ -571,16 +571,16 @@ export default function ChatRoom({
         {messages.length === 0 ? (
           <div className={styles.empty}>
             <div className={styles.emptyTitle}>{readOnly ? 'Conversation ended' : needsDecision ? `${firstName} chose you.` : pendingAccept ? `Waiting for ${firstName} to connect` : 'Start with hello.'}</div>
-            <div className={styles.emptySub}>{readOnly ? 'no messages were sent before it ended.' : needsDecision ? 'review their profile · choose below' : pendingAccept ? 'Chat opens when you both say yes. In the meantime, get to know their profile.' : 'A small question is a good place to start.'}</div>
+            <div className={styles.emptySub}>{readOnly ? 'No messages were sent before it ended.' : needsDecision ? 'Review their profile, then choose below.' : pendingAccept ? 'Chat opens when you both say yes. In the meantime, get to know their profile.' : 'A small question is a good place to start.'}</div>
             {!readOnly && !pendingAccept && !coach && (
               <button type="button" className={styles.coachTrigger} onClick={loadCoach} disabled={coachBusy}>
-                {coachBusy ? 'Preparing a suggestion…' : '✦ ask the AI match coach'}
+                {coachBusy ? 'Preparing a suggestion…' : 'Ask the AI match coach'}
               </button>
             )}
             {!readOnly && !pendingAccept && (
               coach ? (
                 <div className={styles.coachCard}>
-                  <div className={styles.coachKicker}>{coach.source === 'ai' ? '✦ AI match coach' : '✦ match coach'}</div>
+                  <div className={styles.coachKicker}>{coach.source === 'ai' ? 'AI match coach' : 'Match coach'}</div>
                   <strong>{coach.headline}</strong>
                   <p>{coach.why}.</p>
                   <div className={styles.coachOpeners}>
@@ -616,9 +616,9 @@ export default function ChatRoom({
               <div className={styles.bubbleBody}>{msg.body}</div>
               <div className={styles.bubbleTime}>
                 {msg.pending
-                  ? 'sending…'
+                  ? 'Sending…'
                   : messageTime(msg.created_at)}
-                {seen && msg.id === lastMine.id ? ' · seen ✓' : ''}
+                {seen && msg.id === lastMine.id ? ' · Seen' : ''}
               </div>
             </div>
             ));
@@ -639,15 +639,15 @@ export default function ChatRoom({
 
       {readOnly ? (
         <div style={{ padding: '0.9rem 1rem', textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.85rem', borderTop: '1px solid var(--h-border)' }}>
-          this conversation has ended — you can still read it, but messages are closed.
+          This conversation has ended. You can still read it, but messages are closed.
         </div>
       ) : needsDecision ? (
         <div className={styles.decisionBar}>
           <button type="button" disabled={decisionBusy} onClick={() => answerIncomingChoice('yes')}>
-            {decisionBusy ? 'saving…' : `yes, connect with ${firstName}`}
+            {decisionBusy ? 'Saving…' : `Yes, connect with ${firstName}`}
           </button>
           <button type="button" disabled={decisionBusy} onClick={() => answerIncomingChoice('pass')}>
-            pass
+            Pass
           </button>
         </div>
       ) : pendingAccept ? (
@@ -659,7 +659,7 @@ export default function ChatRoom({
             type="text"
             value={input}
             onChange={(e) => { setInput(e.target.value); if (e.target.value) pingTyping(); }}
-            placeholder={chatExpired ? 'chat ended' : pendingAccept ? `say hi — your message connects you with ${firstName}` : placeholder}
+            placeholder={chatExpired ? 'Chat ended' : pendingAccept ? `Say hi. Your message connects you with ${firstName}` : placeholder}
             disabled={chatExpired}
             /* NOT disabled while sending — disabling an input mid-send dismisses
                the iOS keyboard, so every message cost a re-tap to keep typing.
@@ -694,7 +694,7 @@ export default function ChatRoom({
           </div>
           {otherUser?.intro_video_preview_url && (
             <div className={styles.matchVideoWrap}>
-              <div className={styles.matchVideoLabel}>🎬 {firstName} in 30 seconds</div>
+              <div className={styles.matchVideoLabel}>{firstName} in 30 seconds</div>
               {/* User-uploaded profile clips do not have a separate caption track. */}
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <video
@@ -708,7 +708,7 @@ export default function ChatRoom({
             </div>
           )}
           <div className={styles.matchProfileBody}>
-            <div className={styles.matchKicker}>your connection</div>
+            <div className={styles.matchKicker}>Your connection</div>
             <h2>{otherUser?.name || 'Match'}{otherUser?.age ? <span>, {otherUser.age}</span> : null}</h2>
             <div className={styles.matchFacts}>
               {otherUser?.archetype && <span>{otherUser.archetype}</span>}
@@ -747,7 +747,7 @@ export default function ChatRoom({
                 )}
                 {(profileVibes.length > 0 || profileValues.length > 0 || connectionStyle) && (
                   <div style={{ display: 'grid', gap: '0.55rem', padding: '0.75rem', border: '1px solid rgba(38,22,28,0.2)', borderRadius: 12, background: 'rgba(240,82,75,0.05)' }}>
-                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#26161c' }}>compatibility profile</div>
+                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c' }}>compatibility profile</div>
                     {connectionStyle && <strong style={{ fontSize: '0.82rem' }}>connection style · {connectionStyle}</strong>}
                     {profileVibes.length > 0 && (
                       <div className={styles.matchTags}>
@@ -761,7 +761,7 @@ export default function ChatRoom({
                     )}
                   </div>
                 )}
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.48rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2d7a4f' }}>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#2d7a4f' }}>
                   ✓ full compatibility profile included
                 </div>
               </>
@@ -774,36 +774,36 @@ export default function ChatRoom({
         <div className={styles.vibesInner} id="date-plans">
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start' }}>
             <div>
-              <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#26161c', marginBottom: '0.35rem' }}>one easy plan</div>
-              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1.45rem', lineHeight: 1.08, color: 'var(--h-text)' }}>make meeting feel simple.</div>
+              <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', marginBottom: '0.35rem' }}>One easy plan</div>
+              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1.45rem', lineHeight: 1.08, color: 'var(--h-text)' }}>Make meeting feel simple.</div>
             </div>
             {!pendingAccept && (
               <button onClick={() => setFeedbackOpen(true)} className={styles.dateDoneButton}>
-                we went on a date
+                We went on a date
               </button>
             )}
           </div>
           {vibes?.dateNumber && (
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.3rem' }}>
-              you &amp; {firstName} · date {vibes.dateNumber} · {TIER_LABEL[vibes.dateNumber] || ''}
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: 'var(--h-text-dim)', marginTop: '0.3rem' }}>
+              You and {firstName} · Date {vibes.dateNumber} · {TIER_LABEL[vibes.dateNumber] || ''}
             </div>
           )}
 
           {pendingAccept ? (
             <div className={styles.pendingPlanLock}>
-              <span>plan together after the mutual yes</span>
+              <span>Plan together after the mutual yes</span>
               <strong>{needsDecision ? 'Your invitation is waiting.' : `Waiting for ${firstName} to connect.`}</strong>
               <p>Once you both say yes, you can chat and privately pick date ideas together.</p>
             </div>
           ) : (
           <>
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.1rem 0 0.6rem' }}>Shared date ideas</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', margin: '1.1rem 0 0.6rem' }}>Shared date ideas</div>
           {vibesError ? (
             <div style={{ color: 'var(--h-text-dim)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem' }}>
-              date vibes couldn’t load — <button onClick={loadVibes} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontStyle: 'normal', color: '#c4302a', textDecoration: 'underline', cursor: 'pointer' }}>try again</button>
+              Date ideas couldn’t load. <button onClick={loadVibes} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontStyle: 'normal', color: '#c4302a', textDecoration: 'underline', cursor: 'pointer' }}>Try again</button>
             </div>
           ) : !vibes ? (
-            <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem' }}>loading…</div>
+            <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem' }}>Loading…</div>
           ) : vibes.mutualMatches?.length ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {vibes.mutualMatches.map((a: any) => (
@@ -815,19 +815,19 @@ export default function ChatRoom({
                       {[a.venue, a.whenLabel].filter(Boolean).join(' · ')}
                     </div>
                   )}
-                  {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#26161c', textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem' }}>details ↗</a>}
+                  {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem' }}>Details</a>}
                 </div>
               ))}
             </div>
           ) : (
             <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', lineHeight: 1.45 }}>
-              nothing locked in yet — pick the same things below and what you <em>both</em> want locks in here.
+              Nothing locked in yet. Pick ideas below, and anything you <em>both</em> pick shows up here.
             </div>
           )}
 
           {/* MULTIPLE CHOICE — curated date ideas stay primary while live-event
               APIs are held back from the main chat surface. */}
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>pick one you&apos;d actually do</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>Pick one you&apos;d actually do</div>
           {!vibes ? (
             null
           ) : (() => {
@@ -839,27 +839,27 @@ export default function ChatRoom({
             return (
               <>
                 {curated.length === 0 ? (
-                  <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', lineHeight: 1.45 }}>no date ideas left right now — check back soon.</div>
+                  <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', lineHeight: 1.45 }}>No date ideas left right now. Check back soon.</div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     {curated.slice(0, 3).map((option: any, index: number) => (
                       <div key={option.id}>
-                        {index === 0 && <div className={styles.planStartLabel}>best place to start</div>}
+                        {index === 0 && <div className={styles.planStartLabel}>Best place to start</div>}
                         {renderVibeOption(option)}
                       </div>
                     ))}
-                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-faint)', textAlign: 'center', marginTop: '0.2rem' }}>tap to pick · locks when you both choose it</div>
+                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: 'var(--h-text-faint)', textAlign: 'center', marginTop: '0.2rem' }}>Tap to pick. It locks when you both choose it.</div>
                   </div>
                 )}
                 <div className={styles.liveHoldNote}>
-                  live events are being tuned. for now, use these curated prompts to find the first plan you both actually want.
+                  Live events are coming soon. For now, pick from these ideas to find a first plan you both want.
                 </div>
               </>
             );
           })()}
-          <a href={`/match/${matchId}/date-vibes`} style={{ display: 'block', textAlign: 'center', marginTop: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#26161c', textDecoration: 'none' }}>see more date ideas ↗</a>
+          <a href={`/match/${matchId}/date-vibes`} style={{ display: 'block', textAlign: 'center', marginTop: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', textDecoration: 'none' }}>See more date ideas</a>
 
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>{firstName}&apos;s vibe</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>{firstName}&apos;s vibe</div>
           {vibes?.partnerInterests?.length ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
               {vibes.partnerInterests.map((i: string) => (
@@ -867,7 +867,7 @@ export default function ChatRoom({
               ))}
             </div>
           ) : (
-            <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.82rem' }}>they haven&apos;t picked their interests yet.</div>
+            <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.82rem' }}>They haven&apos;t picked their interests yet.</div>
           )}
           </>
           )}

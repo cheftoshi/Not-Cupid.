@@ -21,9 +21,9 @@ interface ServerState {
 
 // Date-meter copy per tier.
 const TIER_COPY: Record<number, { label: string; tagline: string }> = {
-  1: { label: 'the warm-up', tagline: 'keep it light & public — coffee, a walk, a museum.' },
-  2: { label: 'getting closer', tagline: 'go longer — dinner, a show, something you do together.' },
-  3: { label: 'the one that counts', tagline: 'go deeper — cook in, a day trip, the kind of date you remember.' },
+  1: { label: 'The warm-up', tagline: 'Keep it light and public: coffee, a walk, a museum.' },
+  2: { label: 'Getting closer', tagline: 'Go longer: dinner, a show, something you do together.' },
+  3: { label: 'The one that counts', tagline: 'Go deeper: cook in, a day trip, the kind of date you remember.' },
 };
 
 export default function DateVibesClient({ matchId, currentUserId, partnerName }: Props) {
@@ -108,10 +108,10 @@ export default function DateVibesClient({ matchId, currentUserId, partnerName }:
   }
 
   if (phase === 'loading' && !state) {
-    return <CenteredMsg text="loading the vibes…" />;
+    return <CenteredMsg text="Loading date ideas…" />;
   }
   if (error && !state) {
-    return <CenteredMsg text={`couldn't load: ${error}`} tone="error" />;
+    return <CenteredMsg text={`Couldn't load: ${error}`} tone="error" />;
   }
 
   return (
@@ -193,8 +193,8 @@ function DateMeter({ dateNumber }: { dateNumber: number }) {
           );
         })}
       </div>
-      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', marginBottom: 4 }}>
-        date {dateNumber} · {copy.label}
+      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: 13, color: '#26161c', marginBottom: 4 }}>
+        Date {dateNumber} · {copy.label}
       </div>
       <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: 14, color: 'var(--h-text-dim)', lineHeight: 1.45 }}>
         {copy.tagline}
@@ -208,14 +208,14 @@ function Header({ partnerName, matchId }: { partnerName: string; matchId: string
   const first = partnerName.split(' ')[0];
   return (
     <div style={{ marginBottom: 24 }}>
-      <a href={`/match/${matchId}`} style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none' }}>
-        ← back to chat with {first}
+      <a href={`/match/${matchId}`} style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c', textDecoration: 'none' }}>
+        Back to chat with {first}
       </a>
       <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 36, color: 'var(--h-text)', margin: '14px 0 6px 0', lineHeight: 1.1 }}>
-        Date vibes <span style={{ color: '#26161c' }}>·</span> you &amp; {first}
+        Date ideas with {first}
       </h1>
       <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 14, margin: 0, lineHeight: 1.5 }}>
-        Swipe through things you'd actually do together. When you both swipe ✓ on the same thing, it's locked in as a "we both want this." No one sees the other's no's.
+        Swipe through things you'd actually do together. When you both say yes to the same idea, it locks in. Nobody sees the other's passes.
       </p>
     </div>
   );
@@ -226,8 +226,8 @@ function MutualMatches({ matches, partnerName }: { matches: Activity[]; partnerN
   const first = partnerName.split(' ')[0];
   return (
     <div style={{ background: 'var(--h-surface-2)', border: '1px solid rgba(240,82,75,0.4)', borderRadius: 14, padding: 18, marginBottom: 24 }}>
-      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>
-        ✦ you both want this {matches.length > 1 ? `(${matches.length})` : ''}
+      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c', marginBottom: 10 }}>
+        You both want this {matches.length > 1 ? `(${matches.length})` : ''}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {matches.map((a) => (
@@ -239,15 +239,15 @@ function MutualMatches({ matches, partnerName }: { matches: Activity[]; partnerN
               </div>
             </div>
             {a.url && (
-              <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#26161c', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                tickets →
+              <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                Tickets
               </a>
             )}
           </div>
         ))}
       </div>
       <p style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: 13, color: 'var(--h-text-dim)', margin: '12px 0 0 0' }}>
-        send {first} a message and lock in the time →
+        Send {first} a message and lock in the time.
       </p>
     </div>
   );
@@ -268,17 +268,17 @@ function Picker({
   const partnerHas = new Set(partnerInterests);
   return (
     <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, padding: 24 }}>
-      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
-        let's set your date vibes
+      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c', marginBottom: 10 }}>
+        Set your date ideas
       </div>
       <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 22, color: 'var(--h-text)', margin: '0 0 8px 0', lineHeight: 1.2 }}>
         What's the first vibe date?
       </h2>
       <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 13, marginTop: 0, marginBottom: 18, lineHeight: 1.5 }}>
-        Pick 3-8 things you're into — we'll use both of your picks to filter the deck.
+        Pick 3 to 8 things you're into. We use both of your picks to filter the deck.
         {partnerInterests.length > 0
           ? <> {first} has already picked {partnerInterests.length}. The <span style={{ color: '#26161c' }}>⋆</span> shows overlap.</>
-          : <> {first} hasn't picked yet — that's fine, the deck still works.</>
+          : <> {first} hasn't picked yet. The deck still works.</>
         }
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 22 }}>
@@ -291,9 +291,9 @@ function Picker({
               type="button"
               onClick={() => onToggle(opt.value)}
               style={{
-                background: on ? '#0e0c1a' : 'var(--h-surface)',
-                color: on ? '#f6f6f6' : 'var(--h-text)',
-                border: `1px solid ${on ? '#0e0c1a' : 'var(--h-border)'}`,
+                background: on ? '#d6392f' : 'var(--h-surface)',
+                color: on ? '#fff' : 'var(--h-text)',
+                border: `1px solid ${on ? '#d6392f' : 'var(--h-border)'}`,
                 padding: '10px 16px',
                 fontFamily: 'DM Sans, sans-serif',
                 fontSize: 14,
@@ -303,7 +303,7 @@ function Picker({
                 transition: 'all 0.15s',
               }}
             >
-              {opt.label}{overlap && <span style={{ marginLeft: 6, color: on ? '#c8c4dc' : '#26161c' }}>⋆</span>}
+              {opt.label}{overlap && <span style={{ marginLeft: 6, color: on ? '#fff' : '#c4302a' }}>⋆</span>}
             </button>
           );
         })}
@@ -313,20 +313,20 @@ function Picker({
         onClick={onSave}
         disabled={saving || picked.length === 0}
         style={{
-          background: '#0e0c1a',
-          color: '#f6f6f6',
+          background: '#d6392f',
+          color: '#fff',
+          borderRadius: 999,
           border: 'none',
           padding: '14px 28px',
           fontFamily: 'DM Sans, system-ui, sans-serif',
-          fontSize: 12,
-          letterSpacing: '0.14em',
-          textTransform: 'uppercase',
+          fontSize: 15,
+          fontWeight: 600,
           cursor: picked.length === 0 ? 'not-allowed' : (saving ? 'wait' : 'pointer'),
           opacity: picked.length === 0 ? 0.4 : (saving ? 0.7 : 1),
           width: '100%',
         }}
       >
-        {saving ? 'saving…' : `lock in ${picked.length || 0} → start swiping`}
+        {saving ? 'Saving…' : `Save ${picked.length || 0} and start swiping`}
       </button>
     </div>
   );
@@ -348,12 +348,11 @@ function Deck({
   if (!card) {
     return (
       <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, padding: 32, textAlign: 'center' }}>
-        <div style={{ fontSize: 40, marginBottom: 8 }}>✓</div>
         <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 24, color: 'var(--h-text)', margin: '0 0 10px 0' }}>You're through the deck.</h2>
         <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 14, lineHeight: 1.6, margin: '0 0 18px 0' }}>
-          Want more options? Add some interests, or refresh later — new live events drop in regularly.
+          Want more options? Add some interests, or check back later for new events.
         </p>
-        <button type="button" onClick={onChangeInterests} style={btnSecondary}>change interests</button>
+        <button type="button" onClick={onChangeInterests} style={btnSecondary}>Change interests</button>
       </div>
     );
   }
@@ -361,11 +360,11 @@ function Deck({
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: 'var(--h-text-dim)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-          {remaining} left in deck
+        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: 'var(--h-text-dim)' }}>
+          {remaining} left
         </div>
-        <button type="button" onClick={onChangeInterests} style={{ background: 'transparent', border: 'none', fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#c4302a', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}>
-          edit interests
+        <button type="button" onClick={onChangeInterests} style={{ background: 'transparent', border: 'none', fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#c4302a', cursor: 'pointer' }}>
+          Edit interests
         </button>
       </div>
 
@@ -373,10 +372,10 @@ function Deck({
 
       <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
         <button type="button" onClick={() => onSwipe('no')} style={{ ...btnSecondary, flex: 1 }}>
-          ✕  pass
+          Pass
         </button>
         <button type="button" onClick={() => onSwipe('yes')} style={{ ...btnPrimary, flex: 1 }}>
-          ✓  I'm in
+          I'm in
         </button>
       </div>
     </div>
@@ -392,7 +391,7 @@ function ActivityCard({ card }: { card: Activity }) {
       )}
       <div style={{ padding: 22 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#26161c', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c' }}>
             {card.category}{sourceBadge(card.source)}
           </span>
           {card.whenLabel && (
@@ -407,12 +406,12 @@ function ActivityCard({ card }: { card: Activity }) {
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {card.venue && (
-            <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-accent)', padding: '4px 10px', borderRadius: 999, fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, letterSpacing: '0.08em' }}>
-              📍 {card.venue}
+            <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-accent)', padding: '4px 10px', borderRadius: 999, fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13 }}>
+              {card.venue}
             </span>
           )}
           {card.tags.map((t) => (
-            <span key={t} style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', padding: '4px 10px', borderRadius: 999, fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, letterSpacing: '0.08em' }}>
+            <span key={t} style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', padding: '4px 10px', borderRadius: 999, fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13 }}>
               {t}
             </span>
           ))}
@@ -425,11 +424,10 @@ function ActivityCard({ card }: { card: Activity }) {
 function CelebrateModal({ activity, partnerName, onClose }: { activity: Activity; partnerName: string; onClose: () => void }) {
   const first = partnerName.split(' ')[0];
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(14,12,26,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 50 }} onClick={onClose}>
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(38,22,28,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 50 }} onClick={onClose}>
       <div style={{ background: 'var(--h-surface)', borderRadius: 14, maxWidth: 440, width: '100%', padding: 28, textAlign: 'center', border: '2px solid #d6392f' }} onClick={(e) => e.stopPropagation()}>
-        <div style={{ fontSize: 44, marginBottom: 8 }}>✦</div>
-        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
-          you both said yes
+        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: '#26161c', marginBottom: 10 }}>
+          You both said yes
         </div>
         <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 26, color: 'var(--h-text)', margin: '0 0 12px 0', lineHeight: 1.2 }}>
           {activity.title}
@@ -437,7 +435,7 @@ function CelebrateModal({ activity, partnerName, onClose }: { activity: Activity
         <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 14, lineHeight: 1.6, margin: '0 0 22px 0' }}>
           You and {first} both want this. Message them and lock in the time.
         </p>
-        <button type="button" onClick={onClose} style={btnPrimary}>keep swiping</button>
+        <button type="button" onClick={onClose} style={btnPrimary}>Keep swiping</button>
       </div>
     </div>
   );
@@ -445,9 +443,9 @@ function CelebrateModal({ activity, partnerName, onClose }: { activity: Activity
 
 function sourceBadge(source: Activity['source']): string {
   switch (source) {
-    case 'ticketmaster':    return ' · live';
-    case 'yelp':            return ' · trending';
-    case 'boston-calendar': return " · editor's pick";
+    case 'ticketmaster':    return ' · Live';
+    case 'yelp':            return ' · Trending';
+    case 'boston-calendar': return " · Editor's pick";
     default:                return '';
   }
 }
@@ -455,21 +453,20 @@ function sourceBadge(source: Activity['source']): string {
 function CenteredMsg({ text, tone }: { text: string; tone?: 'error' }) {
   return (
     <main style={{ minHeight: '100vh', background: 'var(--h-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-      <p style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 12, color: tone === 'error' ? '#d94f3d' : 'var(--h-text-dim)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>{text}</p>
+      <p style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 13, color: tone === 'error' ? '#d94f3d' : 'var(--h-text-dim)' }}>{text}</p>
     </main>
   );
 }
 
 // ─── Inline button styles (shared) ───────────────────────────────────────
 const btnPrimary: React.CSSProperties = {
-  background: '#0e0c1a',
-  color: '#f6f6f6',
+  background: '#d6392f',
+  color: '#fff',
   border: 'none',
+  borderRadius: 999,
   padding: '16px 24px',
   fontFamily: 'DM Sans, system-ui, sans-serif',
-  fontSize: 12,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  fontSize: 15,
   cursor: 'pointer',
   fontWeight: 600,
 };
@@ -477,11 +474,10 @@ const btnSecondary: React.CSSProperties = {
   background: 'transparent',
   color: 'var(--h-text-dim)',
   border: '1px solid var(--h-border)',
+  borderRadius: 999,
   padding: '16px 24px',
   fontFamily: 'DM Sans, system-ui, sans-serif',
-  fontSize: 12,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  fontSize: 15,
   cursor: 'pointer',
   fontWeight: 600,
 };

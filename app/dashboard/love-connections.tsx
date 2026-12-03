@@ -23,17 +23,17 @@ export type LoveConnectionCard = {
 type Filter = 'all' | 'archived' | LoveConnectionCard['status'];
 
 const FILTERS: Array<{ key: Filter; label: string }> = [
-  { key: 'all', label: 'all' },
-  { key: 'your-move', label: 'your move' },
-  { key: 'chatting', label: 'chatting' },
-  { key: 'waiting', label: 'waiting' },
-  { key: 'archived', label: 'archived' },
+  { key: 'all', label: 'All' },
+  { key: 'your-move', label: 'Your move' },
+  { key: 'chatting', label: 'Chatting' },
+  { key: 'waiting', label: 'Waiting' },
+  { key: 'archived', label: 'Archived' },
 ];
 
 function statusCopy(status: LoveConnectionCard['status']): string {
-  if (status === 'your-move') return 'they chose you · decide yes or pass';
-  if (status === 'chatting') return 'chat open';
-  return 'you chose them · waiting on their answer';
+  if (status === 'your-move') return 'They chose you. Say yes or pass.';
+  if (status === 'chatting') return 'Chat open';
+  return 'You chose them. Waiting on their answer.';
 }
 
 export default function LoveConnections({
@@ -73,13 +73,13 @@ export default function LoveConnections({
     <section className={styles.loveConnections} data-perf-region="love-connections" id="connections" aria-labelledby="love-connections-title">
       <div className={styles.loveConnectionsHead}>
         <div>
-          <div className={styles.panelKicker}>your connections</div>
+          <div className={styles.panelKicker}>Your connections</div>
           <h2 id="love-connections-title">Your next move.</h2>
           <p>
             {yourMoveCount > 0 ? `${yourMoveCount} ${yourMoveCount === 1 ? 'choice needs' : 'choices need'} your answer. Viewing profiles and replying are free.` : 'Review a choice, say hello, or explore your roster below.'}
           </p>
         </div>
-        <a href="#roster">see your options →</a>
+        <a href="#roster">See your options</a>
       </div>
 
       {connections.length > 0 ? (
@@ -93,7 +93,7 @@ export default function LoveConnections({
           {needsStarterCount > 0 && yourMoveCount === 0 && (
             <div className={styles.connectionDecisionCallout} role="status">
               <strong>{needsStarterCount} mutual {needsStarterCount === 1 ? 'match is' : 'matches are'} ready.</strong>
-              <span>The chat is open. Start with one specific question—the match coach can help.</span>
+              <span>The chat is open. Start with one specific question. The match coach can help.</span>
             </div>
           )}
           <div className={styles.connectionFilters} role="group" aria-label="Filter Love Line connections">
@@ -138,9 +138,9 @@ export default function LoveConnections({
                 </a>
                 <div className={styles.connectionActions}>
                   <a href={`/match/${connection.matchId}`} onClick={() => trackLoveEvent(connection.needsStarter ? 'mutual_chat_open' : 'profile_open', { matchId: connection.matchId })}>
-                    {connection.status === 'your-move' ? 'review & decide' : connection.needsStarter ? 'start chat' : connection.status === 'chatting' ? 'open chat' : 'view profile'}
+                    {connection.status === 'your-move' ? 'Review and decide' : connection.needsStarter ? 'Start chat' : connection.status === 'chatting' ? 'Open chat' : 'View profile'}
                   </a>
-                  <button type="button" onClick={() => setEnding(connection)}>end</button>
+                  <button type="button" onClick={() => setEnding(connection)}>End</button>
                 </div>
               </article>
             )) : (
@@ -151,7 +151,7 @@ export default function LoveConnections({
       ) : (
         <div className={styles.connectionEmpty}>
           <p>No connections yet. Your curated choices are ready below.</p>
-          <a href="#roster">see your options →</a>
+          <a href="#roster">See your options</a>
         </div>
       )}
 

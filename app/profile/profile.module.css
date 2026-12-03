@@ -292,7 +292,7 @@
   transition: all 0.15s;
 }
 
-.uploadButton:hover { background: #2a2a2a; }
+.uploadButton:hover { background: #b52d25; }
 
 .fileInput { display: none; }
 
@@ -590,7 +590,7 @@
   transition: all 0.15s;
 }
 
-.saveButton:hover:not(:disabled) { background: #2a2a2a; }
+.saveButton:hover:not(:disabled) { background: #b52d25; }
 .saveButton:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .message {

@@ -219,15 +219,15 @@ export default function RosterPicker({
   const rotationMs = nextRotationAt ? new Date(nextRotationAt).getTime() - clock : 0;
   const rotationLabel = (() => {
     if (!nextRotationAt) return null;
-    if (rotationMs <= 0) return 'checking your roster now';
+    if (rotationMs <= 0) return 'Checking your roster now';
     const target = new Date(nextRotationAt);
     const today = new Date(clock);
     const tomorrow = new Date(clock);
     tomorrow.setDate(tomorrow.getDate() + 1);
     if (target.toDateString() === today.toDateString()) {
-      return `next roster check today at ${target.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+      return `Next roster check today at ${target.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
     }
-    if (target.toDateString() === tomorrow.toDateString()) return 'next roster check tomorrow';
+    if (target.toDateString() === tomorrow.toDateString()) return 'Next roster check tomorrow';
     return `next roster check ${target.toLocaleDateString('en-US', { weekday: 'long' })}`;
   })();
 
@@ -395,7 +395,7 @@ export default function RosterPicker({
     return (
       <div className={styles.loveRoster}>
         <SkeletonStyles />
-        <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginBottom: '0.9rem' }}>
+        <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-dim)', marginBottom: '0.9rem' }}>
           finding your people…
         </p>
         <div className={horizontal ? styles.loveRosterSkeleton : styles.loveRosterGrid}>
@@ -429,8 +429,8 @@ export default function RosterPicker({
             <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: '0.95rem', lineHeight: 1.55, maxWidth: 460, margin: '0 auto' }}>
               this has happened a few times now, so we&apos;ve paused your account on both lines. if you think that&apos;s a mistake, email us and we&apos;ll take a look.
             </p>
-            <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', marginTop: '1.3rem', background: '#d6392f', color: '#fff', borderRadius: 999, padding: '0.8rem 1.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none' }}>
-              email match@notcupid.com →
+            <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', marginTop: '1.3rem', background: '#d6392f', color: '#fff', borderRadius: 999, padding: '0.8rem 1.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, textDecoration: 'none' }}>
+              Email match@notcupid.com
             </a>
           </>
         ) : (
@@ -441,7 +441,7 @@ export default function RosterPicker({
             <div style={{ marginTop: '1.5rem' }}>
               <ReactivateButton />
             </div>
-            <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-faint)', marginTop: '0.9rem' }}>
+            <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-faint)', marginTop: '0.9rem' }}>
               your profile &amp; past matches stay exactly as they are
             </p>
           </>
@@ -454,8 +454,7 @@ export default function RosterPicker({
   if (roster.length === 0 && liveConnections.length === 0) {
     return (
       <div style={emptyWrap}>
-        <div style={{ fontSize: '2.4rem', marginBottom: '0.75rem' }}>✦</div>
-        <h2 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontSize: '1.75rem', color: 'var(--h-text)', margin: '0 0 0.5rem' }}>No new people to show right now</h2>
+                <h2 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontSize: '1.75rem', color: 'var(--h-text)', margin: '0 0 0.5rem' }}>No new people to show right now</h2>
         <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: '0.95rem', lineHeight: 1.55, maxWidth: 440, margin: '0 auto' }}>
           Try a wider distance or check back later.
         </p>
@@ -480,35 +479,35 @@ export default function RosterPicker({
       `}</style>
       {/* slim header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.9rem' }}>
-        <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--h-text-dim)' }}>
-          {roster.length} options · {pro ? 'extra picks included with Pro' : `${includedRemaining} of ${includedPicks} included picks left`} · profiles are free
+        <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-dim)' }}>
+          {roster.length} options · {pro ? 'Extra picks included with Pro' : `${includedRemaining} of ${includedPicks} included picks left`} · Profiles are free
         </span>
         {horizontal && roster.length > 0 && (
-          <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-faint)' }}>scroll →</span>
+          <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-faint)' }}>Scroll</span>
         )}
       </div>
 
       {rotationLabel && (
-        <div style={{ margin: '-0.45rem 0 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--h-accent)' }}>
-          {rotationLabel} · fresh people appear when compatible options are available
+        <div style={{ margin: '-0.45rem 0 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-accent)' }}>
+          {rotationLabel}. New people appear when there’s a good fit.
         </div>
       )}
 
       {atCapacity && (
         <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(240,82,75,0.4)', color: 'var(--h-accent-2)', borderRadius: 12, padding: '0.75rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>
-          you reached the {maxConnections}-connection safety limit. profiles stay browseable, but open another only after you genuinely end one.
+          You’ve reached the {maxConnections}-connection limit. You can still browse profiles, and you can open a new connection after you end one.
         </div>
       )}
 
       {!atCapacity && !pro && includedRemaining === 0 && (
         <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(240,82,75,0.35)', color: 'var(--h-text)', borderRadius: 12, padding: '0.8rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.86rem', textAlign: 'center', lineHeight: 1.5 }}>
-          you used this roster&apos;s {includedPicks} included picks. every profile stays free to view; each extra distinct connection is a one-time $0.99.
+          You’ve used this roster’s {includedPicks} included picks. Profiles stay free to view, and each extra connection is a one-time $0.99.
         </div>
       )}
 
       {!pro && connectionCreditCount > 0 && (
-        <div style={{ background: 'rgba(37,122,79,0.08)', border: '1px solid rgba(45,122,79,0.35)', color: '#2d7a4f', borderRadius: 12, padding: '0.8rem 0.95rem', marginBottom: '1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.5 }}>
-          ✓ {connectionCreditCount === 1 ? 'one in-app Love credit is ready' : `${connectionCreditCount} in-app Love credits are ready`} · your next {connectionCreditCount === 1 ? 'extra connection is' : 'extra connections are'} covered
+        <div style={{ background: 'rgba(37,122,79,0.08)', border: '1px solid rgba(45,122,79,0.35)', color: '#2d7a4f', borderRadius: 12, padding: '0.8rem 0.95rem', marginBottom: '1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, textAlign: 'center', lineHeight: 1.5 }}>
+          {connectionCreditCount === 1 ? 'One Love credit is ready' : `${connectionCreditCount} Love credits are ready`}. Your next {connectionCreditCount === 1 ? 'extra connection is' : 'extra connections are'} covered
         </div>
       )}
 
@@ -547,8 +546,8 @@ export default function RosterPicker({
                   {c.score}<span style={{ color: '#26161c' }}>%</span>
                 </div>
                 {c.hasIntroVideo && (
-                  <div style={{ position: 'absolute', left: 10, bottom: 10, background: 'rgba(11,11,11,0.82)', color: '#fff', borderRadius: 999, padding: '4px 9px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    🎬 video hello
+                  <div style={{ position: 'absolute', left: 10, bottom: 10, background: 'rgba(11,11,11,0.82)', color: '#fff', borderRadius: 999, padding: '4px 9px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0 }}>
+                    Video hello
                   </div>
                 )}
               </button>
@@ -556,15 +555,15 @@ export default function RosterPicker({
                 <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '1.3rem', color: 'var(--h-text)', fontWeight: 700 }}>
                   {first}{c.age ? <span style={{ fontWeight: 400, fontStyle: 'normal', color: 'var(--h-text-dim)' }}>, {c.age}</span> : null}
                 </div>
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#26161c', fontWeight: 700 }}>✦ {c.score}% compatible</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: '#26161c', fontWeight: 700 }}>{c.score}% compatible</div>
                 {c.why && <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.76rem', lineHeight: 1.35, color: 'var(--h-text-dim)' }}>{(c.scoreConfidence ?? 0) < 0.5 ? 'early read: ' : ''}{c.why}.</div>}
-                {c.archetype && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', lineHeight: 1.3 }}>{c.archetype}</div>}
-                {c.occupation && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--h-text-dim)' }}>💼 {c.occupation}</div>}
-                {style && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', color: 'var(--h-accent)' }}>💞 {style}</div>}
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--h-accent-2)' }}>
-                  ● {c.loveAvailability === 'actively_looking' ? 'actively looking' : 'open to meeting'}{c.activityLabel ? ` · ${c.activityLabel}` : ''}
+                {c.archetype && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-dim)', lineHeight: 1.3 }}>{c.archetype}</div>}
+                {c.occupation && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{c.occupation}</div>}
+                {style && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-accent)' }}>{style}</div>}
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-accent-2)' }}>
+                  {c.loveAvailability === 'actively_looking' ? 'Actively looking' : 'Open to meeting'}{c.activityLabel ? ` · ${c.activityLabel}` : ''}
                 </div>
-                {c.metro && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--h-text-faint)' }}>📍 {c.metro}</div>}
+                {c.metro && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)' }}>{c.metro}</div>}
                 <button
                   type="button"
                   onClick={() => openProfile(c)}
@@ -573,8 +572,8 @@ export default function RosterPicker({
                   view {first}&apos;s profile
                 </button>
                 {pickedId === c.id ? (
-                  <div style={{ marginTop: 'auto', textAlign: 'center', background: 'rgba(240,82,75,0.1)', border: '1.5px solid #d6392f', color: '#c4302a', borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 700, animation: 'ncPickedIn .4s var(--ease) both' }}>
-                    ✓ choice sent — waiting for their answer
+                  <div style={{ marginTop: 'auto', textAlign: 'center', background: 'rgba(240,82,75,0.1)', border: '1.5px solid #d6392f', color: '#c4302a', borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, fontWeight: 700, animation: 'ncPickedIn .4s var(--ease) both' }}>
+                    Choice sent. Waiting for their answer.
                   </div>
                 ) : (
                 <button
@@ -584,23 +583,23 @@ export default function RosterPicker({
                   style={{
                     marginTop: 'auto', background: picking === c.id ? '#d6392f' : '#d6392f', color: '#fff', border: 'none',
                     borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem',
-                    letterSpacing: '0.1em', textTransform: 'uppercase', cursor: picking ? 'wait' : 'pointer',
+                    letterSpacing: 0, cursor: picking ? 'wait' : 'pointer',
                     opacity: (picking && picking !== c.id) || pickedId === c.id ? 0.4 : 1,
                   }}
                 >
                   {picking === c.id
                     ? 'connecting…'
                     : atCapacity
-                      ? 'safety limit reached'
+                      ? 'Connection limit reached'
                       : pro
-                        ? `choose ${first} · Pro →`
+                        ? `Choose ${first} · Pro`
                         : (hasFlexibleCredit || creditCandidateIds.includes(c.id))
                           ? (compatibilityReadIncluded || compatibilityReadCandidateIds.includes(c.id)
-                            ? 'match + chat · AI read unlocked →'
-                            : 'open AI read · use credit →')
+                            ? 'Match and chat · AI read unlocked'
+                            : 'Open AI read · Use credit')
                           : includedRemaining > 0
-                            ? `choose ${first} · included →`
-                            : 'match + chat + AI read · $0.99 →'}
+                            ? `Choose ${first} · included`
+                            : 'Match, chat and AI read · $0.99'}
                 </button>
                 )}
               </div>
@@ -616,7 +615,7 @@ export default function RosterPicker({
             if (!choiceFeedback) trackLoveEvent('no_suitable_choice', { metadata: { candidate_count: roster.length } });
             setChoiceFeedback(true);
           }}
-          style={{ display: 'block', margin: '0.4rem auto 0', minHeight: 44, padding: '0.55rem 0.9rem', border: '1px solid var(--h-border)', borderRadius: 999, background: 'var(--h-surface)', color: 'var(--h-text-dim)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer' }}
+          style={{ display: 'block', margin: '0.4rem auto 0', minHeight: 44, padding: '0.55rem 0.9rem', border: '1px solid var(--h-border)', borderRadius: 999, background: 'var(--h-surface)', color: 'var(--h-text-dim)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, cursor: 'pointer' }}
         >
           none of these feel right today
         </button>
@@ -641,7 +640,7 @@ export default function RosterPicker({
         <p>A refresh cannot guarantee new people. We only show options that meet both people’s requirements.</p>
       </section>}
 
-      <p style={{ textAlign: 'center', marginTop: '0.25rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)' }}>
+      <p style={{ textAlign: 'center', marginTop: '0.25rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-faint)' }}>
         checks for fresh options every 24h · shown people cool down for 7 days
       </p>
 
@@ -677,7 +676,7 @@ export default function RosterPicker({
                 <span>{candidate.score}% match</span>
               </div>
               <div className={styles.loveProfilePreviewBody}>
-                <div className={styles.loveProfilePreviewEyebrow}>{previewTab === 'profile' ? 'free roster profile' : 'AI Connect Coach'}</div>
+                <div className={styles.loveProfilePreviewEyebrow}>{previewTab === 'profile' ? 'Free profile' : 'AI Connect Coach'}</div>
                 <h3 id="love-roster-profile-title">{first}{candidate.age ? `, ${candidate.age}` : ''}</h3>
                 <div className={styles.loveProfilePreviewFacts}>
                   {candidate.archetype && <span>{candidate.archetype}</span>}
@@ -686,7 +685,7 @@ export default function RosterPicker({
                   {candidate.metro && <span>{candidate.metro}</span>}
                 </div>
                 <div className={styles.loveProfilePreviewTabs} role="tablist" aria-label={`${first}'s profile views`}>
-                  <button type="button" role="tab" aria-selected={previewTab === 'profile'} onClick={() => setPreviewTab('profile')}>profile · free</button>
+                  <button type="button" role="tab" aria-selected={previewTab === 'profile'} onClick={() => setPreviewTab('profile')}>Profile · free</button>
                   <button
                     type="button"
                     role="tab"
@@ -708,8 +707,8 @@ export default function RosterPicker({
                 </div>
                 {previewTab === 'profile' ? (
                   <>
-                    {candidate.why && <p className={styles.loveProfilePreviewWhy}>✦ {(candidate.scoreConfidence ?? 0) < 0.5 ? 'early read: ' : ''}{candidate.why}.</p>}
-                    {candidate.bio ? <p className={styles.loveProfilePreviewBio}>{candidate.bio}</p> : <p className={styles.loveProfilePreviewEmpty}>No bio added yet—the profile signals below are everything they have shared.</p>}
+                    {candidate.why && <p className={styles.loveProfilePreviewWhy}>{(candidate.scoreConfidence ?? 0) < 0.5 ? 'Early read: ' : ''}{candidate.why}.</p>}
+                    {candidate.bio ? <p className={styles.loveProfilePreviewBio}>{candidate.bio}</p> : <p className={styles.loveProfilePreviewEmpty}>No bio yet. The details below are everything they’ve shared.</p>}
                     {Array.isArray(candidate.prompts) && candidate.prompts.length > 0 && (
                       <div className={styles.loveProfilePreviewPrompts}>
                         {candidate.prompts.map((prompt) => (
@@ -723,24 +722,24 @@ export default function RosterPicker({
                       </div>
                     )}
                     <div className={styles.loveProfilePreviewBoundary}>
-                      <strong>this profile is free.</strong> opening, accepting, replying, blocking, and reporting are never charged. The optional $0.99 AI Compatibility Read explains the six personality signals between you and includes one extra connection to this person—never a second charge.
+                      <strong>This profile is free.</strong> Opening, accepting, replying, blocking and reporting are never charged. The optional $0.99 AI Compatibility Read explains the six personality signals between you and includes one extra connection to this person. Never a second charge.
                     </div>
                   </>
                 ) : !readUnlocked ? (
                   <div className={styles.loveCompatibilityLocked}>
-                    <span>private decision support · one-time $0.99</span>
-                    <h4>see the six-signal fit—not their private answers.</h4>
+                    <span>Private · One-time $0.99</span>
+                    <h4>See how your six signals fit, not their private answers.</h4>
                     <p>AI Connect Coach translates both abbreviated HEXACO-style profiles into a personality snapshot, likely strengths, useful watch-outs, and a first-date angle.</p>
                     <ul>
-                      <li>all six personality dimensions in plain language</li>
-                      <li>where your patterns align or differ</li>
+                      <li>All six personality dimensions in plain language</li>
+                      <li>Where your patterns line up or differ</li>
                       <li>one extra Love connection to {first} included</li>
                     </ul>
                     <button
                       type="button"
                       disabled={checkoutBusy}
                       onClick={() => void openExtraConnectionCheckout(candidate)}
-                    >{checkoutBusy ? 'opening secure checkout…' : `unlock read + connection · $0.99 →`}</button>
+                    >{checkoutBusy ? 'Opening secure checkout…' : `Unlock read and connection · $0.99`}</button>
                     <small>Not a diagnosis or promise of chemistry. Raw answers and exact scores stay private. No subscription.</small>
                   </div>
                 ) : compatibilityLoading === candidate.id && !compatibilityRead ? (
@@ -748,12 +747,12 @@ export default function RosterPicker({
                 ) : compatibilityError && !compatibilityRead ? (
                   <div className={styles.loveCompatibilityError} role="alert">
                     <p>{compatibilityError}</p>
-                    <button type="button" onClick={() => void loadCompatibilityRead(candidate.id)}>try again</button>
+                    <button type="button" onClick={() => void loadCompatibilityRead(candidate.id)}>Try again</button>
                   </div>
                 ) : compatibilityRead ? (
                   <div className={styles.loveCompatibilityRead}>
                     <div className={styles.loveCompatibilityHero}>
-                      <span>{compatibilityRead.source === 'ai' ? 'AI-personalized read' : 'curated fallback read'}</span>
+                      <span>{compatibilityRead.source === 'ai' ? 'AI-personalized read' : 'Curated read'}</span>
                       <h4>{compatibilityRead.headline}</h4>
                       <p>{compatibilityRead.overview}</p>
                     </div>
@@ -767,10 +766,10 @@ export default function RosterPicker({
                       ))}
                     </div>
                     <div className={styles.loveCompatibilityColumns}>
-                      <div><span>potential strengths</span>{compatibilityRead.strengths.map((item) => <p key={item}>✦ {item}</p>)}</div>
-                      <div><span>worth asking about</span>{compatibilityRead.watchouts.map((item) => <p key={item}>↗ {item}</p>)}</div>
+                      <div><span>Potential strengths</span>{compatibilityRead.strengths.map((item) => <p key={item}>{item}</p>)}</div>
+                      <div><span>Worth asking about</span>{compatibilityRead.watchouts.map((item) => <p key={item}>{item}</p>)}</div>
                     </div>
-                    <div className={styles.loveCompatibilityDate}><span>first-date angle</span><p>{compatibilityRead.firstDateIdea}</p></div>
+                    <div className={styles.loveCompatibilityDate}><span>First-date idea</span><p>{compatibilityRead.firstDateIdea}</p></div>
                     <small>{compatibilityRead.disclosure}</small>
                   </div>
                 ) : null}
@@ -784,14 +783,14 @@ export default function RosterPicker({
                   }}
                 >
                   {atCapacity
-                    ? 'connection safety limit reached'
+                    ? 'Connection limit reached'
                     : pro
-                      ? `choose ${first} · included with Pro →`
+                      ? `Choose ${first} · included with Pro`
                       : (hasFlexibleCredit || creditCandidateIds.includes(candidate.id))
-                        ? `match + chat with ${first} · use returned credit →`
+                        ? `Match and chat with ${first} · Use returned credit`
                         : includedRemaining > 0
-                          ? `choose ${first} · included →`
-                          : `match + chat + AI read · $0.99 →`}
+                          ? `Choose ${first} · included`
+                          : `Match, chat and AI read · $0.99`}
                 </button>
               </div>
               </div>
@@ -806,14 +805,14 @@ export default function RosterPicker({
           className={styles.loveModalOverlay}
         >
           <div onClick={(e) => e.stopPropagation()} className={styles.loveSwapSheet}>
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#26161c', marginBottom: '0.5rem' }}>AI read + extra Love connection · one-time $0.99</div>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: '#26161c', marginBottom: '0.5rem' }}>AI read + extra Love connection · one-time $0.99</div>
             <h3 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontSize: '1.4rem', color: 'var(--h-text)', margin: '0 0 0.4rem' }}>
               understand the fit—then choose {(paywallCandidate.name || 'them').split(' ')[0]}.
             </h3>
             <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: '0.85rem', lineHeight: 1.5, margin: '0 0 1.1rem' }}>
               You&apos;ve used the {includedPicks} picks included with this roster. Their full roster profile remains free. This one payment opens the private six-signal AI Compatibility Read and includes the extra connection to this person. If they accept, chat and planning open free. If they decline or the request expires, the connection value returns as an in-app credit and your read stays open.
             </p>
-            <div style={{ background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 12, padding: '0.75rem 0.85rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
+            <div style={{ background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 12, padding: '0.75rem 0.85rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
               one person · one payment · no subscription · no double charge<br />
               no mutual match = one reusable in-app connection credit · ending the request yourself does not recycle it
             </div>
@@ -821,13 +820,13 @@ export default function RosterPicker({
               type="button"
               disabled={checkoutBusy}
               onClick={() => void openExtraConnectionCheckout(paywallCandidate)}
-              style={{ width: '100%', marginTop: '0.85rem', background: '#d6392f', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem 1rem', cursor: checkoutBusy ? 'wait' : 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+              style={{ width: '100%', marginTop: '0.85rem', background: '#d6392f', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem 1rem', cursor: checkoutBusy ? 'wait' : 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0 }}
             >
-              {checkoutBusy ? 'opening secure checkout…' : `unlock read + connection · $0.99 →`}
+              {checkoutBusy ? 'Opening secure checkout…' : `Unlock read and connection · $0.99`}
             </button>
             <button
               onClick={() => setPaywallCandidate(null)}
-              style={{ marginTop: '1rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)' }}
+              style={{ marginTop: '1rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-faint)' }}
             >
               never mind
             </button>

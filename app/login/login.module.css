@@ -121,7 +121,7 @@
 }
 
 .button:hover:not(:disabled) {
-  background: #2a2a2a;
+  background: #b52d25;
 }
 
 .button:disabled {
@@ -220,3 +220,8 @@
 
 /* Page titles use the display serif (December 2026 overhaul). */
 .title{font-family:var(--font-serif);font-weight:400;font-style:normal;letter-spacing:-.01em}
+/* Sentence-case labels and buttons, December 2026. */
+.label{text-transform:none;letter-spacing:0;font:500 .875rem var(--font-ui);color:var(--h-text)}
+.button{text-transform:none;letter-spacing:0;font:600 1rem var(--font-ui);border-radius:999px;background:var(--brand-teal);color:#fff}
+.divider{text-transform:none;letter-spacing:0}
+.codeInput{letter-spacing:.3em}

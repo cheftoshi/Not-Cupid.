@@ -421,10 +421,10 @@ test.describe('authenticated test-realm mobile path', () => {
     await page.goto('/dashboard');
     await page.getByRole('button', { name: "View QAFirst's profile", exact: true }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('button', { name: /choose QAFirst · included/ }).click();
+    await dialog.getByRole('button', { name: /choose QAFirst · included/i }).click();
     await expect(dialog).toHaveCount(0);
     await expect(page.getByText('That roster changed. We refreshed your current options.')).toBeVisible();
-    await page.getByRole('button', { name: /choose QASecond · included/ }).click();
+    await page.getByRole('button', { name: /choose QASecond · included/i }).click();
     await expect.poll(() => picks.length).toBe(2);
     expect(picks).toEqual(candidates.map(candidate => candidate.id));
     // Both selection responses are mocked; no real invitation is created.
