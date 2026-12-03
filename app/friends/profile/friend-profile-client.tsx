@@ -7,9 +7,8 @@ import p from './profile.module.css';
 import RefreshProfileButton from '@/components/refresh-profile-button';
 import { compressImage } from '@/lib/compress-image';
 
-const INK = 'var(--h-border)', LINE = '#26161c', LINE_DEEP = 'var(--h-accent)', CREAM = 'var(--h-surface)';
+const LINE = 'var(--h-text)', LINE_DEEP = 'var(--h-accent)';
 const chip: React.CSSProperties = { fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.25rem 0.6rem' };
-const label: React.CSSProperties = { fontFamily: "'Inter', sans-serif", fontSize: '1.3rem', letterSpacing: '0.04em', margin: '1.5rem 0 0.6rem' };
 
 type Init = { name: string; photo_url: string | null; gallery: string[]; bio: string; occupation: string; music: string[]; food: string[]; hobbies: string[] };
 
@@ -28,7 +27,7 @@ function TagField({ value, onChange, placeholder }: { value: string[]; onChange:
       </div>
       <div style={{ display: 'flex', gap: '0.4rem' }}>
         <input aria-label={placeholder} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
-          placeholder={placeholder} style={{ flex: 1, border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.45rem 0.7rem', fontSize: '0.85rem' }} />
+          placeholder={placeholder} style={{ flex: 1, minWidth: 0, border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.45rem 0.7rem', fontSize: '0.85rem' }} />
         <button onClick={add} style={{ ...chip, cursor: 'pointer' }}>Add</button>
       </div>
     </div>
@@ -103,30 +102,30 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
     <div className={`${s.profileEditor} ${p.profile}`}>
       <div className={p.wrap}>
         <nav className={p.nav} aria-label="Friend profile navigation">
-          <a className={p.navLink} href="/hub">Friend Line</a>
+          <a className={p.textLink} href="/hub">Friend Line</a>
           <a className={p.navLink} href="/friends">Back to Friends</a>
         </nav>
         <h1 className={p.title}>Your Friend card</h1>
-        <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: LINE_DEEP, margin: '0.4rem 0 1.5rem' }}>
-          Your Friend card uses your shared photos, bio and interests. Friendship preferences stay separate.
+        <p className={p.lede}>
+          These details are shared across your profiles. Friend preferences stay separate.
         </p>
 
         {/* PHOTO */}
         <div className={p.card}>
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <div className={p.photoRow}>
             {photo ? <img src={photo} alt="" style={{ width: 96, height: 96, borderRadius: 14, objectFit: 'cover', border: '1px solid var(--h-border)' }} />
               : <div className={p.photoEmpty}>No photo</div>}
             <div>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.3rem' }}>Main photo</div>
+              <h2 className={p.inlineHeading}>Main photo</h2>
               <label style={{ ...chip, cursor: 'pointer', display: 'inline-block', marginTop: '0.4rem' }}>
-                {photo ? 'Change' : 'Upload'} <input type="file" accept="image/*" onChange={uploadPhoto} aria-label="Main photo" disabled={busy}  />
+                {photo ? 'Change photo' : 'Upload photo'} <input type="file" accept="image/*" onChange={uploadPhoto} aria-label="Main photo" disabled={busy}  />
               </label>
             </div>
           </div>
         </div>
 
         {/* GALLERY */}
-        <div className={p.section}>More photos</div>
+        <h2 className={p.section}>More photos</h2>
         <div className={p.card}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
             {gallery.map((g) => (
@@ -144,23 +143,25 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
         </div>
 
         {/* BIO + WORK */}
-        <div className={p.section}>About you</div>
-        <div className={p.card}>
-          <textarea aria-label="About you" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} rows={3}
-            placeholder="who are you when you're not working? what's your ideal weekend?"
-            style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.6rem 0.8rem', fontSize: '0.9rem', fontFamily: 'var(--font-ui)', marginBottom: '0.6rem' }} />
-          <input aria-label="Occupation" value={occupation} onChange={(e) => setOccupation(e.target.value)} placeholder="what do you do?"
-            style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.5rem 0.8rem', fontSize: '0.9rem' }} />
+        <h2 className={p.section}>About you</h2>
+        <div className={`${p.card} ${p.fields}`}>
+          <label htmlFor="friend-bio">Bio (optional)</label>
+          <textarea id="friend-bio" aria-label="About you" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} rows={3}
+            placeholder="What’s your ideal weekend?"
+            style={{ width: '100%', boxSizing: 'border-box', border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.6rem 0.8rem', fontSize: '0.9rem', fontFamily: 'var(--font-ui)', marginBottom: '0.6rem' }} />
+          <label htmlFor="friend-occupation">Occupation (optional)</label>
+          <input id="friend-occupation" aria-label="Occupation" value={occupation} onChange={(e) => setOccupation(e.target.value)} placeholder="What do you do?"
+            style={{ width: '100%', boxSizing: 'border-box', border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.5rem 0.8rem', fontSize: '0.9rem' }} />
         </div>
 
         {/* INTERESTS */}
-        <div className={p.section}>Your interests</div>
+        <h2 className={p.section}>Interests</h2>
         <div className={p.card}>
           <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginBottom: '0.4rem' }}>music</div>
           <TagField value={music} onChange={setMusic} placeholder="add a genre / artist…" />
           <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>food</div>
           <TagField value={food} onChange={setFood} placeholder="add a cuisine / spot…" />
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>hobbies &amp; obsessions</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, margin: '1rem 0 0.4rem' }}>hobbies</div>
           <TagField value={hobbies} onChange={setHobbies} placeholder="add a hobby…" />
         </div>
 
@@ -168,29 +169,28 @@ export default function FriendProfileClient({ initial, refreshCount }: { initial
           <button onClick={save} disabled={busy} className={p.save}>
             {busy ? 'Saving…' : 'Save my card'}
           </button>
-          {msg && <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: LINE_DEEP }}>{msg}</span>}
+          {msg && <span role="status" className={p.saveNote}>{msg}</span>}
         </div>
-        <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.6rem' }}>
-          photos save instantly · bio &amp; interests save when you hit the button
-        </p>
+        <p className={p.saveNote}>Photos save immediately. Save your card to keep text and interests.</p>
 
-        {/* START FRESH — wipe & re-take quiz, capped at 3 per account */}
-        <div style={{ ...label, color: LINE_DEEP }}>Start over</div>
+        <details className={p.preferences}>
+          <summary>Quiz and reset options</summary>
         <div className={p.card}>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.85rem', color: 'var(--h-text)', margin: '0 0 0.6rem' }}>
-            Vibes changed? Re-take the friend quiz to update your activities, who you&apos;re open to, and your age range. Your crews stay put.
+            Update your Friend preferences without changing your groups.
           </p>
           <a href="/friends/quiz?retake=1" style={{ display: 'inline-block', background: 'var(--h-surface)', color: LINE_DEEP, fontFamily: "'Inter', sans-serif", fontSize: '1rem', letterSpacing: '0.06em', padding: '0.55rem 1.2rem', borderRadius: 10, border: '1px solid var(--h-border)', boxShadow: 'none', textDecoration: 'none' }}>
-            Retake Friend quiz →
+            Retake Friend quiz
           </a>
         </div>
 
         <div className={p.card}>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.85rem', color: 'var(--h-text)', margin: '0 0 0.4rem' }}>
-            Want a clean slate? This wipes your quiz answers, profile, and current matches on <strong>both</strong> the Friend and Love lines, then you re-take the quiz. Your account stays. Limited to 3 times.
+            Resetting clears quiz answers, profile details, and current matches on <strong>both</strong> Friends and Dating. Your account stays. Limit: three resets.
           </p>
           <RefreshProfileButton usedCount={refreshCount} />
         </div>
+        </details>
       </div>
     </div>
   );

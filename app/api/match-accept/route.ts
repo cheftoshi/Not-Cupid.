@@ -25,7 +25,7 @@ function invalidLink() {
   return htmlPage(
     'Invalid or expired link',
     `<p style="color:#7a7590;line-height:1.65;margin-bottom:2rem">This link is no longer valid. If you think this is a mistake, contact match@notcupid.com.</p>
-     <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c">Back to NotCupid →</a>`,
+     <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#2563ff">Back to NotCupid →</a>`,
     400
   )
 }
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
   const tk = escapeHtml(token_for_form)
   return new NextResponse(`
     <html><body style="font-family:monospace;max-width:520px;margin:4rem auto;padding:2rem;background:#f6f6f6;text-align:center;">
-      <div style="font-family:Georgia,serif;font-style:italic;font-size:1.5rem;font-weight:700;margin-bottom:2rem"><span style="color:#26161c">Not</span><span style="color:#ff6a1f">Cupid</span></div>
+      <div style="font-family:Georgia,serif;font-style:italic;font-size:1.5rem;font-weight:700;margin-bottom:2rem"><span style="color:#2563ff">Not</span><span style="color:#ff6a1f">Cupid</span></div>
       <h1 style="font-size:1.8rem;color:#0e0c1a;margin-bottom:1rem">Confirm: yes, I'm interested</h1>
       <p style="color:#7a7590;line-height:1.65;margin-bottom:2rem">Click below to confirm. If your match also says yes, your private chat will open in NotCupid.</p>
       <form method="POST" action="/api/match-accept" style="display:inline-block">
@@ -117,7 +117,7 @@ export async function GET(req: NextRequest) {
         <input type="hidden" name="token" value="${tk}" />
         <button type="submit" style="background:#0e0c1a;color:#f6f6f6;padding:1rem 2rem;font-family:monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer">Yes, confirm →</button>
       </form>
-      <p style="margin-top:2rem"><a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c;font-size:.75rem">← back to NotCupid</a></p>
+      <p style="margin-top:2rem"><a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#2563ff;font-size:.75rem">← back to NotCupid</a></p>
     </body></html>
   `, { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } })
 }
@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
     if (!result.ok) {
       if (result.reason === 'ended') return endedMatchPage()
       if (result.reason === 'not_found') {
-        return htmlPage('Match not found', `<a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c">Back to NotCupid →</a>`, 404)
+        return htmlPage('Match not found', `<a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#2563ff">Back to NotCupid →</a>`, 404)
       }
       if (result.reason === 'at_capacity') {
         return htmlPage(
@@ -165,7 +165,7 @@ export async function POST(req: NextRequest) {
     return htmlPage(
       'Something went wrong',
       `<p style="color:#7a7590;margin-bottom:2rem">Please try again or contact us at match@notcupid.com</p>
-       <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c">Back to NotCupid →</a>`,
+       <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#2563ff">Back to NotCupid →</a>`,
       500
     )
   }

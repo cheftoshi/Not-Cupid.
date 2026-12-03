@@ -9,7 +9,7 @@ type WinnerResponse = 'still_in' | 'cant_make_it';
 
 const page = (input: { title: string; body: string; form?: string }, status = 200) => new NextResponse(`<!doctype html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escapeHtml(input.title)}</title></head>
-<body style="margin:0;background:#f6f6f6;color:#26161c;font-family:system-ui,-apple-system,sans-serif;"><main style="max-width:520px;margin:0 auto;padding:48px 22px;"><div style="background:#fff;border:1px solid #e7e7ea;border-radius:18px;padding:28px;"><div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#26161c;">NotCupid Dating Experiment</div><h1 style="font-family:Georgia,serif;font-size:32px;line-height:1.1;margin:12px 0;">${escapeHtml(input.title)}</h1><p style="line-height:1.6;color:#555;">${escapeHtml(input.body)}</p>${input.form || ''}</div></main></body></html>`, {
+<body style="margin:0;background:#f6f6f6;color:#0b0b0b;font-family:system-ui,-apple-system,sans-serif;"><main style="max-width:520px;margin:0 auto;padding:48px 22px;"><div style="background:#fff;border:1px solid #e7e7ea;border-radius:18px;padding:28px;"><div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2563ff;">NotCupid Dating Experiment</div><h1 style="font-family:Georgia,serif;font-size:32px;line-height:1.1;margin:12px 0;">${escapeHtml(input.title)}</h1><p style="line-height:1.6;color:#555;">${escapeHtml(input.body)}</p>${input.form || ''}</div></main></body></html>`, {
   status,
   headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
 });
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
   const body = intent === 'still_in'
     ? 'Your dinner is tonight at 6:30 PM at The Berkeley. The reservation is under NotCupid App.'
     : 'We’ll record that your plans changed and notify the operator. Please confirm below.';
-  const form = `<form method="post"><input type="hidden" name="draw" value="${escapeHtml(drawId)}"><input type="hidden" name="user" value="${escapeHtml(userId)}"><input type="hidden" name="token" value="${escapeHtml(token)}"><input type="hidden" name="response" value="${intent}"><button type="submit" style="width:100%;border:0;border-radius:10px;background:${intent === 'still_in' ? '#d6392f' : '#fff'};color:${intent === 'still_in' ? '#fff' : '#b42318'};padding:15px;font-weight:700;font-size:15px;cursor:pointer;${intent === 'cant_make_it' ? 'border:1px solid #b42318;' : ''}">${intent === 'still_in' ? 'YES, I’M STILL IN' : 'I CAN’T MAKE IT'}</button></form>`;
+  const form = `<form method="post"><input type="hidden" name="draw" value="${escapeHtml(drawId)}"><input type="hidden" name="user" value="${escapeHtml(userId)}"><input type="hidden" name="token" value="${escapeHtml(token)}"><input type="hidden" name="response" value="${intent}"><button type="submit" style="width:100%;border:0;border-radius:10px;background:${intent === 'still_in' ? '#0b0b0b' : '#fff'};color:${intent === 'still_in' ? '#fff' : '#b42318'};padding:15px;font-weight:700;font-size:15px;cursor:pointer;${intent === 'cant_make_it' ? 'border:1px solid #b42318;' : ''}">${intent === 'still_in' ? 'YES, I’M STILL IN' : 'I CAN’T MAKE IT'}</button></form>`;
   return page({ title, body, form });
 }
 
