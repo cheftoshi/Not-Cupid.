@@ -10,9 +10,9 @@ test('quiet mutual chats remain reachable in Archived on mobile', async ({ page 
   await page.goto('/dashboard');
   const chat = page.locator('#love-connection-10000000-0000-4000-8000-000000000001');
   await expect(chat).toHaveCount(0);
-  await page.getByRole('button', { name: /^archived/ }).click();
+  await page.getByRole('button', { name: /^archived/i }).click();
   await expect(chat).toBeVisible();
-  await chat.getByRole('link', { name: 'open chat' }).click();
+  await chat.getByRole('link', { name: 'Open chat' }).click();
   await expect(page.getByRole('textbox', { name: /Message/ })).toBeEnabled();
   const width = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2);
   expect(width).toBe(true);

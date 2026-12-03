@@ -17,14 +17,15 @@ import { reconcileMessages } from '@/lib/chat-recovery';
 import { fetchWithTimeout, fetchJsonWithTimeout } from '@/lib/fetch-helpers';
 import { friendPlanFromDestination, friendPlanLogin, sceneLinkedActivity, sceneLinkedActivityPath } from '@/lib/friend-plan-resume';
 import s from './friend-hub.module.css';
+import h from './friend-home.module.css';
 
 // Tiny haptic tap on meaningful actions (mobile only; safely no-ops elsewhere).
 const buzz = () => { try { navigator.vibrate?.(15); } catch { /* unsupported */ } };
 const promptForPush = () => { try { window.dispatchEvent(new Event('nc:show-push-prompt')); } catch { /* browser-only enhancement */ } };
 
 // ── Shared Tide palette with saffron Friend accents ──
-const INK = '#0b0b0b';           // brand ink (signage) — aligned to the app ink
-const LINE = '#064c48';          // solid teal for controls with white labels
+const INK = '#26161c';           // brand ink (signage) — aligned to the app ink
+const LINE = '#26161c';          // solid teal for controls with white labels
 const LINE_DEEP = 'var(--h-accent)'; // readable accent in both themes
 // (CREAM — the warm station-tile surface — now lives in friend-hub.module.css as var(--h-surface))
 // Activity-rich categories — what people actually do together (fitness/sports
@@ -114,10 +115,10 @@ function SceneCats({ main, setMain, sub, setSub }: { main: string; setMain: (m: 
 // ── old-school-FB shell pieces (warm transit palette) ──
 type NavKey = 'home' | 'scene' | 'crew' | 'pulse';
 const NAV: Array<{ key: NavKey; icon: string; label: string }> = [
-  { key: 'home', icon: '✨', label: 'overview' },
-  { key: 'scene', icon: '🎟️', label: 'do something' },
-  { key: 'crew', icon: '🧡', label: 'people & chats' },
-  { key: 'pulse', icon: '🌆', label: 'clubs & communities' },
+  { key: 'home', icon: '', label: 'Home' },
+  { key: 'scene', icon: '', label: 'Plans' },
+  { key: 'crew', icon: '', label: 'Crew' },
+  { key: 'pulse', icon: '', label: 'Clubs' },
 ];
 
 type Person = { id: string; name: string; photo_url: string | null; tag?: string };
@@ -159,34 +160,32 @@ function planStatus(a: any): { label: string; cta: string; hot: boolean } {
   return { label: `${yes} interested`, cta: "i'm interested", hot: yes >= 4 };
 }
 
-// A compact, lively "vibe card" for the Today page recommendation rails.
+// A plan card for the Friends home list.
 function VibeCard({ a, onRsvp, onAuthor }: { a: any; onRsvp: (id: string, r?: 'yes' | 'maybe' | 'no') => void; onAuthor?: (a: any) => void }) {
   const st = planStatus(a);
   const joined = a.myResponse === 'yes';
-  const yes = a.responses?.yes ?? a.rsvpCount ?? 0;
   return (
-    <div className={s.card} style={{ padding: '0.95rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 230 }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.35rem', lineHeight: 1.05, letterSpacing: '0.01em' }}>{a.title || 'a plan'}</div>
-        <span style={{ flexShrink: 0, fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: st.hot ? '#fff' : LINE_DEEP, background: st.hot ? LINE : 'var(--h-surface-3)', border: `1px solid ${st.hot ? LINE : 'var(--h-border)'}`, borderRadius: 999, padding: '0.2rem 0.5rem', fontWeight: 700 }}>{st.label}</span>
+    <article className={h.plan}>
+      <div className={h.planText}>
+        <span className={h.planTitle}>{a.title || 'A plan'}</span>
+        <span className={h.rowMeta}>
+          {a.happens_at ? friendlyWhen(a.happens_at) : (a.area || 'Your city')}{a.area && a.happens_at ? ` · ${a.area}` : ''}
+          {onAuthor && a.authorName ? <> · <button onClick={() => onAuthor(a)} className={h.inlineLink}>{(a.authorName).split(' ')[0]}</button></> : null}
+        </span>
+        {st.hot && <span className={h.badge}>{capitalize(st.label)}</span>}
       </div>
-      <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.03em', color: 'var(--h-text)' }}>
-        {a.happens_at ? friendlyWhen(a.happens_at) : (a.area || 'your city')}{a.area && a.happens_at ? ` · ${a.area}` : ''}{yes ? ` · ${yes} interested` : ''}
-      </div>
-      <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.78rem', color: 'var(--h-text-dim)' }}>for: {vibeFor(a)}</div>
-      <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginTop: '0.1rem' }}>
-        <button onClick={() => onRsvp(a.id, joined ? 'no' : 'yes')} className={s.poppyBtn} style={{ fontSize: '0.95rem', padding: '0.4rem 0.95rem', background: joined ? 'var(--h-surface-3)' : LINE, color: joined ? LINE_DEEP : '#fff', boxShadow: joined ? 'none' : undefined }}>{joined ? '✓ you’re in' : `${st.cta} →`}</button>
-        {onAuthor && a.authorName && <button onClick={() => onAuthor(a)} title="who's organizing" style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--h-text-dim)', textDecoration: 'underline', textUnderlineOffset: 2 }}>by {(a.authorName).split(' ')[0]}</button>}
-      </div>
-    </div>
+      <button onClick={() => onRsvp(a.id, joined ? 'no' : 'yes')} className={joined ? h.secondary : h.primarySmall}>{joined ? 'Going' : shortCta(st.cta)}</button>
+    </article>
   );
 }
 
-// TODAY / VIBES — the entry point: what can I do on NotCupid today? Recommendation
-// rails (today's vibe / drop / near you / people / your plans / start something).
-function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, sealedCount = 0, onCrew, onScene, onStart, onRsvp, onAuthor, city, aiMove, aiMoveLoading, onAiAct, onAiRefresh }: {
-  me?: any; firstName: string; acts: any[]; people: Person[]; myEvents: any[]; hasCrew: boolean; sealedCount?: number;
-  onCrew: () => void; onScene: () => void; onStart: () => void;
+// Friends home: a greeting, your plans, one suggested next step, the weekly pack,
+// people, a short list of plans and an invite. Kept deliberately short.
+type HomeCrew = { live: boolean; members: Array<{ id: string; name: string; photo_url: string | null; here: boolean; you: boolean }>; unread: number };
+
+function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, crew, sealedCount = 0, onCrew, onCrewChat, onScene, onStart, onRsvp, onAuthor, city, aiMove, aiMoveLoading, onAiAct, onAiRefresh }: {
+  me?: any; firstName: string; acts: any[]; people: Person[]; myEvents: any[]; hasCrew: boolean; crew?: HomeCrew; sealedCount?: number;
+  onCrew: () => void; onCrewChat?: () => void; onScene: () => void; onStart: () => void;
   onRsvp: (id: string, response?: 'yes' | 'maybe' | 'no') => void; onAuthor?: (a: any) => void; city?: string | null;
   aiMove?: AiMove | null; aiMoveLoading?: boolean; onAiAct?: (m: AiMove) => void; onAiRefresh?: () => void;
 }) {
@@ -202,288 +201,165 @@ function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, sealedCount 
   const recs = ranked.slice(0, 5);
   const recIds = new Set(recs.map((a) => a.id));
   const drop = ranked.find((a) => !recIds.has(a.id)) || [...open].sort((a, b) => (b.rsvpCount ?? 0) - (a.rsvpCount ?? 0))[0] || null;
-  const nearYou = ranked.filter((a) => !recIds.has(a.id) && a.id !== drop?.id).slice(0, 4);
   const vibePeople = people.filter((p) => p.tag !== 'crew').slice(0, 8);
-  const connectedCount = people.filter((p) => p.tag === 'crew').length;
   const focus = recs[0] || drop;
   const cityName = city?.split(',')[0] || 'your city';
-  const QUICK: [string, string][] = [['☕', 'coffee / walk'], ['🍜', 'grab food'], ['🍸', 'drinks'], ['🎾', 'sports'], ['🎬', 'movie / show'], ['💬', 'just talk']];
   const connectedPeople = people.filter((p) => p.tag === 'crew').slice(0, 5);
   const packPeople = people.filter((p) => p.tag === 'match').slice(0, 5);
-  const todayMove = focus
+  const faces = [...connectedPeople, ...packPeople, ...vibePeople.filter((p) => p.tag !== 'match')].slice(0, 8);
+  const upNext = focus
     ? {
-      eyebrow: 'best move today',
-      title: focus.title || 'join a real plan',
-      body: `${focus.happens_at ? friendlyWhen(focus.happens_at) : (focus.area || cityName)}${focus.area && focus.happens_at ? ` · ${focus.area}` : ''}. ${planStatus(focus).label}.`,
-      cta: focus.myResponse === 'yes' ? "you're in" : `${planStatus(focus).cta} →`,
+      label: 'Up next',
+      title: focus.title || 'A plan near you',
+      meta: `${focus.happens_at ? friendlyWhen(focus.happens_at) : (focus.area || cityName)}${focus.area && focus.happens_at ? ` · ${focus.area}` : ''} · ${planStatus(focus).label}`,
+      cta: focus.myResponse === 'yes' ? 'You’re in' : capitalize(planStatus(focus).cta),
       action: () => onRsvp(focus.id, focus.myResponse === 'yes' ? 'no' : 'yes'),
     }
-    : hasCrew
-      ? { eyebrow: 'best move today', title: 'warm up your circle', body: 'Drop one prompt in Pack Chat and turn the group from names into people.', cta: 'Browse people →', action: onCrew }
-      : packPeople.length
-        ? { eyebrow: 'best move today', title: 'open the pack', body: 'Your next friend scene starts with one group chat, then you choose who becomes a connection.', cta: 'Browse people →', action: onCrew }
-        : { eyebrow: 'best move today', title: 'start something simple', body: `Post a small plan in ${cityName}. Coffee, a walk, food, or a casual talk is enough.`, cta: 'post a plan →', action: onStart };
-  const friendPath = [
-    {
-      step: '1',
-      title: 'meet a few people',
-      body: connectedCount > 0
-        ? `${connectedCount} connection${connectedCount === 1 ? '' : 's'} in your circle. Keep building from there.`
-        : packPeople.length > 0
-          ? `${packPeople.length} people are waiting in your pack. Open the room and see who feels easy.`
-          : 'Your next pack gives you a small room of people instead of a giant feed.',
-      cta: packPeople.length > 0 || hasCrew ? 'Browse people' : 'browse scene',
-      done: connectedCount > 0,
-      action: packPeople.length > 0 || hasCrew ? onCrew : onScene,
-    },
-    {
-      step: '2',
-      title: 'warm the room',
-      body: hasCrew
-        ? 'Use a prompt or tiny vote in Pack Chat so the first message is not awkward.'
-        : 'Once a pack opens, start with a low-pressure prompt before anyone has to commit.',
-      cta: hasCrew ? 'open pack chat' : 'see people',
-      done: hasCrew && connectedCount > 0,
-      action: hasCrew ? onCrew : onScene,
-    },
-    {
-      step: '3',
-      title: 'make it real',
-      body: myEvents.length > 0
-        ? `${myEvents.length} plan${myEvents.length === 1 ? '' : 's'} on your board. The app is doing its job when this turns into time together.`
-        : focus
-          ? `${focus.title || 'A plan'} is already forming. Joining one thing is enough for today.`
-          : 'Post the small plan you wish someone else had posted.',
-      cta: myEvents.length > 0 ? 'open plan board' : focus ? `${planStatus(focus).cta}` : 'post a plan',
-      done: myEvents.length > 0,
-      action: myEvents.length > 0 ? onScene : focus ? () => onRsvp(focus.id, focus.myResponse === 'yes' ? 'no' : 'yes') : onStart,
-    },
-  ];
+    : packPeople.length || hasCrew
+      ? { label: 'Up next', title: 'Say hi to your pack', meta: 'One message is enough to start.', cta: 'Open pack', action: onCrew }
+      : { label: 'Up next', title: `Start something in ${cityName}`, meta: 'Coffee, a walk or food is plenty.', cta: 'Post a plan', action: onStart };
 
-  const railHd = (emoji: string, text: string, sub?: string) => (
-    <div style={{ margin: '1.6rem 0 0.7rem' }}>
-      <h2 className={s.sectionLabel} style={{ margin: 0 }}><StationDot />{emoji} {text}</h2>
-      {sub && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.8rem', color: 'var(--h-text-dim)', marginTop: '0.2rem' }}>{sub}</div>}
-    </div>
-  );
+  const invite = async () => {
+    try {
+      const r = await fetch('/api/invite');
+      const d = await r.json();
+      if (!r.ok || !d.url) { toast(d.error || 'Couldn’t make your link. Try again.', 'error'); return; }
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ title: 'Join me on NotCupid', text: 'I’m on NotCupid. Meet people, not profiles.', url: d.url });
+      } else {
+        await navigator.clipboard.writeText(d.url);
+        toast('Invite link copied', 'success');
+      }
+    } catch { /* share sheet closed */ }
+  };
 
   return (
-    <div>
-      <div className={s.friendTodayHero}>
-        <div className={s.friendHeroIntro}>
-          <div className={s.friendHeroSignal}>
-            <ConnectionSigil tone="friend" />
-            <div className={s.friendHeroKicker}>today on friend line</div>
-          </div>
-          <h1 className={s.friendHeroTitle}>{firstName ? `${firstName}, ` : ''}what feels easy today?</h1>
-          <p className={s.friendHeroCopy}>
-            Start with one low-pressure move in {cityName}: join something forming, warm up your pack, or post the plan you wish existed.
-          </p>
-          <div className={s.friendHeroStats} aria-label="today's Friend Line signals">
-            <div><strong>{open.length}</strong><span>open plans</span></div>
-            <div><strong>{vibePeople.length}</strong><span>nearby people</span></div>
-            <div><strong>{myEvents.length}</strong><span>saved</span></div>
-            <div><strong>{connectedCount}</strong><span>circle</span></div>
-          </div>
-          <div className={s.friendHeroActions}>
-            <button onClick={onStart} className={s.friendHeroPrimary}>start something →</button>
-            {hasCrew && <button onClick={onCrew} className={s.friendHeroSecondary}>Browse people</button>}
-            <button onClick={onScene} className={s.friendHeroSecondary}>browse scene</button>
-            <a href="/friends/quiz?retake=1" className={s.friendHeroSecondary}>retake friend quiz</a>
-          </div>
+    <div className={h.home}>
+      <header className={h.greeting}>
+        <h2 className={h.greetingTitle}>{firstName ? `Hi, ${firstName}.` : 'Hi there.'}</h2>
+        <div className={h.greetingActions}>
+          <button onClick={onStart} className={h.primary}>Post a plan</button>
         </div>
-        <div className={s.friendDailyMove}>
-          {aiMove ? (
-            <>
-              <div className={s.friendPanelKicker}>⚡ your concierge’s pick</div>
-              <h2>{aiMove.headline}</h2>
-              <p>{aiMove.body}</p>
-              <button onClick={() => onAiAct?.(aiMove)}>{aiMove.cta} →</button>
-              <div style={{ marginTop: '0.6rem', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)' }}>Optional AI suggestion · you decide</span>
-                <button onClick={() => onAiRefresh?.()} style={{ background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', padding: 0 }}>↻ something else</button>
-              </div>
-            </>
-          ) : aiMoveLoading ? (
-            <>
-              <div className={s.friendPanelKicker}>⚡ your concierge’s pick</div>
-              <h2>reading {cityName}…</h2>
-              <p>Weighing tonight’s plans, your people and what you’re into — one decided move, coming up.</p>
-              <button disabled style={{ opacity: 0.55, cursor: 'default' }}>thinking…</button>
-            </>
-          ) : (
-            <>
-              <div className={s.friendPanelKicker}>{todayMove.eyebrow}</div>
-              <h2>{todayMove.title}</h2>
-              <p>{todayMove.body}</p>
-              <button onClick={todayMove.action}>{todayMove.cta}</button>
-            </>
-          )}
-        </div>
-      </div>
+      </header>
 
-      <section className={s.friendLoop} aria-label="Friend-making path">
-        <div className={s.friendLoopHead}>
-          <div>
-            <div className={s.friendPanelKicker}>why come back</div>
-            <h2>build one real friendship loop this week.</h2>
+      {crew && crew.live ? (
+        <section className={h.crew} aria-labelledby="fh-crew">
+          <span className={h.crewLabel}>Your crew</span>
+          <h2 id="fh-crew" className={h.crewTitle}>{crewNames(crew.members)}</h2>
+          <div className={h.crewFaces} aria-hidden>
+            {crew.members.slice(0, 5).map((m) => (
+              m.photo_url ? <img key={m.id} src={m.photo_url} alt="" /> : <span key={m.id}>{(m.name || '?').charAt(0)}</span>
+            ))}
+            {crew.members.length > 5 && <span>+{crew.members.length - 5}</span>}
           </div>
-          <p>Friend Line should help you move from “I should meet people” to a real plan with real names.</p>
-        </div>
-        <div className={s.friendLoopSteps}>
-          {friendPath.map((item) => (
-            <button key={item.step} onClick={item.action} className={`${s.friendLoopStep} ${item.done ? s.done : ''}`}>
-              <span>{item.done ? '✓' : item.step}</span>
-              <b>{item.title}</b>
-              <em>{item.body}</em>
-              <strong>{item.done ? 'keep going' : `${item.cta} →`}</strong>
+          <div className={h.crewActions}>
+            <button onClick={onCrewChat || onCrew} className={h.crewPrimary}>
+              Crew chat{crew.unread > 0 && <b className={h.crewBadge} aria-label={`${crew.unread} new`}>{crew.unread}</b>}
             </button>
-          ))}
-        </div>
+            <button onClick={onStart} className={h.crewSecondary}>Plan something</button>
+          </div>
+        </section>
+      ) : hasCrew ? (
+        <section className={h.crew} aria-labelledby="fh-crew">
+          <span className={h.crewLabel}>Your crew</span>
+          <h2 id="fh-crew" className={h.crewTitle}>Start your crew</h2>
+          <p className={h.crewMeta}>Open one group chat with the people in your pack.</p>
+          <div className={h.crewActions}><button onClick={onCrew} className={h.crewPrimary}>See your pack</button></div>
+        </section>
+      ) : null}
+
+      {myEvents.length > 0 && (
+        <section className={h.block} aria-labelledby="fh-yours">
+          <div className={h.blockHead}><h2 id="fh-yours">Your plans</h2><button onClick={onScene} className={h.link}>See all</button></div>
+          <ul className={h.list}>
+            {myEvents.slice(0, 3).map((a) => (
+              <li key={a.id}><button onClick={onScene} className={h.row}>
+                <span className={h.rowTitle}>{a.title}</span>
+                <span className={h.rowMeta}>{a.happens_at ? friendlyWhen(a.happens_at) : a.area || cityName}</span>
+              </button></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className={h.feature} aria-labelledby="fh-next">
+        {aiMove ? (
+          <>
+            <span className={h.label}>Suggested for you</span>
+            <h2 id="fh-next" className={h.featureTitle}>{aiMove.headline}</h2>
+            <p className={h.featureMeta}>{aiMove.body}</p>
+            <div className={h.featureActions}>
+              <button onClick={() => onAiAct?.(aiMove)} className={h.primary}>{aiMove.cta}</button>
+              <button onClick={() => onAiRefresh?.()} className={h.ghost}>Something else</button>
+            </div>
+            <span className={h.fine}>AI suggestion. You decide.</span>
+          </>
+        ) : aiMoveLoading ? (
+          <>
+            <span className={h.label}>Suggested for you</span>
+            <h2 id="fh-next" className={h.featureTitle}>Looking around {cityName}…</h2>
+          </>
+        ) : (
+          <>
+            <span className={h.label}>{upNext.label}</span>
+            <h2 id="fh-next" className={h.featureTitle}>{upNext.title}</h2>
+            <p className={h.featureMeta}>{upNext.meta}</p>
+            <div className={h.featureActions}><button onClick={upNext.action} className={h.primary}>{upNext.cta}</button></div>
+          </>
+        )}
       </section>
 
-      <div className={s.friendTodayLayout}>
-        <aside className={`${s.friendTodaySide} ${s.friendTodayPeople}`}>
-          <div className={s.friendPanel}>
-            <div className={s.friendPanelKicker}>your people</div>
-            <h2>start from familiar faces.</h2>
-            {connectedPeople.length === 0 ? (
-              <p>No locked-in connections yet. Your first circle starts from the pack.</p>
-            ) : (
-              <div className={s.friendFaceList}>
-                {connectedPeople.map((p) => (
-                  <button key={p.id} onClick={onCrew}>
-                    {p.photo_url ? <img src={p.photo_url} alt="" /> : <span>{(p.name || '?').charAt(0)}</span>}
-                    <b>{(p.name || 'someone').split(' ')[0]}</b>
-                  </button>
-                ))}
-              </div>
-            )}
-            <button onClick={onCrew} className={s.friendTextCta}>Browse people →</button>
-          </div>
+      <section className={h.pack} aria-labelledby="fh-pack">
+        <div>
+          <h2 id="fh-pack">{sealedCount > 0 ? 'Your pack is here' : `Next pack in ${untilNextDrop()}`}</h2>
+          <p>{sealedCount > 0 ? `${sealedCount} ${sealedCount === 1 ? 'person' : 'people'} picked for you.` : `New people every ${DROP.label}.`}</p>
+        </div>
+        <a href="/friends/pack" className={sealedCount > 0 ? h.primary : h.secondary}>{sealedCount > 0 ? 'Open' : 'Open early'}</a>
+      </section>
 
-          <div className={s.friendPanel}>
-            <div className={s.friendPanelKicker}>next few</div>
-            <h2>people with a possible overlap.</h2>
-            {packPeople.length === 0 && vibePeople.length === 0 ? (
-              <p>The next pack and the Scene will fill this in.</p>
-            ) : (
-              <div className={s.friendFaceList}>
-                {[...packPeople, ...vibePeople.filter((p) => p.tag !== 'match')].slice(0, 7).map((p) => (
-                  <button key={p.id} onClick={p.tag === 'match' ? onCrew : onScene}>
-                    {p.photo_url ? <img src={p.photo_url} alt="" /> : <span>{(p.name || '?').charAt(0)}</span>}
-                    <b>{(p.name || 'someone').split(' ')[0]}</b>
-                    <em>{p.tag === 'match' ? 'pack' : p.tag || 'scene'}</em>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </aside>
-
-        <section className={s.friendTodayMain}>
-          {railHd('✨', 'plans that fit', 'pulled from the Scene, ranked by your interests and momentum')}
-          {recs.length === 0 ? (
-            <div className={`${s.card} ${s.cardEmpty}`}>
-              quiet right now — <button onClick={onStart} style={{ background: 'none', border: 'none', cursor: 'pointer', color: LINE_DEEP, textDecoration: 'underline', font: 'inherit', fontStyle: 'normal' }}>start something →</button> and others will join.
-            </div>
-          ) : (
-            <div className={s.friendPlanStack}>{recs.map((a) => <VibeCard key={a.id} a={a} onRsvp={onRsvp} onAuthor={onAuthor} />)}</div>
-          )}
-
-          {nearYou.length > 0 && (<>
-            {railHd('📍', 'easy ways in', `happening around ${cityName}`)}
-            <div className={s.scrollRow}>{nearYou.map((a) => <div key={a.id} style={{ flex: '0 0 260px', scrollSnapAlign: 'start' }}><VibeCard a={a} onRsvp={onRsvp} onAuthor={onAuthor} /></div>)}</div>
-          </>)}
-        </section>
-
-        <aside className={`${s.friendTodaySide} ${s.friendTodayActions}`}>
-          {/* THE WEEKLY DROP — the ritual. Thursdays a fresh sealed pack lands;
-              between drops this counts down (drop culture, not feed culture). */}
-          <div className={s.friendPanel} style={sealedCount > 0 ? { border: '1.5px solid var(--h-accent)', boxShadow: '0 14px 34px -18px rgba(244,197,66,0.45)' } : undefined}>
-            <div className={s.friendPanelKicker}>the weekly drop</div>
-            {sealedCount > 0 ? (
-              <>
-                <h2>this week&apos;s pack is here.</h2>
-                <p>{sealedCount} {sealedCount === 1 ? 'person' : 'people'}, curated for you — sealed until you open it.</p>
-                <a href="/friends/pack" className={s.friendHeroPrimary} style={{ display: 'inline-block', textDecoration: 'none', textAlign: 'center' }}>🎁 open the pack →</a>
-              </>
-            ) : (
-              <>
-                <h2>next drop in {untilNextDrop()}.</h2>
-                <p>every {DROP.label}, a fresh pack of people lands — suggested from your preferences, ready when you open it. can&apos;t wait? open one now ($0.99, included with Pro).</p>
-                <a href="/friends/pack" className={s.friendTextCta} style={{ textDecoration: 'none' }}>open one early →</a>
-              </>
-            )}
-          </div>
-
-          <div className={`${s.friendPanel} friendActionPanel`}>
-            <div className={s.friendPanelKicker}>quick starts</div>
-            <h2>make the first move small.</h2>
-            <div className={s.friendQuickGrid}>
-              {QUICK.map(([emoji, label]) => (
-                <button key={label} onClick={onStart}>{emoji}<span>{label}</span></button>
-              ))}
-            </div>
-            <button onClick={onStart} className={s.friendHeroPrimary}>post a plan →</button>
-          </div>
-
-          {drop && (
-            <div className={s.friendPanel}>
-              <div className={s.friendPanelKicker}>city signal</div>
-              <h2>{drop.title}</h2>
-              <p>{drop.happens_at ? friendlyWhen(drop.happens_at) : (drop.area || cityName)}{drop.area && drop.happens_at ? ` · ${drop.area}` : ''}</p>
-              <button onClick={() => onRsvp(drop.id, drop.myResponse === 'yes' ? 'no' : 'yes')} className={s.friendTextCta}>
-                {drop.myResponse === 'yes' ? 'you’re in ✓' : 'i’m interested →'}
+      {faces.length > 0 && (
+        <section className={h.block} aria-labelledby="fh-people">
+          <div className={h.blockHead}><h2 id="fh-people">People</h2><button onClick={onCrew} className={h.link}>See all</button></div>
+          <div className={h.faces}>
+            {faces.map((p) => (
+              <button key={p.id} onClick={p.tag === 'crew' || p.tag === 'match' ? onCrew : onScene} className={h.face}>
+                {p.photo_url ? <img src={p.photo_url} alt="" /> : <span aria-hidden>{(p.name || '?').charAt(0)}</span>}
+                <b>{(p.name || 'Someone').split(' ')[0]}</b>
               </button>
-            </div>
-          )}
-
-          <div className={s.friendPanel}>
-            <div className={s.friendPanelKicker}>today</div>
-            <h2>your plan board.</h2>
-            {myEvents.length === 0 ? (
-              <p>No saved plans yet. Join one from best fits or start your own.</p>
-            ) : (
-              <div className={s.friendMiniPlans}>
-                {myEvents.slice(0, 4).map((a) => (
-                  <button key={a.id} onClick={onScene}>
-                    <b>{a.title}</b>
-                    <span>{a.happens_at ? friendlyWhen(a.happens_at) : a.area || cityName}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-            <button onClick={onScene} className={s.friendTextCta}>browse the scene →</button>
+            ))}
           </div>
+        </section>
+      )}
 
-          {/* PMF loop: friends bring friends — the friend line is better with
-              your actual people (and every invite densifies the pool). */}
-          <div className={s.friendPanel}>
-            <div className={s.friendPanelKicker}>bring your people</div>
-            <h2>friends &gt; algorithms.</h2>
-            <p>the friend line works best with people you already like. send your link — <b>you both get a free pack</b> when they join.</p>
-            <button
-              onClick={async () => {
-                try {
-                  const r = await fetch('/api/invite');
-                  const d = await r.json();
-                  if (!r.ok || !d.url) { toast(d.error || 'couldn’t make your link — try again', 'error'); return; }
-                  if (typeof navigator !== 'undefined' && navigator.share) {
-                    await navigator.share({ title: 'join me on NotCupid', text: 'i’m on NotCupid — meet people, not profiles. join me:', url: d.url });
-                  } else {
-                    await navigator.clipboard.writeText(d.url);
-                    toast('your invite link is copied — send it to your people 🧡', 'success');
-                  }
-                } catch { /* share sheet closed */ }
-              }}
-              className={s.friendTextCta}>share your invite link →</button>
+      <section className={h.block} aria-labelledby="fh-plans">
+        <div className={h.blockHead}><h2 id="fh-plans">Plans for you</h2><button onClick={onScene} className={h.link}>See all</button></div>
+        {recs.filter((a) => a.id !== focus?.id).length === 0 ? (
+          <div className={h.empty}>
+            <p>Nothing posted yet.</p>
+            <button onClick={onStart} className={h.secondary}>Post the first plan</button>
           </div>
-        </aside>
-      </div>
+        ) : (
+          <div className={h.plans}>{recs.filter((a) => a.id !== focus?.id).map((a) => <VibeCard key={a.id} a={a} onRsvp={onRsvp} onAuthor={onAuthor} />)}</div>
+        )}
+      </section>
+
+      <section className={h.invite} aria-labelledby="fh-invite">
+        <div><h2 id="fh-invite">Bring a friend</h2><p>You both get a free pack when they join.</p></div>
+        <button onClick={invite} className={h.secondary}>Share invite</button>
+      </section>
     </div>
   );
 }
+
+function crewNames(members: HomeCrew['members']) {
+  const others = members.filter((m) => !m.you).map((m) => (m.name || 'Someone').split(' ')[0]);
+  if (others.length === 0) return 'Just you so far';
+  if (others.length <= 2) return `You and ${others.join(' and ')}`;
+  return `You, ${others.slice(0, 2).join(', ')} and ${others.length - 2} more`;
+}
+
+function shortCta(cta: string) { return cta === 'join the plan' ? 'Join' : cta === 'ask to join' ? 'Ask to join' : 'Interested'; }
+function capitalize(text: string) { return text ? text.charAt(0).toUpperCase() + text.slice(1) : text; }
 
 // Relative "2h / 3d / 1w" stamp (client-only; acts load after mount so no SSR mismatch).
 function timeAgo(iso?: string | null): string {
@@ -658,7 +534,7 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
             ? <img src={a.authorPhoto} alt="" style={{ width: 40, height: 40, borderRadius: '50%', border: `1px solid var(--h-border)`, objectFit: 'cover', flexShrink: 0 }} />
             : <div style={{ width: 40, height: 40, borderRadius: '50%', border: `1px solid var(--h-border)`, background: 'var(--h-surface-3)', flexShrink: 0 }} />}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.2rem', lineHeight: 1 }}>{a.authorName?.split(' ')[0] || 'someone'}{onAuthor && !a.isMine && <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', color: LINE_DEEP, marginLeft: '0.4rem', verticalAlign: 'middle' }}>view ›</span>}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.2rem', lineHeight: 1 }}>{a.authorName?.split(' ')[0] || 'someone'}{onAuthor && !a.isMine && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', color: LINE_DEEP, marginLeft: '0.4rem', verticalAlign: 'middle' }}>view ›</span>}</div>
             <div className={s.activityAuthorMeta} style={{ color: isEvent ? LINE_DEEP : 'var(--h-text-dim)' }}>
               {isEvent ? '📅 organizing this' : '💬 post'} · 📍 {a.area || 'greater boston'}{a.created_at ? ` · ${timeAgo(a.created_at)}` : ''}
             </div>
@@ -678,9 +554,9 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
           const st = planStatus(a);
           return (
             <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-              <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: st.hot ? '#fff' : LINE_DEEP, background: st.hot ? LINE : 'var(--h-surface-3)', border: `1px solid ${st.hot ? LINE : 'var(--h-border)'}` }}>{st.label}</span>
-              {a.location && <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: '#2d7a4f', background: 'rgba(45,122,79,0.1)', border: '1px solid rgba(45,122,79,0.3)' }}>✓ host confirmed</span>}
-              {a.datingFriendly && <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: '#c2185b', background: 'rgba(194,24,91,0.1)', border: '1px solid rgba(194,24,91,0.3)' }}>💘 dating-friendly</span>}
+              <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: st.hot ? '#fff' : LINE_DEEP, background: st.hot ? LINE : 'var(--h-surface-3)', border: `1px solid ${st.hot ? LINE : 'var(--h-border)'}` }}>{st.label}</span>
+              {a.location && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: '#2d7a4f', background: 'rgba(45,122,79,0.1)', border: '1px solid rgba(45,122,79,0.3)' }}>✓ host confirmed</span>}
+              {a.datingFriendly && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, borderRadius: 999, padding: '0.22rem 0.55rem', color: '#c2185b', background: 'rgba(194,24,91,0.1)', border: '1px solid rgba(194,24,91,0.3)' }}>💘 dating-friendly</span>}
             </div>
           );
         })()}
@@ -689,7 +565,7 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
             <span className={s.chip} style={{ background: 'var(--h-surface-3)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
               🕒 {new Date(a.happens_at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' })}
             </span>
-            <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.04em' }}><Countdown to={a.happens_at} /></span>
+            <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em' }}><Countdown to={a.happens_at} /></span>
           </div>
         )}
         {isEvent && a.location && (
@@ -698,14 +574,14 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
           </div>
         )}
         {isEvent && aud && (
-          <div style={{ marginTop: '0.5rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: LINE_DEEP }}>
+          <div style={{ marginTop: '0.5rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: LINE_DEEP }}>
             👥 open to {aud}
           </div>
         )}
         {/* SOCIAL PROOF — your connections who are in. The strongest "it's safe
             + it'll be fun" signal a plan can carry. */}
         {isEvent && Array.isArray(a.friendsGoing) && a.friendsGoing.length > 0 && (
-          <div style={{ marginTop: '0.55rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(244,197,66,0.1)', border: '1px solid rgba(244,197,66,0.3)', borderRadius: 999, padding: '0.3rem 0.75rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#765600', fontWeight: 700 }}>
+          <div style={{ marginTop: '0.55rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(240,82,75,0.1)', border: '1px solid rgba(240,82,75,0.3)', borderRadius: 999, padding: '0.3rem 0.75rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#c4302a', fontWeight: 700 }}>
             🧡 {a.friendsGoing.slice(0, 2).join(' + ')}{a.friendsGoing.length > 2 ? ` + ${a.friendsGoing.length - 2} more` : ''} {a.friendsGoing.length === 1 ? 'you know is' : 'you know are'} going
           </div>
         )}
@@ -722,15 +598,15 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
               {(a.rsvpCount || 0) >= 3
-                ? <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#765600', background: 'rgba(244,197,66,0.12)', border: '1px solid rgba(244,197,66,0.32)', borderRadius: 999, padding: '0.18rem 0.55rem' }}>🔥 popular</span>
-                : <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)' }}>{a.rsvpCount ? `${a.rsvpCount} into this` : 'be the first'}</span>}
+                ? <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#c4302a', background: 'rgba(240,82,75,0.12)', border: '1px solid rgba(240,82,75,0.32)', borderRadius: 999, padding: '0.18rem 0.55rem' }}>🔥 popular</span>
+                : <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)' }}>{a.rsvpCount ? `${a.rsvpCount} into this` : 'be the first'}</span>}
               <button onClick={toggleComments} title="comments"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', background: showC ? 'var(--h-surface-3)' : 'transparent', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.2rem 0.6rem', cursor: 'pointer', font: 'inherit', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', fontWeight: 700 }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', background: showC ? 'var(--h-surface-3)' : 'transparent', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.2rem 0.6rem', cursor: 'pointer', font: 'inherit', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 700 }}>
                 💬 {cCount > 0 ? cCount : 'comment'}
               </button>
             </div>
             <button onClick={() => onRsvp(a.id)} title={a.iRsvped ? 'you’re into this' : 'i’m into this'}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', background: a.iRsvped ? 'var(--h-accent)' : 'var(--h-surface-2)', color: a.iRsvped ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${a.iRsvped ? 'var(--h-accent)' : 'var(--h-border)'}`, borderRadius: 999, padding: '0.3rem 0.75rem', cursor: 'pointer', font: 'inherit', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', fontWeight: 700 }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', background: a.iRsvped ? 'var(--h-accent)' : 'var(--h-surface-2)', color: a.iRsvped ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${a.iRsvped ? 'var(--h-accent)' : 'var(--h-border)'}`, borderRadius: 999, padding: '0.3rem 0.75rem', cursor: 'pointer', font: 'inherit', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 700 }}>
               {a.iRsvped ? '♥' : '♡'} {a.rsvpCount || 0}
             </button>
           </div>
@@ -748,14 +624,14 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
                 return (
                   <button key={val} onClick={() => !blocked && onRsvp(a.id, val)} disabled={blocked} title={blocked ? 'this plan is full' : ''}
                     className={s.activityRsvpButton}
-                    style={{ background: on ? (val === 'no' ? '#f0d2c8' : '#ffd23d') : 'transparent', border: `2px solid ${on ? INK : 'rgba(36,29,18,0.2)'}`, cursor: blocked ? 'not-allowed' : 'pointer', opacity: blocked ? 0.45 : 1, color: on ? INK : 'var(--h-text)', fontWeight: on ? 700 : 500 }}>
+                    style={{ background: on ? (val === 'no' ? '#f0d2c8' : '#d6392f') : 'transparent', border: `2px solid ${on ? (val === 'no' ? INK : '#d6392f') : 'rgba(36,29,18,0.2)'}`, cursor: blocked ? 'not-allowed' : 'pointer', opacity: blocked ? 0.45 : 1, color: on ? (val === 'no' ? INK : '#fff') : 'var(--h-text)', fontWeight: on ? 700 : 500 }}>
                     {blocked ? '🔒 full' : label}{val === 'yes' && r.yes ? ` · ${r.yes}` : val === 'maybe' && r.maybe ? ` · ${r.maybe}` : ''}
                   </button>
                 );
               })}
             </div>
             {(r.yes > 0 || r.maybe > 0 || cap) && (
-              <div style={{ textAlign: 'center', marginTop: '0.35rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', color: full ? '#c0392b' : 'var(--h-text-dim)' }}>
+              <div style={{ textAlign: 'center', marginTop: '0.35rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', color: full ? '#c0392b' : 'var(--h-text-dim)' }}>
                 {cap ? `${r.yes}/${cap} spots filled` : `${r.yes} going`}{full ? ' · full' : ''}{r.maybe ? ` · ${r.maybe} maybe` : ''}
               </div>
             )}
@@ -1585,12 +1461,12 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
       {termsChecked && !termsOk && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(24,14,6,0.55)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
           <div role="dialog" aria-modal="true" aria-label="Friendship guidelines" data-friend-guidelines onKeyDown={(event) => { if (event.key !== "Tab") return; const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")); const first = controls[0], last = controls[controls.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } }} style={{ background: 'var(--h-surface)', borderRadius: 20, maxWidth: 440, width: '100%', padding: '1.7rem 1.6rem', boxShadow: '0 34px 90px -22px rgba(0,0,0,0.55)', border: '1px solid var(--h-border)' }}>
-            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '2.1rem', color: 'var(--h-text)', lineHeight: 1 }}>Friendship guidelines 🧡</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '2.1rem', color: 'var(--h-text)', lineHeight: 1 }}>Friendship guidelines 🧡</div>
             <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.95rem', color: 'var(--h-text-dim)', lineHeight: 1.6, margin: '0.7rem 0 1.2rem' }}>
               the friend line is about meeting real people. by continuing you agree to NotCupid&apos;s <a href="/terms" style={{ color: LINE_DEEP }}>terms</a> &amp; <a href="/safety" style={{ color: LINE_DEEP }}>community guidelines</a> — be kind, be real, and meet new people safely.
             </p>
             <button onClick={agreeTerms} className={s.poppyBtn} style={{ width: '100%', fontSize: '1.25rem' }}>I agree — let me in →</button>
-            <a href="/hub" style={{ display: 'block', textAlign: 'center', marginTop: '0.75rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)', textDecoration: 'none' }}>not now — back to Home</a>
+            <a href="/hub" style={{ display: 'block', textAlign: 'center', marginTop: '0.75rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)', textDecoration: 'none' }}>not now — back to Home</a>
           </div>
         </div>
       )}
@@ -1606,14 +1482,14 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           else { const toSat = (6 - d.getDay() + 7) % 7; d.setDate(d.getDate() + toSat); d.setHours(12, 0, 0, 0); }
           setNewAct((s) => ({ ...s, happens_at: localDT(d) }));
         };
-        const opt = (active: boolean): React.CSSProperties => ({ cursor: 'pointer', textAlign: 'left', borderRadius: 12, padding: '0.8rem 1rem', border: `2px solid ${active ? LINE : 'var(--h-border)'}`, background: active ? 'rgba(244,197,66,0.08)' : 'var(--h-surface-2)', color: 'var(--h-text)', fontFamily: "'DM Sans', monospace", fontSize: '0.78rem' });
+        const opt = (active: boolean): React.CSSProperties => ({ cursor: 'pointer', textAlign: 'left', borderRadius: 12, padding: '0.8rem 1rem', border: `2px solid ${active ? LINE : 'var(--h-border)'}`, background: active ? 'rgba(240,82,75,0.08)' : 'var(--h-surface-2)', color: 'var(--h-text)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.78rem' });
         const back = (to: number) => <button onClick={() => setComposerStep(to)} className={s.backBtn}>← back</button>;
         return (
           <div onClick={close} style={{ position: 'fixed', inset: 0, background: 'rgba(11,11,11,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 130 }}>
             {/* keyed by step → each wizard step slides in instead of hard-cutting */}
             <div key={composerStep} onClick={(e) => e.stopPropagation()} className={s.stepBox}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: LINE_DEEP }}>{isPost ? 'say something' : `step ${composerStep > 4 ? 4 : composerStep} of 4`}</span>
+                <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: LINE_DEEP }}>{isPost ? 'say something' : `step ${composerStep > 4 ? 4 : composerStep} of 4`}</span>
                 <button onClick={close} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem', color: 'var(--h-text-dim)' }}>✕</button>
               </div>
 
@@ -1625,7 +1501,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     <button key={c.label} onClick={() => { setNewAct((s) => ({ ...s, kind: c.kind, category: c.category })); if (c.kind === 'post') setComposerStep(5); else setComposerStep(2); }}
                       style={{ ...opt(false), display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'flex-start' }}>
                       <span style={{ fontSize: '1.5rem' }}>{c.emoji}</span>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.15rem', letterSpacing: '0.02em' }}>{c.label}</span>
+                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.15rem', letterSpacing: '0.02em' }}>{c.label}</span>
                     </button>
                   ))}
                 </div>
@@ -1642,7 +1518,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     📅 pick a date
                     <input type="datetime-local" value={newAct.happens_at} onChange={(e) => setNewAct({ ...newAct, happens_at: e.target.value })}
                       min={localDT(new Date())} max={localDT(new Date(Date.now() + 60 * 24 * 3600 * 1000))}
-                      style={{ flex: 1, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.3rem 0.5rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                      style={{ flex: 1, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.3rem 0.5rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   </div>
                   {newAct.happens_at && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.82rem', color: LINE_DEEP }}>✓ {friendlyWhen(newAct.happens_at)}</div>}
                 </div>
@@ -1666,9 +1542,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 </div>
                 <div className={s.wizLabel}>age range (optional)</div>
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMin} onChange={(e) => setNewAct({ ...newAct, audMin: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMin} onChange={(e) => setNewAct({ ...newAct, audMin: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   <span style={{ color: 'var(--h-text-dim)' }}>–</span>
-                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMax} onChange={(e) => setNewAct({ ...newAct, audMax: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                  <input type="number" min={18} max={120} placeholder="any" value={newAct.audMax} onChange={(e) => setNewAct({ ...newAct, audMax: e.target.value })} style={{ width: 64, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                 </div>
                 {newAct.audGenders.length > 0 && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.75rem', color: 'var(--h-text-dim)', marginTop: '0.7rem' }}>a same-gender plan stays {newAct.audGenders.includes('f') ? 'women' : newAct.audGenders.includes('m') ? 'men' : 'group'}-run — you can only open it to a group you’re part of.</div>}
                 <div className={s.stepFooter}>{back(2)}<button onClick={() => setComposerStep(4)} className={s.navBtn}>next →</button></div>
@@ -1681,11 +1557,11 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                   <button onClick={() => { setNewAct((s) => ({ ...s, area: '', location: '' })); setComposerStep(5); }} style={opt(false)}>📍 My area{myArea ? ` (${myArea})` : ''}</button>
                   <div style={{ ...opt(false) }}>
                     <div style={{ marginBottom: '0.4rem' }}>🗺 Pick a neighborhood</div>
-                    <select value={newAct.area} onChange={(e) => setNewAct({ ...newAct, area: e.target.value })} style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }}>
+                    <select value={newAct.area} onChange={(e) => setNewAct({ ...newAct, area: e.target.value })} style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }}>
                       <option value="">— choose —</option>
                       {NEIGHBORHOODS.map((n) => <option key={n} value={n}>{n}</option>)}
                     </select>
-                    <input type="text" value={newAct.location} onChange={(e) => setNewAct({ ...newAct, location: e.target.value })} maxLength={120} placeholder="exact spot? (e.g. Tatte, Charles River loop)" style={{ width: '100%', marginTop: '0.4rem', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem 0.55rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
+                    <input type="text" value={newAct.location} onChange={(e) => setNewAct({ ...newAct, location: e.target.value })} maxLength={120} placeholder="exact spot? (e.g. Tatte, Charles River loop)" style={{ width: '100%', marginTop: '0.4rem', border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.4rem 0.55rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                   </div>
                   <button onClick={() => { setNewAct((s) => ({ ...s, area: '', location: '' })); setComposerStep(5); }} style={opt(false)}>🤷 Decide later</button>
                 </div>
@@ -1699,12 +1575,12 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                   placeholder={isPost ? `what's on your mind, ${firstName.toLowerCase()}?` : (WHAT_CARDS.find((c) => c.category === newAct.category)?.ph || 'what’s the move?')}
                   style={{ width: '100%', border: '1px solid var(--h-border)', borderRadius: 12, padding: '0.75rem 1rem', fontSize: '1rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} />
                 {!isPost && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.8rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>
-                    👥 cap <input type="number" min={2} max={10} placeholder="4" value={newAct.capacity} onChange={(e) => setNewAct({ ...newAct, capacity: e.target.value })} style={{ width: 70, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.35rem', fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} /> <span>people including you (default 4)</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.8rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>
+                    👥 cap <input type="number" min={2} max={10} placeholder="4" value={newAct.capacity} onChange={(e) => setNewAct({ ...newAct, capacity: e.target.value })} style={{ width: 70, border: '1px solid var(--h-border)', borderRadius: 8, padding: '0.35rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface)', color: 'var(--h-text)' }} /> <span>people including you (default 4)</span>
                   </div>
                 )}
                 {!isPost && (
-                  <div style={{ marginTop: '1rem', padding: '0.7rem 0.85rem', background: 'var(--h-surface-2)', borderRadius: 10, fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
+                  <div style={{ marginTop: '1rem', padding: '0.7rem 0.85rem', background: 'var(--h-surface-2)', borderRadius: 10, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)', lineHeight: 1.6 }}>
                     {newAct.happens_at ? `🕒 ${friendlyWhen(newAct.happens_at)}` : '🕒 anytime'} · {newAct.audGenders.length ? `👥 ${newAct.audGenders.includes('f') ? 'women' : newAct.audGenders.includes('m') ? 'men' : newAct.audGenders[0]} only` : '👥 everyone'}{newAct.datingFriendly ? ' · 💘 dating-friendly' : ''} · 📍 {newAct.location || newAct.area || 'TBD'}
                   </div>
                 )}
@@ -1727,16 +1603,16 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 ? <img src={m.photo_url} alt="" style={{ width: '100%', aspectRatio: '1.25', objectFit: 'cover', display: 'block' }} />
                 : <div style={{ width: '100%', aspectRatio: '1.25', background: 'var(--h-surface-3)' }} />}
               <button onClick={close} aria-label="close" style={{ position: 'absolute', top: 10, right: 10, width: 30, height: 30, borderRadius: '50%', border: 'none', cursor: 'pointer', background: 'rgba(10,8,12,0.55)', color: '#fff', fontSize: '0.95rem' }}>✕</button>
-              {typeof m.score === 'number' && <span style={{ position: 'absolute', top: 10, left: 10, background: 'rgba(10,8,12,0.72)', backdropFilter: 'blur(4px)', color: '#fff', borderRadius: 999, padding: '0.15rem 0.6rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem' }}>{m.score}% match</span>}
+              {typeof m.score === 'number' && <span style={{ position: 'absolute', top: 10, left: 10, background: 'rgba(10,8,12,0.72)', backdropFilter: 'blur(4px)', color: '#fff', borderRadius: 999, padding: '0.15rem 0.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem' }}>{m.score}% match</span>}
             </div>
             <div style={{ padding: '1rem 1.2rem 1.25rem' }}>
-              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.9rem', lineHeight: 1 }}>{m.name}{m.age ? <span style={{ color: 'var(--h-text-dim)', fontSize: '1rem' }}> · {m.age}</span> : null}</div>
-              {m.archetype && <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginTop: '0.2rem' }}>{m.archetype}</div>}
-              {(m.gender === 'm' || m.gender === 'f' || m.gender === 'nb') && <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.25rem' }}>{m.gender === 'f' ? '♀ woman' : m.gender === 'm' ? '♂ man' : '⚧ non-binary'}</div>}
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.9rem', lineHeight: 1 }}>{m.name}{m.age ? <span style={{ color: 'var(--h-text-dim)', fontSize: '1rem' }}> · {m.age}</span> : null}</div>
+              {m.archetype && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginTop: '0.2rem' }}>{m.archetype}</div>}
+              {(m.gender === 'm' || m.gender === 'f' || m.gender === 'nb') && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.25rem' }}>{m.gender === 'f' ? '♀ woman' : m.gender === 'm' ? '♂ man' : '⚧ non-binary'}</div>}
               {m.metro && <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.82rem', marginTop: '0.2rem' }}>📍 {m.visiting ? `visiting ${m.metro}` : m.metro}</div>}
               {(m.sharedActivities || []).length > 0 && (
                 <div style={{ marginTop: '0.75rem' }}>
-                  <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)', marginBottom: '0.35rem' }}>you both like</div>
+                  <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)', marginBottom: '0.35rem' }}>you both like</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>{m.sharedActivities.map((a: string) => <span key={a} className={s.chip}>{a}</span>)}</div>
                 </div>
               )}
@@ -1744,20 +1620,20 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 {m.connected ? (confirmDrop ? (
                   <>
                     <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>drop your connection with {first}? you&apos;ll leave the shared chat if they were your last tie there.</div>
-                    <button onClick={() => dropConnection(m.otherId)} disabled={busy} style={{ background: '#c0392b', color: '#fff', border: 'none', borderRadius: 12, padding: '0.7rem', cursor: busy ? 'wait' : 'pointer', fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.2rem', letterSpacing: '0.02em' }}>{busy ? '…' : 'yes, drop the connection'}</button>
-                    <button onClick={() => setConfirmDrop(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)' }}>keep {first}</button>
+                    <button onClick={() => dropConnection(m.otherId)} disabled={busy} style={{ background: '#c0392b', color: '#fff', border: 'none', borderRadius: 12, padding: '0.7rem', cursor: busy ? 'wait' : 'pointer', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem', letterSpacing: '0.02em' }}>{busy ? '…' : 'yes, drop the connection'}</button>
+                    <button onClick={() => setConfirmDrop(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)' }}>keep {first}</button>
                   </>
                 ) : (
                   <>
                     <button onClick={() => openDm(m)} className={s.poppyBtn} style={{ width: '100%' }}>💬 message {first} →</button>
-                    <button onClick={() => setConfirmDrop(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', textDecoration: 'underline', textUnderlineOffset: 3 }}>drop connection</button>
+                    <button onClick={() => setConfirmDrop(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', textDecoration: 'underline', textUnderlineOffset: 3 }}>drop connection</button>
                   </>
                 )) : m.theyAccepted ? (
-                  <button onClick={() => { setCardMember(null); connectOne(m.otherId); }} disabled={busy || !termsOk} style={{ background: '#ff2d8e', color: '#fff', border: 'none', borderRadius: 12, padding: '0.75rem', cursor: termsOk && !busy ? 'pointer' : 'not-allowed', opacity: termsOk ? 1 : 0.5, fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.3rem', letterSpacing: '0.02em' }}>{busy ? '…' : `🤝 accept — connect with ${first} →`}</button>
+                  <button onClick={() => { setCardMember(null); connectOne(m.otherId); }} disabled={busy || !termsOk} style={{ background: '#ff2d8e', color: '#fff', border: 'none', borderRadius: 12, padding: '0.75rem', cursor: termsOk && !busy ? 'pointer' : 'not-allowed', opacity: termsOk ? 1 : 0.5, fontFamily: "'Inter', sans-serif", fontSize: '1.3rem', letterSpacing: '0.02em' }}>{busy ? '…' : `🤝 accept — connect with ${first} →`}</button>
                 ) : m.iAccepted ? (
                   <>
-                    <div style={{ textAlign: 'center', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', border: `2px dashed ${LINE_DEEP}`, borderRadius: 10, padding: '0.6rem' }}>⏳ waiting on {first} to accept</div>
-                    <button onClick={() => dropConnection(m.otherId)} disabled={busy} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', textDecoration: 'underline', textUnderlineOffset: 3 }}>cancel request</button>
+                    <div style={{ textAlign: 'center', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', border: `2px dashed ${LINE_DEEP}`, borderRadius: 10, padding: '0.6rem' }}>⏳ waiting on {first} to accept</div>
+                    <button onClick={() => dropConnection(m.otherId)} disabled={busy} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', textDecoration: 'underline', textUnderlineOffset: 3 }}>cancel request</button>
                   </>
                 ) : (
                   <button onClick={() => { setCardMember(null); connectOne(m.otherId); }} disabled={busy || !termsOk} className={s.poppyBtn} style={{ width: '100%', opacity: termsOk ? 1 : 0.5, cursor: termsOk && !busy ? 'pointer' : 'not-allowed' }}>{busy ? '…' : `🤝 connect with ${first}`}</button>
@@ -1772,7 +1648,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               {/* safety: vet + report. Connecting is opt-in; they can't DM you unless you connect. */}
               <div style={{ marginTop: '0.9rem', paddingTop: '0.7rem', borderTop: '1px solid var(--h-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-faint)', fontSize: '0.75rem' }}>they can only message you if you connect.</span>
-                <button onClick={() => reportUser(m)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', flexShrink: 0 }}>⚑ report</button>
+                <button onClick={() => reportUser(m)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', flexShrink: 0 }}>⚑ report</button>
               </div>
             </div>
           </div>
@@ -1790,7 +1666,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               <div className={s.chatHeaderText}>
                 <div className={s.chatTitle}>{m.name}</div>
                 <FriendReportButton reportedId={m.otherId} contextType="dm" contextId={m.otherId} onReported={() => setDmWith(null)} />
-                <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>🔒 private message · just you two</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>🔒 private message · just you two</div>
               </div>
               <button onClick={() => setDmWith(null)} aria-label="close private chat" className={s.chatClose}>✕</button>
             </header>
@@ -1824,7 +1700,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               <span style={{ fontSize: '1.4rem' }}>🤝</span>
               <div className={s.chatHeaderText}>
                 <div className={s.chatTitle}>{clubChat.name}</div>
-                <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>club chat · members only</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>club chat · members only</div>
               </div>
               <button onClick={closeClubChat} aria-label="close club chat" className={s.chatClose}>✕</button>
             </header>
@@ -1832,7 +1708,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               {clubMsgs.length === 0 && <div className={s.chatEmpty}>say hi to the club 👋</div>}
               {clubMsgs.map((msg: any) => (
                 <div key={msg.id} className={`${s.chatMessage} ${msg.isMe ? s.chatMessageMine : s.chatMessageTheirs}`}>
-                  {!msg.isMe && <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.04em', color: LINE_DEEP, margin: '0 0 0.1rem 0.5rem' }}>{(msg.name || 'someone').split(' ')[0]}</div>}
+                  {!msg.isMe && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: LINE_DEEP, margin: '0 0 0.1rem 0.5rem' }}>{(msg.name || 'someone').split(' ')[0]}</div>}
                   <div className={`${s.chatBubble} ${msg.failed ? s.chatBubbleFailed : msg.isMe ? s.chatBubbleMine : s.chatBubbleTheirs}`} style={{ opacity: msg.pending ? 0.6 : 1 }}>{msg.body}</div>
                   {msg.pending && <span className={s.chatFailed}>sending…</span>}
                   {msg.failed && <button type="button" className={s.chatRetry} disabled={clubSending} onClick={() => void sendClubMsg(msg)}>Not confirmed · retry</button>}
@@ -1855,10 +1731,10 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
         <div onClick={() => setClubManage(null)} style={{ position: 'fixed', inset: 0, zIndex: 196, background: 'rgba(24,14,6,0.55)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: 'var(--h-surface)', borderRadius: 20, maxWidth: 420, width: '100%', maxHeight: '80vh', overflow: 'auto', padding: '1.4rem 1.4rem 1.2rem', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--h-border)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.6rem' }}>{clubManage.name}</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem' }}>{clubManage.name}</div>
               <button onClick={() => setClubManage(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem', color: 'var(--h-text-faint)' }}>✕</button>
             </div>
-            <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginBottom: '0.9rem' }}>join requests</div>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, marginBottom: '0.9rem' }}>join requests</div>
             {clubReqs.length === 0 ? (
               <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.9rem' }}>no pending requests right now.</div>
             ) : (
@@ -1866,7 +1742,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 {clubReqs.map((r: any) => (
                   <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     {r.photo_url ? <img src={r.photo_url} alt="" style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--h-border)' }} /> : <span style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', display: 'inline-block' }} />}
-                    <span style={{ flex: 1, minWidth: 0, fontFamily: "'DM Sans', monospace", fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.name || 'someone'}</span>
+                    <span style={{ flex: 1, minWidth: 0, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.name || 'someone'}</span>
                     <button onClick={() => reqAction(clubManage.id, r.id, 'approve')} className={s.poppyBtn} style={{ fontSize: '0.8rem', padding: '0.3rem 0.7rem' }}>approve</button>
                     <button onClick={() => reqAction(clubManage.id, r.id, 'decline')} className={s.pulseBtnGhost}>decline</button>
                   </div>
@@ -1884,12 +1760,12 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           className={s.evToast}>
           <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>🔔</span>
           <span style={{ minWidth: 0 }}>
-            <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.85, display: 'block' }}>new hang on the scene</span>
-            <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.1rem', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'block' }}>
+            <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.85, display: 'block' }}>new hang on the scene</span>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.1rem', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'block' }}>
               {(evToast.author || 'someone').split(' ')[0]}: {evToast.title}
             </span>
           </span>
-          <span style={{ marginLeft: 'auto', flexShrink: 0, fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>see →</span>
+          <span style={{ marginLeft: 'auto', flexShrink: 0, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>see →</span>
         </button>
       )}
 
@@ -1900,11 +1776,8 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             <button type="button" onClick={() => { loadMatches(); loadActs(); loadPulse(); loadClubs(); loadComLinks(); }} style={{ border: 0, background: 'transparent', color: LINE_DEEP, font: 'inherit', fontWeight: 700, cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>retry</button>
           </div>
         )}
-        <div className={s.workspaceHeader}>
-          <div><span className={s.workspaceKicker}>Friendship · {city || 'your city'}</span>
-            <h1>Friendship</h1>
-            <p>People, chats and groups near you.</p>
-          </div>
+        <div className={`${s.workspaceHeader} ${h.appBar}`}>
+          <div><h1 className={h.appTitle}>Friends</h1></div>
           <LocationControls city={city} currentMetro={metro} accent={LINE} />
         </div>
 
@@ -1914,11 +1787,10 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             const active = view === n.key;
             const unread = n.key === 'pulse' ? clubUnreadTotal : n.key === 'crew' ? crewUnreadTotal : 0;
             return (
-              <button key={n.key} aria-pressed={active} onClick={() => goView(n.key)}
-                style={{ flexShrink: 0, position: 'relative', fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.1rem', letterSpacing: '0.03em', padding: '0.45rem 1.1rem', borderRadius: 999, border: `1px solid ${active ? LINE : 'var(--h-border)'}`, cursor: 'pointer', background: active ? LINE : 'var(--h-surface)', color: active ? '#fff' : 'var(--h-text-dim)', boxShadow: active ? '0 8px 20px -10px rgba(232,132,43,0.7)' : 'none' }}>
-                {n.icon} {n.label}
-                {n.key === 'scene' && newScene > 0 && <span style={{ position: 'absolute', top: -7, right: -7, minWidth: 16, height: 16, padding: '0 4px', borderRadius: 999, background: '#da291c', color: '#fff', fontFamily: "'Space Grotesk', sans-serif", fontSize: '0.78rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid var(--h-border)` }}>{newScene}</span>}
-                {unread > 0 && <span style={{ position: 'absolute', top: -7, right: -7, minWidth: 18, height: 18, padding: '0 5px', borderRadius: 999, background: '#da291c', color: '#fff', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid var(--h-border)` }}>{unread > 99 ? '99+' : unread}</span>}
+              <button key={n.key} aria-pressed={active} onClick={() => goView(n.key)} className={h.tab}>
+                {n.label}
+                {n.key === 'scene' && newScene > 0 && <span style={{ position: 'absolute', top: -7, right: -7, minWidth: 16, height: 16, padding: '0 4px', borderRadius: 999, background: '#da291c', color: '#fff', fontFamily: "'Inter', sans-serif", fontSize: '0.78rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid var(--h-border)` }}>{newScene}</span>}
+                {unread > 0 && <span style={{ position: 'absolute', top: -7, right: -7, minWidth: 18, height: 18, padding: '0 5px', borderRadius: 999, background: '#da291c', color: '#fff', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid var(--h-border)` }}>{unread > 99 ? '99+' : unread}</span>}
               </button>
             );
           })}
@@ -1946,20 +1818,15 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               <em>review people →</em>
             </button>
           )}
-          <FriendDiscoveryCard
-            onOpenScene={() => goView('scene')}
-            onOpenCommunities={() => goView('pulse')}
-            onStartPlan={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }}
-            onRsvp={rsvp}
-          />
           <HomeFeed me={me} firstName={firstName} acts={acts} people={people} myEvents={myEvents} hasCrew={matches.length > 0} sealedCount={sealedCount} city={city}
-            onCrew={() => goView('crew')} onScene={() => goView('scene')} onStart={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }} onRsvp={rsvp} onAuthor={openAuthorCard}
+            crew={{ live: chatLive, members: crewRoster.filter((m) => m.here), unread: Number(chat.unread || 0) }}
+            onCrew={() => goView('crew')} onCrewChat={() => { goView('crew'); setChatOpen(true); loadChat(true); setTimeout(() => chatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }} onScene={() => goView('scene')} onStart={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }} onRsvp={rsvp} onAuthor={openAuthorCard}
             aiMove={aiMove} aiMoveLoading={aiMoveLoading} onAiAct={runAiMove} onAiRefresh={() => loadAiMove(true)} />
         </>))}
 
         {view === 'crew' && (
         <div>
-          <div className={s.sectionIntro}><h2>People & chats</h2><p>Group chat is shared. Connect with someone to message privately.</p></div>
+          <div className={s.sectionIntro}><h2>Crew</h2></div>
           <details className={s.profileTools}><summary>Your Friend profile & preferences</summary>
           {/* Existing profile and reset controls remain explicit. */}
           {profileSet && me ? (
@@ -1968,19 +1835,19 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 ? <img src={me.photo_url} alt="" style={{ width: 66, height: 66, borderRadius: 14, objectFit: 'cover', border: '1px solid var(--h-border)', flexShrink: 0 }} />
                 : <div style={{ width: 66, height: 66, borderRadius: 14, border: '1px solid var(--h-border)', background: 'var(--h-surface-3)', flexShrink: 0 }} />}
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: LINE_DEEP }}>Your friendship profile</div>
-                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.75rem', lineHeight: 1.05 }}>{me.name}{me.archetype && <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: LINE_DEEP, marginLeft: '0.5rem' }}>{me.archetype}</span>}</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: LINE_DEEP }}>Your friendship profile</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.75rem', lineHeight: 1.05 }}>{me.name}{me.archetype && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: LINE_DEEP, marginLeft: '0.5rem' }}>{me.archetype}</span>}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.35rem' }}>
                   {[...me.hobbies, ...me.music, ...me.food].slice(0, 5).map((t) => <span key={t} className={s.chip}>{t}</span>)}
                 </div>
               </div>
-              <a href="/friends/profile" style={{ flexShrink: 0, alignSelf: 'flex-start', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, textDecoration: 'none' }}>edit →</a>
+              <a href="/friends/profile" style={{ flexShrink: 0, alignSelf: 'flex-start', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, textDecoration: 'none' }}>edit →</a>
             </div>
           ) : (
             <a href="/friends/profile" className={s.card} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.9rem 1rem', marginBottom: '1.2rem', textDecoration: 'none', color: 'var(--h-text)' }}>
               <span style={{ fontSize: '1.6rem' }}>📸</span>
               <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal' }}>Complete your friendship profile.</span>
-              <span style={{ marginLeft: 'auto', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: LINE_DEEP }}>set up →</span>
+              <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: LINE_DEEP }}>set up →</span>
             </a>
           )}
 
@@ -2002,13 +1869,13 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           {/* PAUSED / EMPTY / CHOOSE-PACK — your pack itself lives in the right rail */}
           {ghosted ? (
             <div className={s.card} style={{ padding: '1.25rem' }}>
-              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.6rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ your matching is paused</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ your matching is paused</div>
               {hardLocked ? (
                 <>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.5, margin: '0 0 0.8rem' }}>
                     this has happened a few times now, so we&apos;ve paused your account on both lines. if you think that&apos;s a mistake, email us and we&apos;ll take a look.
                   </p>
-                  <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', background: INK, border: `1px solid var(--h-border)`, borderRadius: 10, padding: '0.55rem 1rem', boxShadow: '0 10px 24px -12px rgba(0,0,0,0.45)', textDecoration: 'none' }}>
+                  <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', background: INK, border: `1px solid var(--h-border)`, borderRadius: 10, padding: '0.55rem 1rem', boxShadow: '0 10px 24px -12px rgba(0,0,0,0.45)', textDecoration: 'none' }}>
                     email match@notcupid.com →
                   </a>
                 </>
@@ -2023,7 +1890,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             </div>
           ) : cooledUntil !== null ? (
             <div className={s.card} style={{ padding: '1.4rem 1.25rem', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.7rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ taking a little break</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ taking a little break</div>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.55, margin: 0 }}>
                 you got a few packs and didn&apos;t open up to anyone, so we&apos;ve paused new packs to keep things fresh for everyone.{cooledUntil ? ` you're back on ${new Date(cooledUntil).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.` : ''} your existing chats &amp; connections stay put — and turn on notifications so you don&apos;t miss the next pack.
               </p>
@@ -2072,9 +1939,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     <div className={s.card} style={{ overflow: 'hidden', marginTop: '0.6rem', padding: 0 }}>
                       {/* header + who's-here roster — names, not just avatars */}
                       <div style={{ background: LINE, color: '#fff', padding: '0.6rem 0.85rem 0.7rem', borderBottom: "1px solid var(--h-border)" }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.2rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem' }}>
                           💬 Group chat · {crewRoster.length}
-                          <span style={{ marginLeft: 'auto', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', background: chatLive ? '#3f7d57' : 'rgba(255,255,255,0.25)', color: '#fff', borderRadius: 999, padding: '0.18rem 0.55rem' }}>
+                          <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', background: chatLive ? '#3f7d57' : 'rgba(255,255,255,0.25)', color: '#fff', borderRadius: 999, padding: '0.18rem 0.55rem' }}>
                             {chatLive ? '● live' : '○ forming'}
                           </span>
                         </div>
@@ -2085,7 +1952,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                               {u.photo_url
                                 ? <img src={u.photo_url} alt="" style={{ width: 22, height: 22, borderRadius: '50%', objectFit: 'cover', border: `1px solid var(--h-border)` }} />
                                 : <span style={{ width: 22, height: 22, borderRadius: '50%', background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, display: 'inline-block' }} />}
-                              <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', whiteSpace: 'nowrap', fontWeight: u.you ? 700 : 400 }}>{u.you ? 'you' : (u.name?.split(' ')[0] || '—')}</span>
+                              <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', whiteSpace: 'nowrap', fontWeight: u.you ? 700 : 400 }}>{u.you ? 'you' : (u.name?.split(' ')[0] || '—')}</span>
                               {!u.you && matches.find((x) => x.otherId === u.id)?.connected && <span title="your connection — message them" style={{ fontSize: '0.75rem', flexShrink: 0 }}>🧡</span>}
                               <span style={{ width: 7, height: 7, borderRadius: '50%', background: u.here ? '#3f7d57' : '#c9a06a', flexShrink: 0 }} />
                             </button>
@@ -2109,7 +1976,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                             return (
                               <div key={mm.id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
                                 {sender?.photo_url ? <img src={sender.photo_url} alt="" style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, objectFit: 'cover' }} /> : <div style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, background: 'var(--h-surface-3)' }} />}
-                                <div><span style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
+                                <div><span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
                                   <div style={{ background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, borderRadius: 12, padding: '0.45rem 0.75rem', fontSize: '0.9rem', maxWidth: 520 }}>{mm.body}</div>
                                   {sender && !sender.isMe && <FriendReportButton reportedId={mm.sender_id} contextType="circle" contextId={chat.circleId} onReported={() => void loadChat(true)} />}
                                 </div>
@@ -2124,7 +1991,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                       </>) : (
                         <div style={{ padding: '2rem 1.5rem', textAlign: 'center' }}>
                           <div style={{ fontSize: '2rem' }}>🚥</div>
-                          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.6rem', margin: '0.3rem 0 0.5rem' }}>Group chat opens when everyone joins</div>
+                          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', margin: '0.3rem 0 0.5rem' }}>Group chat opens when everyone joins</div>
                           <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: LINE_DEEP, fontSize: '0.92rem', margin: '0 auto', maxWidth: 420, lineHeight: 1.5 }}>
                             {matches.some((m) => m.iAccepted)
                               ? <>you&apos;re in 🎒 — waiting on the others to say they&apos;re in too. the second they do, this becomes your group thread.</>
@@ -2143,7 +2010,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
 
         {view === 'pulse' && (
         <div>
-          <div className={s.sectionIntro}><h2>Clubs & communities</h2><p>Clubs meet and chat here. Community links take you to an external group.</p></div>
+          <div className={s.sectionIntro}><h2>Clubs</h2></div>
           <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', margin: '-0.3rem 0 1.3rem', fontSize: '0.98rem' }}>
             Find a recurring group or trusted community without digging through Reddit threads and dead invite links around {city ? city.split(',')[0].toLowerCase() : 'your city'}.
           </p>
@@ -2183,11 +2050,11 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     <a key={l.id} className={s.communityLink} href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => trackCommunityOpen(l.id)} style={{ border: '1px solid var(--h-border)', borderRadius: 14, background: 'var(--h-surface-2)', padding: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', color: 'var(--h-text)' }}>
                       <span style={{ fontSize: '1.35rem', flexShrink: 0 }}>{KIND_EMOJI[l.kind] || '🔗'}</span>
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.18rem', lineHeight: 1 }}>{l.title}</div>
+                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.18rem', lineHeight: 1 }}>{l.title}</div>
                         {l.description && <div style={{ fontSize: '0.78rem', color: 'var(--h-text-dim)', marginTop: '0.1rem', lineHeight: 1.35 }}>{l.description}</div>}
-                        <div style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
+                        <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
                       </div>
-                      <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, flexShrink: 0 }}>join →</span>
+                      <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, flexShrink: 0 }}>join →</span>
                     </a>
                   ))}
                 </div>
@@ -2230,13 +2097,13 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
                         <span style={{ fontSize: '1.45rem', flexShrink: 0 }}>{CAT_EMOJI[c.category] || '✨'}</span>
                         <div style={{ minWidth: 0, flex: 1 }}>
-                          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.28rem', lineHeight: 1 }}>{c.name}</div>
-                          <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.2rem' }}>{c.category} · {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}{c.area ? ` · 📍 ${c.area}` : ''}</div>
+                          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.28rem', lineHeight: 1 }}>{c.name}</div>
+                          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.2rem' }}>{c.category} · {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}{c.area ? ` · 📍 ${c.area}` : ''}</div>
                         </div>
                         <button onClick={async () => { if (await confirmDialog({ title: `report "${c.name}"?`, body: 'The team reviews every report. Clubs with repeat reports are hidden automatically.', confirmLabel: 'report it', danger: true })) { await clubAct(c.id, 'report'); await loadClubs(); toast('thanks — the team will take a look', 'success'); } }} title="report this club" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--h-text-faint)', fontSize: '0.85rem', flexShrink: 0 }}>⚑</button>
                       </div>
                       {c.description && <p style={{ margin: '0.5rem 0 0', fontSize: '0.86rem', lineHeight: 1.45, color: 'var(--h-text-dim)' }}>{c.description}</p>}
-                      <div style={{ fontFamily: "'DM Sans',monospace", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.35rem' }}>{[c.cadence && c.cadence !== 'ongoing' ? c.cadence : 'forming now', c.nextMeetAt ? `next: ${friendlyWhen(c.nextMeetAt)}` : '', c.joinMode === 'open' ? 'open join' : 'organizer approval'].filter(Boolean).join(' · ')}</div>
+                      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.35rem' }}>{[c.cadence && c.cadence !== 'ongoing' ? c.cadence : 'forming now', c.nextMeetAt ? `next: ${friendlyWhen(c.nextMeetAt)}` : '', c.joinMode === 'open' ? 'open join' : 'organizer approval'].filter(Boolean).join(' · ')}</div>
                       <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.7rem', flexWrap: 'wrap' }}>
                         {c.myStatus === 'owner' ? (<>
                           <button onClick={() => openClubManage(c)} className={s.pulseBtn}>requests{c.pendingCount ? ` (${c.pendingCount})` : ''}</button>
@@ -2289,9 +2156,14 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
         {view === 'scene' && (
         <div>
         <div className={s.sceneIntro}>
-          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(2rem, 5.5vw, 2.8rem)', lineHeight: 0.95, letterSpacing: '0.01em', margin: 0 }}>The Scene</h1>
-          <p>Plans, posts and open invites from people in and around {city || 'your city'}.</p>
+          <h2 className={h.viewTitle}>Plans</h2>
         </div>
+        <FriendDiscoveryCard
+          onOpenScene={() => goView('scene')}
+          onOpenCommunities={() => goView('pulse')}
+          onStartPlan={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }}
+          onRsvp={rsvp}
+        />
 
         {/* unified filter bar — kind · time · near me */}
         <div className={s.sceneFilterDock}>
@@ -2302,9 +2174,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           <span style={{ width: 1, height: 18, background: 'var(--h-border)', margin: '0 0.2rem' }} />
           {([['tonight', '🌙 Tonight'], ['weekend', '🗓 This Weekend']] as const).map(([k, label]) => {
             const on = sceneTime === k;
-            return <button key={k} onClick={() => setSceneTime(on ? 'all' : k)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: on ? '#ffd23d' : 'var(--h-surface-3)', color: on ? INK : 'var(--h-text-dim)', border: `1px solid ${on ? '#ffd23d' : 'var(--h-border)'}` }}>{label}</button>;
+            return <button key={k} onClick={() => setSceneTime(on ? 'all' : k)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: on ? '#d6392f' : 'var(--h-surface-3)', color: on ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${on ? '#d6392f' : 'var(--h-border)'}` }}>{label}</button>;
           })}
-          <button onClick={() => setNearMe((v) => !v)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: nearMe ? '#ffd23d' : 'var(--h-surface-3)', color: nearMe ? INK : 'var(--h-text-dim)', border: `1px solid ${nearMe ? '#ffd23d' : 'var(--h-border)'}` }}>📍 Near me</button>
+          <button onClick={() => setNearMe((v) => !v)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: nearMe ? '#d6392f' : 'var(--h-surface-3)', color: nearMe ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${nearMe ? '#d6392f' : 'var(--h-border)'}` }}>📍 Near me</button>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.3rem' }}>
             {([['new', '🆕'], ['popular', '🔥']] as const).map(([k, label]) => (
               <button key={k} onClick={() => setSceneSort(k)} title={k} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.7rem', background: sceneSort === k ? 'var(--h-accent)' : 'var(--h-surface-3)', color: sceneSort === k ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${sceneSort === k ? 'var(--h-accent)' : 'var(--h-border)'}` }}>{label} {k}</button>
@@ -2405,9 +2277,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                       {m.photo_url
                         ? <img src={m.photo_url} alt="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--h-border)', flexShrink: 0 }} />
                         : <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', flexShrink: 0, display: 'inline-block' }} />}
-                      <span style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{(m.name || '').split(' ')[0]}</span>
+                      <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{(m.name || '').split(' ')[0]}</span>
                       {(dmUnread[m.otherId] || 0) > 0 && (
-                        <span style={{ marginLeft: 'auto', flexShrink: 0, minWidth: 18, height: 18, borderRadius: 999, background: LINE, color: '#fff', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0 5px' }}>{dmUnread[m.otherId]}</span>
+                        <span style={{ marginLeft: 'auto', flexShrink: 0, minWidth: 18, height: 18, borderRadius: 999, background: LINE, color: '#fff', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0 5px' }}>{dmUnread[m.otherId]}</span>
                       )}
                     </button>
                   ))}
@@ -2420,14 +2292,14 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     {matches.filter((m) => !m.connected && m.theyAccepted && !m.iAccepted).map((m) => (
                       <button key={m.otherId} onClick={() => setCardMember(m)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--h-surface-2)', border: '1px solid var(--h-border)', borderRadius: 12, cursor: 'pointer', font: 'inherit', padding: '0.45rem', color: 'var(--h-text)', textAlign: 'left' }}>
                         {m.photo_url ? <img src={m.photo_url} alt="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--h-border)', flexShrink: 0 }} /> : <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', flexShrink: 0, display: 'inline-block' }} />}
-                        <span style={{ flex: 1, minWidth: 0, fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{(m.name || '').split(' ')[0]} wants to connect</span>
-                        <b style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', color: '#ff2d8e' }}>view</b>
+                        <span style={{ flex: 1, minWidth: 0, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{(m.name || '').split(' ')[0]} wants to connect</span>
+                        <b style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: '#ff2d8e' }}>view</b>
                       </button>
                     ))}
                   </div>
                 </div>
               )}
-              <button onClick={() => goView('crew')} style={{ marginTop: '0.7rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-accent)', textDecoration: 'underline', textUnderlineOffset: 3, padding: 0 }}>Browse people →</button>
+              <button onClick={() => goView('crew')} style={{ marginTop: '0.7rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-accent)', textDecoration: 'underline', textUnderlineOffset: 3, padding: 0 }}>Browse people →</button>
             </div>
             )}
 
@@ -2443,8 +2315,8 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                         ? <img src={m.photo_url} alt="" style={{ width: 42, height: 42, borderRadius: 12, objectFit: 'cover', border: '1px solid var(--h-border)', flexShrink: 0 }} />
                         : <span style={{ width: 42, height: 42, borderRadius: 12, background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', flexShrink: 0, display: 'inline-block' }} />}
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.05rem', lineHeight: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.name} <span style={{ color: 'var(--h-text-faint)', fontSize: '0.75rem' }}>· {m.age}</span></div>
-                        <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: m.connected ? LINE_DEEP : m.theyAccepted ? '#ff2d8e' : 'var(--h-text-faint)' }}>{m.score}% · {m.connected ? '🧡 connection' : m.theyAccepted ? 'wants to connect' : m.iAccepted ? 'pending' : 'new'}</div>
+                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.05rem', lineHeight: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.name} <span style={{ color: 'var(--h-text-faint)', fontSize: '0.75rem' }}>· {m.age}</span></div>
+                        <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: m.connected ? LINE_DEEP : m.theyAccepted ? '#ff2d8e' : 'var(--h-text-faint)' }}>{m.score}% · {m.connected ? '🧡 connection' : m.theyAccepted ? 'wants to connect' : m.iAccepted ? 'pending' : 'new'}</div>
                       </div>
                     </button>
                     {m.connected ? (
@@ -2453,15 +2325,15 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                       <span style={{ flexShrink: 0, fontSize: '0.85rem' }} title="waiting on them">⏳</span>
                     ) : (
                       <button onClick={() => connectOne(m.otherId)} disabled={busy || !termsOk}
-                        style={{ flexShrink: 0, cursor: !termsOk ? 'not-allowed' : busy ? 'wait' : 'pointer', opacity: termsOk ? 1 : 0.5, background: m.theyAccepted ? '#ff2d8e' : LINE, color: '#fff', border: 'none', borderRadius: 8, padding: '0.32rem 0.6rem', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 700 }}>
+                        style={{ flexShrink: 0, cursor: !termsOk ? 'not-allowed' : busy ? 'wait' : 'pointer', opacity: termsOk ? 1 : 0.5, background: m.theyAccepted ? '#ff2d8e' : LINE, color: '#fff', border: 'none', borderRadius: 8, padding: '0.32rem 0.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 700 }}>
                         {m.theyAccepted ? 'accept' : 'connect'}
                       </button>
                     )}
                   </div>
                 ))}
               </div>
-              {sealedCount > 0 && <a href="/friends/pack" style={{ display: 'block', marginTop: '0.8rem', textAlign: 'center', textDecoration: 'none', color: LINE_DEEP, fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>reveal next pack · {sealedCount} new →</a>}
-              <button onClick={leaveCrew} disabled={busy} style={{ display: 'block', width: '100%', marginTop: '0.6rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'DM Sans', monospace", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', textDecoration: 'underline', textUnderlineOffset: 3 }}>{busy ? '…' : 'opt out of the group →'}</button>
+              {sealedCount > 0 && <a href="/friends/pack" style={{ display: 'block', marginTop: '0.8rem', textAlign: 'center', textDecoration: 'none', color: LINE_DEEP, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>reveal next pack · {sealedCount} new →</a>}
+              <button onClick={leaveCrew} disabled={busy} style={{ display: 'block', width: '100%', marginTop: '0.6rem', background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#c0392b', textDecoration: 'underline', textUnderlineOffset: 3 }}>{busy ? '…' : 'opt out of the group →'}</button>
             </div>
             )}
 

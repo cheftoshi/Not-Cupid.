@@ -9,16 +9,16 @@ import styles from '../../quiz/quiz.module.css';
 // type + chrome from quiz.module.css) with the friend palette: we flip the
 // quiz's accent CSS vars to orange on the wrapper so it reads as a sibling.
 const ORANGE_VARS: any = {
-  '--accent': '#8a6500',
-  '--accent-dim': 'rgba(244,197,66,0.12)',
-  '--accent-mid': 'rgba(244,197,66,0.4)',
-  '--gold': '#765600',
+  '--accent': '#d6392f',
+  '--accent-dim': 'rgba(38,22,28,0.12)',
+  '--accent-mid': 'rgba(38,22,28,0.4)',
+  '--gold': '#d6392f',
   '--gold-dim': 'rgba(210,83,15,0.14)',
   '--ink-muted': 'var(--h-text-dim)',
   '--ink-faint': 'var(--h-text-faint)',
   '--bg-card': 'var(--h-surface)',
   '--bg-subtle': 'var(--h-surface-3)',
-  '--bg-dark': '#064c48',
+  '--bg-dark': '#26161c',
   '--border': 'var(--h-border)',
   '--border-md': 'var(--h-border)',
   '--border-dark': 'var(--h-border)',
@@ -96,7 +96,7 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
 
   const inputStyle: React.CSSProperties = {
     flex: 1, padding: '0.85rem 1rem', borderRadius: '0.3rem',
-    border: '1.5px solid var(--h-border)', fontFamily: "'DM Sans', sans-serif",
+    border: '1.5px solid var(--h-border)', fontFamily: "'Inter', sans-serif",
     fontSize: '0.95rem', background: 'var(--h-surface)', color: 'var(--h-text)',
   };
 
@@ -130,7 +130,7 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
     <div className={styles.screen} style={ORANGE_VARS}>
       <div className={styles.quizWrap}>
         <div className={styles.quizTop}>
-          <div className={styles.quizLogo} style={{ color: '#765600' }}>Friend<span style={{ color: '#8a6500' }}>Line</span></div>
+          <div className={styles.quizLogo} style={{ color: '#c4302a' }}>Friend<span style={{ color: '#c4302a' }}>Line</span></div>
           <div className={styles.qMeta}>
             <span className={styles.qDim}>{dim}</span>
             <span className={styles.qCount}>{stepNum}/{total}</span>
@@ -199,12 +199,12 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
                 </button>
               ))}
             </div>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
+            <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
               pick any. leave all unchecked = open to everyone.
             </p>
 
             <p className={styles.qText} style={{ fontSize: '1.1rem' }}>do you identify as LGBTQ+?</p>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 0.85rem' }}>
+            <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 0.85rem' }}>
               optional — so LGBTQ+ folks &amp; events can find you.
             </p>
             <div className={styles.qOptions}>
@@ -231,11 +231,11 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', margin: '0 0 0.75rem' }}>
               <input type="number" inputMode="numeric" min={18} max={100} placeholder="18"
                 value={ageMin} onChange={(e) => setAgeMin(e.target.value)} style={inputStyle} />
-              <span style={{ fontFamily: "'DM Sans', monospace", color: 'var(--h-text-faint)' }}>to</span>
+              <span style={{ fontFamily: "'Inter', system-ui, sans-serif", color: 'var(--h-text-faint)' }}>to</span>
               <input type="number" inputMode="numeric" min={18} max={100} placeholder="99"
                 value={ageMax} onChange={(e) => setAgeMax(e.target.value)} style={inputStyle} />
             </div>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
+            <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
               leave blank for no limit. friends near your vibe, your age.
             </p>
             {signInNeeded && resumeLogin && <a className="btn-ghost" href={resumeLogin}>Sign in again</a>}

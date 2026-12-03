@@ -28,24 +28,24 @@ interface FormData {
 const INTENT_OPTIONS = [
   {
     value: 'love',
-    eyebrow: 'love line',
-    icon: '💘',
+    eyebrow: 'Love Line',
+    icon: '',
     title: 'I want to date.',
     body: 'Meet people who are also looking for a romantic connection.',
     next: 'Shared profile, then dating preferences',
   },
   {
     value: 'friends',
-    eyebrow: 'friend line',
-    icon: '🧡',
+    eyebrow: 'Friend Line',
+    icon: '',
     title: 'I want more people around me.',
     body: 'Meet friends, join small plans, and find your community.',
     next: 'Shared profile, then friendship interests',
   },
   {
     value: 'both',
-    eyebrow: 'both lines',
-    icon: '✨',
+    eyebrow: 'Both',
+    icon: '',
     title: 'I am open to both.',
     body: 'Explore dating and friendship, with separate preferences for each.',
     next: 'Set up one at a time',
@@ -57,13 +57,13 @@ const INTENT_OPTIONS = [
 // LOVE-line deep quiz (only when you board Love — partner + attachment + values).
 const CHAPTERS: Record<string, { n: number; total: number; title: string; lede: string; sub: string; eyebrow?: string }> = {
   // ── core track (1–3 of 3)
-  who:     { n: 1, total: 3, title: 'who you are',          lede: "Answer honestly — there are no right answers.", sub: '12 quick ones.' },
-  vibes:   { n: 2, total: 3, title: 'the day-to-day',       lede: 'how you actually live — your rhythms, your energy, your pace.',                        sub: '6 quick ones.' },
-  rapid:   { n: 3, total: 3, title: 'rapid fire',           lede: 'no overthinking. gut answer, tap fast. speed-dating style.',                          sub: '8 this-or-thats.' },
+  who:     { n: 1, total: 3, title: 'Who you are',          lede: 'Answer honestly. There are no right answers.', sub: '12 quick ones.' },
+  vibes:   { n: 2, total: 3, title: 'Day to day',           lede: 'How you actually live: your rhythm, energy and pace.',                        sub: '6 quick ones.' },
+  rapid:   { n: 3, total: 3, title: 'Rapid fire',           lede: 'Go with your gut and tap fast.',                          sub: '8 this-or-thats.' },
   // ── love-deep track (1–3 of 3)
-  partner: { n: 1, total: 3, title: 'what you’re looking for', eyebrow: 'love line', lede: 'now the romantic side — the kind of partner and relationship you actually want.', sub: '5 quick ones.' },
-  attach:  { n: 2, total: 3, title: 'how you connect',      eyebrow: 'love line', lede: 'the way you bond is the single best read on how a relationship will feel. no wrong answers.', sub: '8 quick reads.' },
-  values:  { n: 3, total: 3, title: 'what matters',         eyebrow: 'love line', lede: 'the stuff that quietly makes or breaks a match — kids, faith, ambition, health.', sub: '7 honest ones.' },
+  partner: { n: 1, total: 3, title: 'What you’re looking for', eyebrow: 'Love Line', lede: 'The kind of partner and relationship you want.', sub: '5 quick ones.' },
+  attach:  { n: 2, total: 3, title: 'How you connect',      eyebrow: 'Love Line', lede: 'How you bond says a lot about how a relationship will feel.', sub: '8 quick reads.' },
+  values:  { n: 3, total: 3, title: 'What matters',         eyebrow: 'Love Line', lede: 'The things that make or break a match, like kids, faith and ambition.', sub: '7 honest ones.' },
 }
 
 function ChapterCard({ k, onStart, onSkip, styles }: { k: string; onStart: () => void; onSkip?: () => void; styles: any }) {
@@ -77,23 +77,23 @@ function ChapterCard({ k, onStart, onSkip, styles }: { k: string; onStart: () =>
       <div className={styles.introWrap}>
         <div className={styles.introHero}>
           <div className={styles.stickerRow} style={stag(0.05)}>
-            {c.eyebrow && <span className={styles.sticker}>✦ {c.eyebrow}</span>}
-            <span className={styles.stickerGold}>chapter {c.n} / {c.total}</span>
+            {c.eyebrow && <span className={styles.sticker}>{c.eyebrow}</span>}
+            <span className={styles.stickerGold}>Part {c.n} of {c.total}</span>
           </div>
           <h1 className={styles.introH1} style={stag(0.2)}>
-            {k === 'rapid' ? <>rapid <em>fire ⚡</em></> : <em>{c.title}.</em>}
+            {k === 'rapid' ? <>Rapid <em>fire.</em></> : <em>{c.title}.</em>}
           </h1>
           <p className={styles.introLede} style={stag(0.38)}>
             {c.lede}<br />
-            <span className={styles.introLedeSub}>{c.sub} then we keep moving.</span>
+            <span className={styles.introLedeSub}>{c.sub}</span>
           </p>
         </div>
         <button className="btn-primary" onClick={onStart} style={{ width: '100%', justifyContent: 'center', ...stag(0.55) }}>
-          {k === 'rapid' ? "let's go ⚡" : 'start →'}
+          {k === 'rapid' ? 'Let’s go' : 'Start'}
         </button>
         {onSkip && (
           <button className="btn-ghost" onClick={onSkip} style={{ width: '100%', justifyContent: 'center', marginTop: '.6rem' }}>
-            skip for now →
+            Skip for now
           </button>
         )}
       </div>
@@ -722,11 +722,11 @@ function QuizInner() {
           <div className={styles.intentWrap}>
             <div className={styles.introHero}>
               <div className={styles.stickerRow}>
-                <span className={styles.sticker}>no swiping</span>
+                <span className={styles.sticker}>No swiping</span>
                 <span className={styles.stickerGold}>Choose your path</span>
               </div>
               <h1 className={styles.introH1}>
-                what are you<br />here to <em>find?</em>
+                What are you<br />here to <em>find?</em>
               </h1>
               <p className={styles.introLede}>
                 What kind of connection would you like?
@@ -746,8 +746,7 @@ function QuizInner() {
                     className={`${styles.intentCard} ${selected ? styles.intentCardSelected : ''}`}
                     onClick={() => setIntent(option.value)}
                   >
-                    <span className={styles.intentIcon}>{option.icon}</span>
-                    <span className={styles.intentCopy}>
+                                        <span className={styles.intentCopy}>
                       <span className={styles.intentEyebrow}>{option.eyebrow}</span>
                       <strong>{option.title}</strong>
                       <span>{option.body}</span>
@@ -761,7 +760,7 @@ function QuizInner() {
 
             <button className="btn-primary" onClick={continueFromIntent} disabled={!intent}
               style={{width:'100%',justifyContent:'center',marginTop:'1rem'}}>
-              continue with {intent === 'friends' ? 'Friend Line' : intent === 'love' ? 'Love Line' : intent === 'both' ? 'both lines' : 'your choice'} →
+              Continue with {intent === 'friends' ? 'Friend Line' : intent === 'love' ? 'Love Line' : intent === 'both' ? 'both' : 'your choice'}
             </button>
             <p className={styles.formNote}>About 4 minutes for your shared profile. You can pause after that.</p>
           </div>
@@ -774,7 +773,7 @@ function QuizInner() {
             <div className={styles.detailsHeader}>
               <div className={styles.stickerRow}>
                 <span className={styles.stickerGold}>Account details</span>
-                <span className={styles.pathPill}>{intent === 'friends' ? '🧡 Friend Line' : intent === 'love' ? '💘 Love Line' : '✨ both lines'}</span>
+                <span className={styles.pathPill}>{intent === 'friends' ? 'Friend Line' : intent === 'love' ? 'Love Line' : 'Friend and Love Line'}</span>
               </div>
               <h1 className={styles.detailsTitle}>About you</h1>
               <p className={styles.detailsLede}>
@@ -783,43 +782,43 @@ function QuizInner() {
                   ? ' Dating preferences stay out of your Friend-first signup.'
                   : ' Love preferences help us avoid showing you people outside your range.'}
               </p>
-              <button type="button" className={styles.changePath} onClick={() => setScreen('intro')}>← change my path</button>
+              <button type="button" className={styles.changePath} onClick={() => setScreen('intro')}>Change my path</button>
             </div>
 
             <div className={styles.formBlock}>
               <div className={styles.fieldGrid}>
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="setup-field-1">first name</label>
-                  <input id="setup-field-1" className={styles.input} placeholder="your name" value={form.name}
+                  <label className={styles.label} htmlFor="setup-field-1">First name</label>
+                  <input id="setup-field-1" className={styles.input} placeholder="Your name" value={form.name}
                     onChange={e => setForm(f=>({...f,name:e.target.value}))} />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="setup-field-2">age</label>
+                  <label className={styles.label} htmlFor="setup-field-2">Age</label>
                   <input id="setup-field-2" className={styles.input} type="number" placeholder="27" min={18} max={99}
                     value={form.age} onChange={e => setForm(f=>({...f,age:e.target.value}))} />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="setup-field-3">how do you describe yourself?</label>
+                  <label className={styles.label} htmlFor="setup-field-3">How do you describe yourself?</label>
                   <select id="setup-field-3" className={styles.input} value={form.gender}
                     onChange={e => setForm(f=>({...f,gender:e.target.value}))}>
                     <option value="">—</option>
-                    <option value="m">man</option>
-                    <option value="f">woman</option>
-                    <option value="nb">non-binary</option>
-                    <option value="o">another identity</option>
+                    <option value="m">Man</option>
+                    <option value="f">Woman</option>
+                    <option value="nb">Non-binary</option>
+                    <option value="o">Another identity</option>
                   </select>
                 </div>
 
                 {!friendOnly && (
                   <>
                     <div className={styles.field}>
-                      <label className={styles.label} htmlFor="setup-field-4">who should Love Line show you?</label>
+                      <label className={styles.label} htmlFor="setup-field-4">Who should Love Line show you?</label>
                       <select id="setup-field-4" className={styles.input} value={form.seek}
                         onChange={e => setForm(f=>({...f,seek:e.target.value}))}>
                         <option value="">—</option>
-                        <option value="f">women</option>
-                        <option value="m">men</option>
-                        <option value="b">everyone</option>
+                        <option value="f">Women</option>
+                        <option value="m">Men</option>
+                        <option value="b">Everyone</option>
                       </select>
                     </div>
 
@@ -844,38 +843,38 @@ function QuizInner() {
                 )}
 
                 <div className={`${styles.field} ${styles.fieldFull}`}>
-                  <label className={styles.label} htmlFor="setup-zip">zip code</label>
+                  <label className={styles.label} htmlFor="setup-zip">ZIP code</label>
                   <div className={styles.zipWrap}>
                     <input id="setup-zip" className={styles.input} placeholder="02116" maxLength={5}
                       value={form.zip} onChange={e => handleZip(e.target.value)} />
-                    {zipStatus === 'valid' && <span className={styles.zipOk}>✓ you're in</span>}
-                    {zipStatus === 'outofrange' && <span className={styles.zipBad}>outside range — <a href="/out-of-range" style={{color:'var(--lav)'}}>join waitlist</a></span>}
-                    {zipStatus === 'invalid' && <span className={styles.zipBad}>not in our area</span>}
+                    {zipStatus === 'valid' && <span className={styles.zipOk}>You’re in</span>}
+                    {zipStatus === 'outofrange' && <span className={styles.zipBad}>Outside our area. <a href="/out-of-range" style={{color:'var(--lav)'}}>Join the waitlist</a></span>}
+                    {zipStatus === 'invalid' && <span className={styles.zipBad}>Not in our area yet</span>}
                   </div>
                   {poolPeek && poolPeek.count > 0 && zipStatus === 'valid' && (
-                    <div style={{ marginTop: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(6,76,72,0.08)', border: '1px solid rgba(6,76,72,0.25)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-accent)' }}>
-                      ✦ {poolPeek.count.toLocaleString()} {poolPeek.count === 1 ? 'person is' : 'people are'} in the {poolPeek.city} experiment{poolPeek.recent > 0 ? ` · ${poolPeek.recent} joined this month` : ''}
+                    <div style={{ marginTop: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(240,82,75,0.08)', border: '1px solid rgba(240,82,75,0.25)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: '0.04em', color: 'var(--h-accent)' }}>
+                      {poolPeek.count.toLocaleString()} {poolPeek.count === 1 ? 'person is' : 'people are'} in the {poolPeek.city} experiment{poolPeek.recent > 0 ? ` · ${poolPeek.recent} joined this month` : ''}
                     </div>
                   )}
                 </div>
 
                 <div className={`${styles.field} ${styles.fieldFull}`}>
-                  <label className={styles.label} htmlFor="setup-field-5">email</label>
+                  <label className={styles.label} htmlFor="setup-field-5">Email</label>
                   <input id="setup-field-5" className={styles.input} type="email" placeholder="you@email.com"
                     value={form.email} onChange={e => setForm(f=>({...f,email:e.target.value}))} />
                   {form.email && !emailValid && (
-                    <span className={styles.fieldError}>that doesn't look like an email</span>
+                    <span className={styles.fieldError}>That doesn’t look like an email</span>
                   )}
                   {form.email.includes('@') && (() => {
                     const suggestion = suggestEmailCorrection(form.email)
                     if (!suggestion) return null
                     return (
-                      <div style={{fontFamily:"'DM Sans', ui-monospace, monospace",fontSize:'.62rem',letterSpacing:'.06em',color:'var(--h-accent)',marginTop:'.35rem'}}>
+                      <div style={{fontFamily:"'Inter', system-ui, sans-serif",fontSize: '0.8125rem',letterSpacing:'.06em',color:'var(--h-accent)',marginTop:'.35rem'}}>
                         did you mean{' '}
                         <button
                           type="button"
                           onClick={() => setForm(f => ({ ...f, email: suggestion }))}
-                          style={{background:'rgba(6,76,72,0.15)',border:'1px solid rgba(6,76,72,0.4)',color:'var(--h-accent)',padding:'.15rem .5rem',borderRadius:'4px',fontFamily:'inherit',fontSize:'inherit',cursor:'pointer'}}
+                          style={{background:'rgba(240,82,75,0.15)',border:'1px solid rgba(240,82,75,0.4)',color:'var(--h-accent)',padding:'.15rem .5rem',borderRadius:'4px',fontFamily:'inherit',fontSize:'inherit',cursor:'pointer'}}
                         >
                           {suggestion}
                         </button>
@@ -889,7 +888,7 @@ function QuizInner() {
               <label style={{display:'flex',alignItems:'flex-start',gap:'0.55rem',margin:'0.9rem 0 0.2rem',cursor:'pointer',textAlign:'left'}}>
                 <input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}
                   style={{width:17,height:17,marginTop:'0.15rem',flexShrink:0,accentColor:'var(--h-accent)'}} />
-                <span style={{fontFamily:"'DM Sans', ui-monospace, monospace",fontSize:'0.66rem',letterSpacing:'0.03em',lineHeight:1.5,color:'var(--h-text-dim)'}}>
+                <span style={{fontFamily:"'Inter', system-ui, sans-serif",fontSize: '0.8125rem',letterSpacing:'0.03em',lineHeight:1.5,color:'var(--h-text-dim)'}}>
                   I&apos;m 18 or older and I agree to NotCupid&apos;s{' '}
                   <a href="/terms" target="_blank" style={{color:'var(--h-accent)'}}>Terms</a>,{' '}
                   <a href="/privacy" target="_blank" style={{color:'var(--h-accent)'}}>Privacy Policy</a> &amp;{' '}
@@ -900,9 +899,9 @@ function QuizInner() {
               <button className="btn-primary" onClick={sendOtp}
                 disabled={!formValid || !agreed || otpSending}
                 style={{width:'100%',justifyContent:'center',marginTop:'0.5rem'}}>
-                {otpSending ? 'sending code...' : 'verify my email →'}
+                {otpSending ? 'Sending code…' : 'Verify my email'}
               </button>
-              <p className={styles.formNote}>we&apos;ll send one 6-digit code · no password to remember</p>
+              <p className={styles.formNote}>We’ll send a 6-digit code. No password needed.</p>
             </div>
           </div>
         </div>
@@ -912,13 +911,12 @@ function QuizInner() {
         <div className={styles.screen}>
           <div className={styles.verifyWrap}>
             <div className={styles.verifyTop}>
-              <span className={styles.verifyEmoji}>📬</span>
-              <h2 className={styles.verifyH2}>check your inbox.</h2>
+                            <h2 className={styles.verifyH2}>Check your inbox.</h2>
               <p className={styles.verifySub}>
-                we sent a 6-digit code to<br />
+                We sent a 6-digit code to<br />
                 <strong>{form.email}</strong>
               </p>
-              <p className={styles.verifyNote}>check spam if you don't see it in 60 seconds</p>
+              <p className={styles.verifyNote}>Check spam if it hasn’t arrived in a minute.</p>
             </div>
 
             <div className={`${styles.otpRow} ${shake ? styles.shake : ''}`}>
@@ -944,19 +942,19 @@ function QuizInner() {
             <button className="btn-primary" onClick={verifyOtp}
               disabled={!otpComplete || otpVerifying}
               style={{width:'100%',justifyContent:'center'}}>
-              {otpVerifying ? 'verifying...' : 'confirm code →'}
+              {otpVerifying ? 'Checking…' : 'Confirm code'}
             </button>
 
             <div className={styles.resendRow}>
               {resendTimer > 0
-                ? <span className={styles.resendTimer}>resend in {resendTimer}s</span>
+                ? <span className={styles.resendTimer}>Resend in {resendTimer}s</span>
                 : <button className={styles.resendBtn} onClick={() => { sendOtp(); setOtp(['','','','','','']) }}>
-                    resend code
+                    Resend code
                   </button>
               }
               <span className={styles.resendDot}>·</span>
               <button className={styles.resendBtn} onClick={() => setScreen('details')}>
-                wrong email?
+                Wrong email?
               </button>
             </div>
           </div>
@@ -967,8 +965,7 @@ function QuizInner() {
         <div className={styles.screen}>
           <div className={styles.verifyWrap}>
             <div className={styles.verifyTop}>
-              <span className={styles.verifyEmoji}>↻</span>
-              <h2 className={styles.verifyH2}>your answers are safe.</h2>
+                            <h2 className={styles.verifyH2}>Your answers are safe.</h2>
               <p className={styles.verifySub}>
                 {isRetake
                   ? 'We couldn’t update your baseline. Try saving again without redoing the quiz.'
@@ -984,12 +981,12 @@ function QuizInner() {
                   void submitCore(scores, archetype, vibeAnswers, rapidAnswers)
                 }}
                 style={{width:'100%',justifyContent:'center'}}>
-                try saving again →
+                Try saving again
               </button>
             ) : (
               <button className="btn-primary" onClick={sendOtp} disabled={otpSending}
                 style={{width:'100%',justifyContent:'center'}}>
-                {otpSending ? 'sending code…' : 'send a fresh code →'}
+                {otpSending ? 'Sending code…' : 'Send a new code'}
               </button>
             )}
           </div>
@@ -1001,26 +998,26 @@ function QuizInner() {
           <div className={styles.introWrap}>
             <div className={styles.detailsHeader}>
               <div className={styles.stickerRow}>
-                <span className={styles.sticker}>💘 Love Line</span>
-                <span className={styles.stickerGold}>before matching</span>
+                <span className={styles.sticker}>Love Line</span>
+                <span className={styles.stickerGold}>Before matching</span>
               </div>
-              <h1 className={styles.detailsTitle}>who should we<br /><em>look for?</em></h1>
-              <p className={styles.detailsLede}>Your Friend setup never needed dating preferences. Love Line does—so let&apos;s set them now.</p>
+              <h1 className={styles.detailsTitle}>Who should we<br /><em>look for?</em></h1>
+              <p className={styles.detailsLede}>Your Friend setup never needed dating preferences. Love Line does, so let’s set them now.</p>
             </div>
             <div className={styles.formBlock}>
               <div className={styles.fieldGrid}>
                 <div className={`${styles.field} ${styles.fieldFull}`}>
-                  <label className={styles.label} htmlFor="setup-field-6">show me</label>
+                  <label className={styles.label} htmlFor="setup-field-6">Show me</label>
                   <select id="setup-field-6" className={styles.input} value={form.seek}
                     onChange={e => setForm(f => ({ ...f, seek: e.target.value }))}>
                     <option value="">—</option>
-                    <option value="f">women</option>
-                    <option value="m">men</option>
-                    <option value="b">everyone</option>
+                    <option value="f">Women</option>
+                    <option value="m">Men</option>
+                    <option value="b">Everyone</option>
                   </select>
                 </div>
                 <div className={`${styles.field} ${styles.fieldFull}`}>
-                  <label className={styles.label}>match age range</label>
+                  <label className={styles.label}>Match age range</label>
                   <div className={styles.ageRangeWrap}>
                     <input className={styles.input} type="number" min={18} max={99}
                       aria-label="Minimum match age" value={form.ageMin} onChange={e => setForm(f => ({ ...f, ageMin: e.target.value }))} style={{flex:1}} />
@@ -1033,9 +1030,9 @@ function QuizInner() {
               <button className="btn-primary" disabled={!loveDeepPreferenceValid}
                 onClick={() => setScreen('partner-intro')}
                 style={{width:'100%',justifyContent:'center',marginTop:'0.9rem'}}>
-                continue → what you want
+                Continue
               </button>
-              <p className={styles.formNote}>private · editable later · used only for Love Line</p>
+              <p className={styles.formNote}>Private, editable later and only used for Love Line.</p>
             </div>
           </div>
         </div>
@@ -1089,9 +1086,9 @@ function QuizInner() {
 
             <div className={styles.qNav}>
               <button className={styles.qSkip} disabled={currentQ === 0} onClick={() => { const previousAnswer = answers[currentQ - 1]; setCurrentQ(q => q - 1); setSelectedOpt(previousAnswer >= 0 ? previousAnswer : null); setRestoredSelection(true); }}>Back</button>
-              <button className={styles.qSkip} onClick={skipQ}>skip this one</button>
+              <button className={styles.qSkip} onClick={skipQ}>Skip this one</button>
               <button className="btn-primary" onClick={nextQ} disabled={selectedOpt === null}>
-                {currentQ + 1 === QUESTIONS.length ? 'finish →' : 'next →'}
+                {currentQ + 1 === QUESTIONS.length ? 'Finish' : 'Next'}
               </button>
             </div>
             <button type="button" className="btn-ghost" onClick={saveCoreDraft}>Save core answers for later</button>
@@ -1133,9 +1130,9 @@ function QuizInner() {
             </div>
 
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={skipVibe}>skip this one</button>
+              <button className={styles.qSkip} onClick={skipVibe}>Skip this one</button>
               <button className="btn-primary" onClick={nextVibe} disabled={vibeSelected === null}>
-                {currentVibeQ + 1 === VIBE_QUESTIONS.length ? 'finish →' : 'next →'}
+                {currentVibeQ + 1 === VIBE_QUESTIONS.length ? 'Finish' : 'Next'}
               </button>
             </div>
           </div>
@@ -1166,8 +1163,8 @@ function QuizInner() {
             </div>
             <p className={styles.qText}>{PARTNER_QUESTIONS[currentPartnerQ].q}</p>
             {PARTNER_QUESTIONS[currentPartnerQ].hint && (
-              <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#064c48', margin: '-0.4rem 0 0.9rem' }}>
-                ⚡ {PARTNER_QUESTIONS[currentPartnerQ].hint}
+              <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: 0, color: '#26161c', margin: '-0.4rem 0 0.9rem' }}>
+                {PARTNER_QUESTIONS[currentPartnerQ].hint}
               </p>
             )}
             <div className={styles.qOptions}>
@@ -1185,9 +1182,9 @@ function QuizInner() {
               })}
             </div>
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={skipPartner}>skip this one</button>
+              <button className={styles.qSkip} onClick={skipPartner}>Skip this one</button>
               <button className="btn-primary" onClick={nextPartner} disabled={PARTNER_QUESTIONS[currentPartnerQ].multi ? partnerMulti.length === 0 : partnerSelected === null}>
-                {PARTNER_QUESTIONS[currentPartnerQ].multi && partnerMulti.length > 0 ? `next (${partnerMulti.length}) →` : 'next →'}
+                {PARTNER_QUESTIONS[currentPartnerQ].multi && partnerMulti.length > 0 ? `Next (${partnerMulti.length})` : 'Next'}
               </button>
             </div>
           </div>
@@ -1204,7 +1201,7 @@ function QuizInner() {
             <div className={styles.quizTop}>
               <Wordmark size={1.1} />
               <div className={styles.qMeta}>
-                <span className={styles.qDim}>how you connect</span>
+                <span className={styles.qDim}>How you connect</span>
                 <span className={styles.qCount}>{currentAttachQ + 1}/{ATTACHMENT_QUESTIONS.length}</span>
               </div>
             </div>
@@ -1226,9 +1223,9 @@ function QuizInner() {
               })}
             </div>
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={skipAttach}>skip this one</button>
+              <button className={styles.qSkip} onClick={skipAttach}>Skip this one</button>
               <button className="btn-primary" onClick={nextAttach} disabled={attachSelected === null}>
-                {currentAttachQ + 1 === ATTACHMENT_QUESTIONS.length ? 'next →' : 'next →'}
+                {currentAttachQ + 1 === ATTACHMENT_QUESTIONS.length ? 'Next' : 'Next'}
               </button>
             </div>
           </div>
@@ -1264,9 +1261,9 @@ function QuizInner() {
               ))}
             </div>
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={skipValues}>skip this one</button>
+              <button className={styles.qSkip} onClick={skipValues}>Skip this one</button>
               <button className="btn-primary" onClick={nextValues} disabled={valuesSelected === null}>
-                {currentValuesQ + 1 === VALUES_QUESTIONS.length ? 'finish →' : 'next →'}
+                {currentValuesQ + 1 === VALUES_QUESTIONS.length ? 'Finish' : 'Next'}
               </button>
             </div>
           </div>
@@ -1283,7 +1280,7 @@ function QuizInner() {
             <div className={styles.quizTop}>
               <Wordmark size={1.1} />
               <div className={styles.qMeta}>
-                <span className={styles.qDim}>rapid fire ⚡</span>
+                <span className={styles.qDim}>Rapid fire</span>
                 <span className={styles.qCount}>{currentRapidQ + 1}/{RAPID_FIRE.length}</span>
               </div>
             </div>
@@ -1302,7 +1299,7 @@ function QuizInner() {
               ))}
             </div>
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={skipRapid}>no preference</button>
+              <button className={styles.qSkip} onClick={skipRapid}>No preference</button>
             </div>
           </div>
         </div>
@@ -1324,25 +1321,24 @@ function QuizInner() {
             {loveSaveError ? (
               <>
                 <div style={{ fontSize: '2.6rem', marginBottom: '0.8rem' }}>↻</div>
-                <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--h-accent-2)', marginBottom: '0.9rem' }}>save interrupted</div>
-                <h1 style={{ fontFamily: "'Space Grotesk', Georgia, ui-serif, serif", fontStyle: 'italic', fontSize: 'clamp(1.9rem, 7vw, 2.6rem)', lineHeight: 1.08, margin: '0 0 0.9rem' }}>nothing was lost.</h1>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: 0, color: 'var(--h-accent-2)', marginBottom: '0.9rem' }}>Save interrupted</div>
+                <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(1.9rem, 7vw, 2.6rem)', lineHeight: 1.08, margin: '0 0 0.9rem' }}>Nothing was lost.</h1>
                 <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--h-text-dim)', margin: '0 0 1.6rem' }}>{loveSaveError}</p>
                 <button className="btn-primary" disabled={loveSaveBusy} onClick={() => submitLoveDeep(attachAnswers, valuesAnswers, partnerAnswers)} style={{ width: '100%', justifyContent: 'center' }}>
-                  {loveSaveBusy ? 'saving…' : 'try saving again →'}
+                  {loveSaveBusy ? 'Saving…' : 'Try saving again'}
                 </button>
               </>
             ) : (
               <>
-                <div style={{ fontSize: '2.6rem', marginBottom: '0.8rem', animation: 'fadeUp 0.45s ease both' }}>💘</div>
-                <div style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--blue)', marginBottom: '0.9rem', animation: 'fadeUp 0.45s ease 0.12s both' }}>love profile complete</div>
-                <h1 style={{ fontFamily: "'Space Grotesk', Georgia, ui-serif, serif", fontStyle: 'italic', fontSize: 'clamp(1.9rem, 7vw, 2.6rem)', lineHeight: 1.08, margin: '0 0 0.9rem', animation: 'fadeUp 0.45s ease 0.24s both' }}>
-                  your Love profile<br />has a clearer <em style={{ color: 'var(--blue)', fontWeight: 700 }}>signal.</em>
+                                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: 0, color: 'var(--blue)', marginBottom: '0.9rem', animation: 'fadeUp 0.45s ease 0.12s both' }}>Love profile complete</div>
+                <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(1.9rem, 7vw, 2.6rem)', lineHeight: 1.08, margin: '0 0 0.9rem', animation: 'fadeUp 0.45s ease 0.24s both' }}>
+                  Your Love profile<br />has a clearer <em style={{ color: 'var(--blue)', fontWeight: 700 }}>signal.</em>
                 </h1>
                 <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--h-text-dim)', margin: '0 0 1.6rem', animation: 'fadeUp 0.45s ease 0.36s both' }}>
                   How you connect and what you value now shape your roster. You can tune these preferences anytime.
                 </p>
                 <button className="btn-primary" onClick={() => { window.location.href = selectedPlanSetup || (nextIntent === 'friends' ? '/friends/quiz' : nextIntent === 'experiment' ? '/dating-experiment' : '/dashboard') }} style={{ width: '100%', justifyContent: 'center', animation: 'fadeUp 0.45s ease 0.5s both' }}>
-                  {nextIntent === 'friends' ? 'continue → Friend setup' : nextIntent === 'experiment' ? 'join the Dating Experiment →' : 'see your Love Line →'}
+                  {nextIntent === 'friends' ? 'Continue to Friend setup' : nextIntent === 'experiment' ? 'Join the Dating Experiment' : 'See your Love Line'}
                 </button>
               </>
             )}
@@ -1354,8 +1350,8 @@ function QuizInner() {
         <div className={styles.screen}>
           <div className={styles.resultWrap}>
             <div className={styles.resultHero}>
-              <p className={styles.resultEyebrow}>your personality snapshot</p>
-              <h1 className={styles.resultH1}>you are<br /><em>{archetype.name}.</em></h1>
+              <p className={styles.resultEyebrow}>Your personality snapshot</p>
+              <h1 className={styles.resultH1}>You are<br /><em>{archetype.name}.</em></h1>
               <p className={styles.resultTag}>{archetype.tag}</p>
             </div>
 
@@ -1367,9 +1363,9 @@ function QuizInner() {
               <button className="btn-primary"
                 onClick={() => { window.location.href = postQuizPath }}
                 style={{margin:'0 0 1rem',width:'100%',justifyContent:'center'}}>
-                {postQuizPath.startsWith('/friends/quiz') ? 'continue → Friend setup'
-                  : postQuizPath.includes('line=love') ? 'continue → Love setup'
-                  : 'continue → your hub'}
+                {postQuizPath.startsWith('/friends/quiz') ? 'Continue to Friend setup'
+                  : postQuizPath.includes('line=love') ? 'Continue to Love setup'
+                  : 'Continue to your hub'}
               </button>
             )}
 
@@ -1384,23 +1380,23 @@ function QuizInner() {
                 const url = `${window.location.origin}/type/${typeSlug(archetype.name)}`
                 try {
                   if (typeof navigator !== 'undefined' && navigator.share) {
-                    await navigator.share({ title: `I'm ${archetype.name}`, text: `the NotCupid algorithm says I'm ${archetype.name}. find your type:`, url })
+                    await navigator.share({ title: `I'm ${archetype.name}`, text: `NotCupid says I'm ${archetype.name}. Find your type:`, url })
                   } else {
                     await navigator.clipboard.writeText(url)
-                    toast('link copied — post your type ✦', 'success')
+                    toast('Link copied. Share your type.', 'success')
                   }
                 } catch { /* share sheet closed */ }
               }}
-              style={{ display: 'block', margin: '0.9rem auto 0', background: 'transparent', border: '1.5px solid var(--h-border)', color: 'var(--h-text)', borderRadius: 999, padding: '0.7rem 1.5rem', fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}
+              style={{ display: 'block', margin: '0.9rem auto 0', background: 'transparent', border: '1.5px solid var(--h-border)', color: 'var(--h-text)', borderRadius: 999, padding: '0.7rem 1.5rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: 0, cursor: 'pointer' }}
             >
-              ↗ share your type
+              Share your type
             </button>
-            <a href="/types" target="_blank" style={{ display: 'block', textAlign: 'center', marginTop: '0.6rem', fontFamily: "'DM Sans', monospace", fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-faint)', textDecoration: 'underline', textUnderlineOffset: 3 }}>see all the types →</a>
+            <a href="/types" target="_blank" style={{ display: 'block', textAlign: 'center', marginTop: '0.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', letterSpacing: 0, color: 'var(--h-text-faint)', textDecoration: 'underline', textUnderlineOffset: 3 }}>See all the types</a>
 
             <div className={styles.profileCard}>
               <div className={styles.profileHeader}>
-                <span className={styles.profileTitle}>your hexaco profile</span>
-                <span className={styles.profileLock}>🔒 full breakdown on your profile</span>
+                <span className={styles.profileTitle}>Your HEXACO profile</span>
+                <span className={styles.profileLock}>Full breakdown on your profile</span>
               </div>
               <div className={styles.dimRows}>
                 {DIMS.map((dim, i) => {
@@ -1422,7 +1418,7 @@ function QuizInner() {
             {vibeAnswers.length > 0 && (
               <div className={styles.profileCard}>
                 <div className={styles.profileHeader}>
-                  <span className={styles.profileTitle}>your vibes</span>
+                  <span className={styles.profileTitle}>Your vibes</span>
                 </div>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'.4rem'}}>
                   {VIBE_QUESTIONS.map((vq, i) => {
@@ -1435,17 +1431,17 @@ function QuizInner() {
                       <span
                         key={vq.key}
                         style={{
-                          background:'rgba(6,76,72,0.13)',
+                          background:'rgba(240,82,75,0.13)',
                           color:'var(--h-accent)',
-                          border:'1px solid rgba(6,76,72,0.35)',
+                          border:'1px solid rgba(38,22,28,0.35)',
                           borderRadius:'999px',
                           padding:'.4rem .9rem',
-                          fontFamily:"'DM Sans', ui-monospace, monospace",
+                          fontFamily:"'Inter', system-ui, sans-serif",
                           fontSize:'.72rem',
                           letterSpacing:'.04em',
                         }}
                       >
-                        <span style={{opacity:.6,marginRight:'.4rem',fontSize:'.6rem',textTransform:'uppercase',letterSpacing:'.12em'}}>{VIBE_HEADS[vq.key as VibeKey]}</span>
+                        <span style={{opacity:.6,marginRight:'.4rem',fontSize: '0.8125rem',letterSpacing: 0}}>{VIBE_HEADS[vq.key as VibeKey]}</span>
                         {label}
                       </span>
                     )
@@ -1455,8 +1451,8 @@ function QuizInner() {
             )}
 
             <div className={styles.matchCard}>
-              <div className={styles.matchBadge}>baseline complete ✓</div>
-              <p className={styles.matchTitle}>one step at a time.</p>
+              <div className={styles.matchBadge}>Baseline complete</div>
+              <p className={styles.matchTitle}>One step at a time.</p>
               <p className={styles.matchDesc}>
                 {intent === 'friends'
                   ? 'Next is a short Friend setup about how you like to spend time. Then we can introduce people and plans that fit.'
@@ -1471,7 +1467,7 @@ function QuizInner() {
             <button className="btn-ghost"
               onClick={() => { setScreen('intro'); setAnswers([]); setCurrentQ(0); setOtp(['','','','','','']) }}
               style={{marginTop:'1rem',width:'100%',justifyContent:'center'}}>
-              retake the quiz
+              Retake the quiz
             </button>
           </div>
         </div>

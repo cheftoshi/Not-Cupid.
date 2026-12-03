@@ -1,5 +1,5 @@
 /* Admin "Mission Control" design system.
-   Brand tokens: ink #0e0c1a, paper #f6f6f6, lav #2563ff, lavDeep #1b46c9,
+   Brand tokens: ink #0e0c1a, paper #f6f6f6, lav #26161c, lavDeep #26161c,
    lavSoft #e8edff, muted #7a7590, mutedSoft #c8c4dc, gold #d2530f,
    green #3a7a4f, red #d94f3d. */
 
@@ -38,7 +38,7 @@
   font-size: 0.52rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #2563ff;
+  color: #26161c;
 }
 .title {
   font-family: 'Bebas Neue', sans-serif;
@@ -90,7 +90,7 @@
 }
 .kpiSub {
   font-family: 'DM Mono', monospace; font-size: 0.44rem; letter-spacing: 0.08em;
-  text-transform: uppercase; color: #2563ff; margin-top: 0.15rem;
+  text-transform: uppercase; color: #26161c; margin-top: 0.15rem;
 }
 
 /* ── Card ───────────────────────────────────────────────────────── */
@@ -110,7 +110,7 @@
   font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: #0e0c1a; font-weight: 500; margin: 0;
 }
-.cardTitle b { color: #2563ff; font-weight: 500; }
+.cardTitle b { color: #26161c; font-weight: 500; }
 .divider { height: 1px; margin: 0.2rem 0 1rem; background: rgba(14,12,26,0.08); }
 
 /* ── Ranked product bottlenecks ─────────────────────────────────── */
@@ -129,7 +129,7 @@
 }
 .bottleneckCritical { border-left-color: #d94f3d; background: #fff7f5; }
 .bottleneckHigh { border-left-color: #d2530f; background: #fff9f3; }
-.bottleneckWatch { border-left-color: #2563ff; background: #f7f9ff; }
+.bottleneckWatch { border-left-color: #f0524b; background: #f7f9ff; }
 .bottleneckMeta {
   display: flex;
   align-items: center;
@@ -203,7 +203,7 @@
 }
 .heatColHead, .heatRowHead {
   font-size: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: #2563ff; padding: 0.3rem 0.7rem; font-weight: 600;
+  color: #26161c; padding: 0.3rem 0.7rem; font-weight: 600;
 }
 .heatRowHead { text-align: left; color: #0e0c1a; text-transform: capitalize; font-size: 0.66rem; }
 .heatCell {
@@ -212,7 +212,7 @@
   border: 1px solid rgba(37,99,255,0.18);
 }
 .heatTotal {
-  font-size: 0.8rem; color: #2563ff; font-weight: 700; text-align: center;
+  font-size: 0.8rem; color: #26161c; font-weight: 700; text-align: center;
   padding: 0 0.6rem;
 }
 .heatNote {
@@ -250,8 +250,8 @@
 }
 .btn:hover { transform: translateY(-1px); }
 .btnInk { background: #0e0c1a; color: #f6f6f6; }
-.btnLav { background: #2563ff; color: #fff; }
-.btnDeep { background: #1b46c9; color: #fff; }
+.btnLav { background: #d6392f; color: #fff; }
+.btnDeep { background: #d6392f; color: #fff; }
 .btnGold { background: #d2530f; color: #fff; }
 .btnGreen { background: #3a7a4f; color: #fff; }
 .btnGhost { background: transparent; color: #7a7590; border-color: rgba(14,12,26,0.14); }
@@ -275,7 +275,7 @@
 .barCol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .barNum { font-family: 'DM Mono', monospace; font-size: 0.5rem; color: #7a7590; }
 .barFill {
-  width: 100%; background: linear-gradient(180deg, #2563ff, #1b46c9);
+  width: 100%; background: linear-gradient(180deg, #d6392f, #d6392f);
   min-height: 4px; border-radius: 3px 3px 0 0;
 }
 .barDay { font-family: 'DM Mono', monospace; font-size: 0.42rem; color: #c8c4dc; text-align: center; }
@@ -292,7 +292,7 @@
 .tName { color: #0e0c1a; font-weight: 500; }
 .tMuted { color: #7a7590; }
 .tFaint { color: #c8c4dc; }
-.tScore { color: #2563ff; font-weight: 700; }
+.tScore { color: #26161c; font-weight: 700; }
 
 .badge {
   padding: 0.2rem 0.5rem; font-size: 0.48rem; letter-spacing: 0.08em;
@@ -306,7 +306,7 @@
 /* ── Live events ────────────────────────────────────────────────── */
 .sourceLabel {
   font-family: 'DM Mono', monospace; font-size: 0.5rem; letter-spacing: 0.16em;
-  text-transform: uppercase; color: #2563ff; margin-bottom: 0.5rem;
+  text-transform: uppercase; color: #26161c; margin-bottom: 0.5rem;
 }
 .eventRow {
   display: flex; gap: 0.75rem; padding: 0.5rem 0.75rem; background: #f6f6f6;
@@ -318,7 +318,7 @@
 .eventMeta { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: #7a7590; margin-top: 2px; letter-spacing: 0.04em; }
 .eventRight { display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-end; }
 .eventLink {
-  font-family: 'DM Mono', monospace; font-size: 0.5rem; color: #1b46c9;
+  font-family: 'DM Mono', monospace; font-size: 0.5rem; color: #26161c;
   letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
 }
 
@@ -354,7 +354,7 @@
   font-family: 'DM Mono', monospace; font-size: 0.46rem; letter-spacing: 0.1em;
   text-transform: uppercase; color: #7a7590; margin-top: 0.35rem;
 }
-.healthSub { font-family: 'DM Mono', monospace; font-size: 0.46rem; color: #2563ff; margin-top: 0.15rem; }
+.healthSub { font-family: 'DM Mono', monospace; font-size: 0.46rem; color: #26161c; margin-top: 0.15rem; }
 
 .healthLists {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;

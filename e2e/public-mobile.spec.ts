@@ -23,11 +23,11 @@ test.describe('login recovery without delivering email', () => {
       });
       await page.goto('/login?next=%2Fdashboard');
       await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
-      await page.getByRole('button', { name: /send code/ }).click();
+      await page.getByRole('button', { name: /send code/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: /confirm delivery/ })).toBeVisible({ timeout: 16_000 });
       await expect(page.getByLabel('Email', { exact: true })).toHaveValue('qa@example.com');
       expect(calls).toBe(1);
-      await page.getByRole('button', { name: /send code/ }).click();
+      await page.getByRole('button', { name: /send code/i }).click();
       await expect(page.getByLabel('Code for qa@example.com')).toBeVisible();
       expect(calls).toBe(2);
       expect(errors).toEqual([]);
@@ -40,7 +40,7 @@ test.describe('login recovery without delivering email', () => {
       return route.fulfill({ json: { redirect: '/quiz', needsQuiz: true } });
     });
     await page.goto('/login?next=%2Ffriends');
-    const cta = page.getByRole('link', { name: /new here.*sign up/ });
+    const cta = page.getByRole('link', { name: /new here.*sign up/i });
     await expect(cta).toHaveAttribute('href', '/quiz?next=friends');
     await cta.click();
     await expect(page).toHaveURL(/\/quiz\?next=friends$/);
@@ -50,7 +50,7 @@ test.describe('login recovery without delivering email', () => {
     await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
     await page.getByRole('button', { name: /Already have a code/ }).click();
     await page.getByLabel('Code for qa@example.com').fill('123456');
-    await page.getByRole('button', { name: /verify/ }).click();
+    await page.getByRole('button', { name: /^(sign in|verify)/i }).click();
     await expect(page).toHaveURL(/\/quiz\?next=friends$/);
     expect(verified).toBe(1);
   });
@@ -62,12 +62,12 @@ test.describe('login recovery without delivering email', () => {
     await page.route('**/api/verify-otp', route => route.fulfill({ json: { redirect: '/quiz', needsQuiz: true } }));
     await page.goto(plan);
     await expect.poll(() => new URL(page.url()).searchParams.get('next')).toBe(plan);
-    const cta = page.getByRole('link', { name: /new here.*sign up/ });
+    const cta = page.getByRole('link', { name: /new here.*sign up/i });
     await expect(cta).toHaveAttribute('href', core);
     await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
     await page.getByRole('button', { name: /Already have a code/ }).click();
     await page.getByLabel('Code for qa@example.com').fill('123456');
-    await page.getByRole('button', { name: /verify/ }).click();
+    await page.getByRole('button', { name: /^(sign in|verify)/i }).click();
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(core);
     await page.goto(core + '&retake=1');
     await expect.poll(() => new URL(page.url()).searchParams.get('next')).toBe(plan);
@@ -88,7 +88,7 @@ test.describe('login recovery without delivering email', () => {
     await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
     await page.getByRole('button', { name: /Already have a code/ }).click();
     await page.getByLabel('Code for qa@example.com').fill('123456');
-    await page.getByRole('button', { name: /verify/ }).click();
+    await page.getByRole('button', { name: /^(sign in|verify)/i }).click();
     await expect.poll(() => requested).toBe(plan + '&welcome=love-refresh-2026-08');
   });
   test('verification recovers without losing the code or destination', async ({ page }) => {
@@ -102,10 +102,10 @@ test.describe('login recovery without delivering email', () => {
     await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
     await page.getByRole('button', { name: /Already have a code/ }).click();
     await page.getByLabel('Code for qa@example.com').fill('123456');
-    await page.getByRole('button', { name: /verify/ }).click();
+    await page.getByRole('button', { name: /^(sign in|verify)/i }).click();
     await expect(page.getByRole('alert').filter({ hasText: /confirm sign-in/ })).toBeVisible();
     await expect(page.getByLabel('Code for qa@example.com')).toHaveValue('123456');
-    await page.getByRole('button', { name: /verify/ }).click();
+    await page.getByRole('button', { name: /^(sign in|verify)/i }).click();
     await expect(page).toHaveURL(/\/about/);
     expect(calls).toBe(2);
   });
@@ -115,7 +115,7 @@ test.describe('pre-hydration login has no misleading signup link', () => {
   test.use({ javaScriptEnabled: false, serviceWorkers: 'block' });
   test('Friend login never serves a clickable generic signup destination', async ({ page }) => {
     await page.goto('/login?next=%2Ffriends');
-    await expect(page.getByRole('link', { name: /new here.*sign up/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /new here.*sign up/i })).toHaveCount(0);
     await expect(page.getByRole('status', { name: '' }).filter({ hasText: 'Loading sign-in' })).toBeVisible();
   });
 });
@@ -156,7 +156,7 @@ test.describe('quiz profile recovery without real accounts or writes', () => {
         await expect(loadError).toHaveCount(0);
         await expect(page.getByRole('status').filter({ hasText: 'Loading your quiz' })).toHaveCount(0);
         if (mode === 'line=love') {
-          await expect(page.getByRole('heading', { name: /what you’re looking for/ })).toBeVisible();
+          await expect(page.getByRole('heading', { name: /what you’re looking for/i })).toBeVisible();
         } else {
           await expect(page.getByText('1/12', { exact: true })).toBeVisible();
         }
@@ -203,7 +203,7 @@ for (const route of routes) {
   test(`${route} renders inside a phone viewport`, async ({ page }) => {
     await page.goto(route, { waitUntil: 'load' });
     await expect(page.locator('body')).toBeVisible();
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('DM Sans');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Inter');
     const overflow = await horizontalOverflow(page);
     expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewportWidth + 1);
     await expect(page.locator('body')).not.toContainText('Application error');
@@ -244,7 +244,7 @@ test.describe('OTP validation and navigation diagnostics', () => {
     await brand.click();
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('link', { name: 'Start connecting' })).toBeVisible();
-    await page.getByRole('link', { name: 'Log in ↗', exact: true }).click();
+    await page.getByRole('link', { name: 'Log in', exact: true }).click();
     await expect(page).toHaveURL('/login');
     await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
     expect(homePrefetches).toEqual([]);
@@ -267,7 +267,7 @@ test.describe('OTP validation and navigation diagnostics', () => {
       let calls = 0;
       await page.route('**/api/send-otp', route => { calls++; return route.fulfill({ status, json: { code, error: 'private provider detail' } }); });
       await page.getByLabel('Email', { exact: true }).fill('qa@example.com');
-      await page.getByRole('button', { name: /send code/ }).click();
+      await page.getByRole('button', { name: /send code/i }).click();
       await expect(page.getByRole('alert').filter({ hasText: message })).toBeVisible();
       await expect(page.getByLabel('Email', { exact: true })).toHaveValue('qa@example.com');
       expect(calls).toBe(1);
@@ -284,7 +284,7 @@ test('shared public header keeps login beside the wordmark on narrow phones', as
   await page.goto('/');
   const header = page.locator('header').first();
   const logo = await header.getByRole('link', { name: 'notcupid.', exact: true }).boundingBox();
-  const login = await header.getByRole('link', { name: 'Log in ↗', exact: true }).boundingBox();
+  const login = await header.getByRole('link', { name: 'Log in', exact: true }).boundingBox();
   expect(logo).not.toBeNull(); expect(login).not.toBeNull();
   expect(Math.abs((logo!.y + logo!.height / 2) - (login!.y + login!.height / 2))).toBeLessThan(4);
   expect(login!.height).toBeGreaterThanOrEqual(44);
@@ -301,6 +301,7 @@ test('shared public header keeps login beside the wordmark on narrow phones', as
   await expect(preview.getByRole('heading')).toHaveCount(0);
   await expect(page.getByText('Free quiz', {exact:true})).toBeVisible();
   await expect(page.getByText(/questions inspired by the six HEXACO/)).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Meet your people/ })).toBeVisible();
 });
 
 test.describe('quiz drafts and export without live accounts', () => {
@@ -327,7 +328,7 @@ test('core quiz advances, goes back and resumes only matching device drafts', as
   await expect(page.getByText('2/12', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Back',exact:true}).click();
   await expect(page.locator('[data-core-answer]').nth(1)).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', {name:'next →',exact:true}).click();
+  await page.getByRole('button', {name:'Next',exact:true}).click();
   await page.locator('[data-core-answer]').nth(2).click();
   await page.getByRole('button', {name:'Save core answers for later'}).click();
   await expect(page.getByRole('status').filter({hasText:'Core answers saved'})).toBeVisible();
@@ -357,25 +358,25 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
   });
   await page.goto('/quiz');
   await page.getByRole('radio', {name:/I want more people around me/}).click();
-  await page.getByRole('button', {name:'continue with Friend Line →'}).click();
-  await page.getByLabel('first name', {exact:true}).fill('QA');
-  await page.getByLabel('age', {exact:true}).fill('30');
-  await page.getByLabel('how do you describe yourself?').selectOption('nb');
-  await page.getByLabel('zip code').fill('02116');
-  await page.getByLabel('email', {exact:true}).fill('story@example.test');
+  await page.getByRole('button', {name:'Continue with Friend Line'}).click();
+  await page.getByLabel('First name', {exact:true}).fill('QA');
+  await page.getByLabel('Age', {exact:true}).fill('30');
+  await page.getByLabel('How do you describe yourself?').selectOption('nb');
+  await page.getByLabel('ZIP code').fill('02116');
+  await page.getByLabel('Email', {exact:true}).fill('story@example.test');
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', {name:'verify my email →'}).click();
+  await page.getByRole('button', {name:'Verify my email'}).click();
   for (let i=1;i<=6;i++) await page.getByLabel(`Verification code digit ${i}`).fill('1');
-  await page.getByRole('button', {name:'confirm code →'}).click();
-  await page.getByRole('button', {name:'start →',exact:true}).click();
+  await page.getByRole('button', {name:'Confirm code'}).click();
+  await page.getByRole('button', {name:'Start',exact:true}).click();
   await page.locator('[data-core-answer]').first().click();
   await expect(page.getByText('2/12', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Back',exact:true}).click();
-  for (let i=0;i<12;i++) await page.getByRole('button', {name:'skip this one',exact:true}).click();
-  await page.getByRole('button', {name:'start →',exact:true}).click();
-  for (let i=0;i<6;i++) await page.getByRole('button', {name:'skip this one',exact:true}).click();
-  await page.getByRole('button', {name:"let's go ⚡",exact:true}).click();
-  for (let i=0;i<8;i++) await page.getByRole('button', {name:'no preference',exact:true}).click();
+  for (let i=0;i<12;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
+  await page.getByRole('button', {name:'Start',exact:true}).click();
+  for (let i=0;i<6;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
+  await page.getByRole('button', {name:'Let’s go',exact:true}).click();
+  for (let i=0;i<8;i++) await page.getByRole('button', {name:'No preference',exact:true}).click();
   await expect(page.getByRole('button', {name:'Save story image'})).toBeVisible();
   expect(submitted).toMatchObject({archetype:'The Honest Eccentric',score_honesty:4,score_emotionality:4,score_extraversion:4,score_agreeableness:4,score_conscientiousness:4,score_openness:4});
   const downloadPromise = page.waitForEvent('download');

@@ -1,0 +1,76 @@
+/* Friends home, December 2026: a short, quiet page. One primary action per block. */
+.home{display:grid;gap:28px;max-width:720px;margin:0 auto;color:var(--h-text)}
+.greeting{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:8px 0 4px}
+.greetingTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1;letter-spacing:-.01em;margin:0}
+.greetingActions{display:flex;gap:8px;flex-wrap:wrap}
+.primary,.primarySmall,.secondary,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;font:600 .9375rem/1.2 var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.primary,.primarySmall{background:var(--h-accent);color:var(--h-surface);border:1px solid var(--h-accent)}
+.primary:hover,.primarySmall:hover{opacity:.88}
+.primarySmall{min-height:40px;padding:8px 16px;font-size:.875rem}
+.secondary{background:var(--h-surface);color:var(--h-text);border:1px solid var(--h-border)}
+.secondary:hover{border-color:var(--h-text-faint)}
+.ghost{background:transparent;border:0;color:var(--h-text-dim);padding-inline:12px}
+.ghost:hover{color:var(--h-text)}
+.link,.inlineLink{background:none;border:0;padding:0;color:var(--h-text-dim);font:500 .875rem var(--font-ui);cursor:pointer;min-height:44px}
+.inlineLink{min-height:0;font-size:inherit;text-decoration:underline;text-underline-offset:2px}
+.link:hover,.inlineLink:hover{color:var(--h-text)}
+.block{display:grid;gap:12px}
+.blockHead{display:flex;align-items:center;justify-content:space-between}
+.blockHead h2,.pack h2,.invite h2{font:600 1.0625rem/1.3 var(--font-ui);letter-spacing:-.01em;margin:0}
+.label{font-size:.8125rem;font-weight:500;color:var(--h-text-dim)}
+.feature{display:grid;gap:10px;padding:28px;border-radius:20px;background:var(--h-surface-2)}
+.featureTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(28px,5vw,36px);line-height:1.08;letter-spacing:-.01em;margin:0}
+.featureMeta{color:var(--h-text-dim);font-size:.9375rem;line-height:1.5;margin:0}
+.featureActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fine{font-size:.75rem;color:var(--h-text-faint)}
+.pack,.invite{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--h-border)}
+.invite{border-bottom:1px solid var(--h-border)}
+.pack p,.invite p{margin:4px 0 0;color:var(--h-text-dim);font-size:.875rem}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--h-border)}
+.list li{border-bottom:1px solid var(--h-border)}
+.row{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.rowTitle{font-weight:600;font-size:.9375rem}
+.rowMeta{color:var(--h-text-dim);font-size:.8125rem}
+.faces{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.faces::-webkit-scrollbar{display:none}
+.face{flex:0 0 auto;display:grid;justify-items:center;gap:6px;background:none;border:0;cursor:pointer;color:inherit;font:inherit;min-width:64px}
+.face img,.face span{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--h-surface-2);display:grid;place-items:center;font:400 1.5rem var(--font-serif);color:var(--h-text-dim)}
+.face b{font-weight:500;font-size:.8125rem}
+.plans{display:grid;border-top:1px solid var(--h-border)}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--h-border)}
+.planText{display:grid;gap:4px;min-width:0}
+.planTitle{font-weight:600;font-size:1rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.badge{justify-self:start;font-size:.75rem;font-weight:600;color:var(--h-accent-2)}
+.empty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border:1px dashed var(--h-border);border-radius:16px}
+.empty p{margin:0;color:var(--h-text-dim)}
+@media(max-width:560px){
+ .greeting{align-items:flex-start;flex-direction:column}
+ .greetingActions{width:100%}.greetingActions>*{flex:1}
+ .feature{padding:22px}
+ .pack,.invite{flex-wrap:wrap}
+}
+
+/* App bar + section tabs for every Friends view. */
+.appBar{padding:8px 0!important;margin-bottom:12px!important;border:0!important;border-radius:0!important;background:transparent!important;align-items:center!important;flex-direction:row!important}
+.appTitle{font:600 1.25rem/1.2 var(--font-ui)!important;letter-spacing:-.01em!important;margin:0!important}
+.tab{position:relative;flex:0 0 auto;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--h-border);background:var(--h-surface);color:var(--h-text-dim);font:500 .9375rem/1.2 var(--font-ui);cursor:pointer;box-shadow:none}
+.tab[aria-pressed=true]{background:var(--h-accent);border-color:var(--h-accent);color:var(--h-surface)}
+.viewTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(32px,5vw,44px);line-height:1;letter-spacing:-.01em;margin:0}
+
+/* Your crew: the one colored block on Friends home. */
+.crew{display:grid;gap:10px;padding:24px;border-radius:22px;background:var(--brand-teal);color:#fff}
+.crewLabel{font-size:.8125rem;font-weight:600;color:#fff;opacity:.9}
+.crewTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(28px,5vw,34px);line-height:1.08;letter-spacing:-.01em;margin:0;color:#fff}
+.crewMeta{margin:0;font-size:.9375rem;line-height:1.5;color:#fff}
+.crewFaces{display:flex;margin-top:4px}
+.crewFaces img,.crewFaces span{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-teal);margin-left:-10px;background:#ffece4;color:#26161c;display:grid;place-items:center;font:600 .875rem var(--font-ui)}
+.crewFaces>:first-child{margin-left:0}
+.crewActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.crewPrimary,.crewSecondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font:600 .9375rem/1.2 var(--font-ui);cursor:pointer;white-space:nowrap}
+.crewPrimary{background:#fff;color:#26161c;border:1px solid #fff}
+.crewPrimary:hover{background:#ffece4}
+.crewSecondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.crewSecondary:hover{border-color:#fff}
+.crewBadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--brand-teal);color:#fff;font-size:.75rem;font-weight:700}
+.crewPrimary:focus-visible,.crewSecondary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){.crew{padding:20px}.crewActions>*{flex:1}}

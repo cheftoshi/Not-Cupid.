@@ -1,0 +1,33 @@
+/* Local contract for the signed-in Friend slice. No public/global selectors. */
+.surface {
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --app-tide: #26161c;
+  --app-saffron: #26161c;
+  --app-on-saffron: #26161c;
+  --app-paper: var(--h-surface, #ffffff);
+  --app-line: var(--h-border, #d3ddd4);
+  --app-ink: var(--h-text, #26161c);
+  --app-muted: var(--h-text-dim, #526863);
+  font: 400 1rem/1.5 var(--font-ui);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--app-line, #d3ddd4);
+  border-radius: 8px;
+  font: 500 1rem/1.5 var(--font-ui, 'Inter', system-ui, sans-serif);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.button:focus-visible { outline: 3px solid var(--h-accent, #f0524b); outline-offset: 3px; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+.primary { composes: button; background: var(--app-saffron, #d6392f); color: var(--app-on-saffron, #ffffff); border-color: var(--app-saffron, #f0524b); }
+.secondary { composes: button; background: var(--app-paper, #ffffff); color: var(--app-ink, #26161c); }
+.card { background: var(--app-paper, #ffffff); border: 1px solid var(--app-line, #d3ddd4); border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(38,22,28,.04); }
+.eyebrow { font: 500 .875rem/1.5 var(--font-ui, 'Inter', system-ui, sans-serif); letter-spacing: .02em; text-transform: none; }
