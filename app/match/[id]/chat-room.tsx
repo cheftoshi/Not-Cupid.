@@ -303,8 +303,8 @@ export default function ChatRoom({
   function renderVibeOption(o: any) {
     return (
       <button key={o.id} onClick={() => pickVibe(o.id, o._sel)} disabled={vibePending === o.id}
-        style={{ textAlign: 'left', display: 'flex', gap: '0.6rem', alignItems: 'center', cursor: 'pointer', background: o._sel ? '#141414' : 'var(--h-surface)', color: o._sel ? '#fff' : 'var(--h-text)', border: `1px solid ${o._sel ? '#141414' : 'rgba(20,20,20,0.3)'}`, borderRadius: 12, padding: '0.6rem 0.75rem', font: 'inherit', opacity: vibePending === o.id ? 0.5 : 1, width: '100%' }}>
-        <span style={{ width: 18, height: 18, borderRadius: 6, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', border: `1.5px solid ${o._sel ? '#141414' : 'rgba(20,20,20,0.5)'}`, background: o._sel ? '#141414' : 'transparent', color: '#fff' }}>{o._sel ? '✓' : ''}</span>
+        style={{ textAlign: 'left', display: 'flex', gap: '0.6rem', alignItems: 'center', cursor: 'pointer', background: o._sel ? '#d6392f' : 'var(--h-surface)', color: o._sel ? '#fff' : 'var(--h-text)', border: `1px solid ${o._sel ? '#d6392f' : 'rgba(240,82,75,0.3)'}`, borderRadius: 12, padding: '0.6rem 0.75rem', font: 'inherit', opacity: vibePending === o.id ? 0.5 : 1, width: '100%' }}>
+        <span style={{ width: 18, height: 18, borderRadius: 6, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', border: `1.5px solid ${o._sel ? '#f0524b' : 'rgba(38,22,28,0.5)'}`, background: o._sel ? '#d6392f' : 'transparent', color: '#fff' }}>{o._sel ? '✓' : ''}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ fontSize: '0.86rem', fontWeight: 600, lineHeight: 1.25, display: 'block' }}>{o.title}</span>
           {(o.venue || o.whenLabel) && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.52rem', color: o._sel ? '#c8c4dc' : 'var(--h-text-dim)', letterSpacing: '0.04em' }}>{[o.venue, o.whenLabel].filter(Boolean).join(' · ')}</span>}
@@ -746,8 +746,8 @@ export default function ChatRoom({
                   </div>
                 )}
                 {(profileVibes.length > 0 || profileValues.length > 0 || connectionStyle) && (
-                  <div style={{ display: 'grid', gap: '0.55rem', padding: '0.75rem', border: '1px solid rgba(20,20,20,0.2)', borderRadius: 12, background: 'rgba(20,20,20,0.05)' }}>
-                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#141414' }}>compatibility profile</div>
+                  <div style={{ display: 'grid', gap: '0.55rem', padding: '0.75rem', border: '1px solid rgba(38,22,28,0.2)', borderRadius: 12, background: 'rgba(240,82,75,0.05)' }}>
+                    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#26161c' }}>compatibility profile</div>
                     {connectionStyle && <strong style={{ fontSize: '0.82rem' }}>connection style · {connectionStyle}</strong>}
                     {profileVibes.length > 0 && (
                       <div className={styles.matchTags}>
@@ -774,7 +774,7 @@ export default function ChatRoom({
         <div className={styles.vibesInner} id="date-plans">
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start' }}>
             <div>
-              <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#141414', marginBottom: '0.35rem' }}>one easy plan</div>
+              <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.5rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#26161c', marginBottom: '0.35rem' }}>one easy plan</div>
               <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1.45rem', lineHeight: 1.08, color: 'var(--h-text)' }}>make meeting feel simple.</div>
             </div>
             {!pendingAccept && (
@@ -797,17 +797,17 @@ export default function ChatRoom({
             </div>
           ) : (
           <>
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#141414', margin: '1.1rem 0 0.6rem' }}>Shared date ideas</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.1rem 0 0.6rem' }}>Shared date ideas</div>
           {vibesError ? (
             <div style={{ color: 'var(--h-text-dim)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem' }}>
-              date vibes couldn’t load — <button onClick={loadVibes} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontStyle: 'normal', color: '#141414', textDecoration: 'underline', cursor: 'pointer' }}>try again</button>
+              date vibes couldn’t load — <button onClick={loadVibes} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontStyle: 'normal', color: '#c4302a', textDecoration: 'underline', cursor: 'pointer' }}>try again</button>
             </div>
           ) : !vibes ? (
             <div style={{ color: 'var(--h-text-faint)', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem' }}>loading…</div>
           ) : vibes.mutualMatches?.length ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {vibes.mutualMatches.map((a: any) => (
-                <div key={a.id} style={{ background: 'var(--h-surface-2)', border: '1px solid rgba(20,20,20,0.25)', borderRadius: 14, padding: '0.75rem 0.85rem' }}>
+                <div key={a.id} style={{ background: 'var(--h-surface-2)', border: '1px solid rgba(240,82,75,0.25)', borderRadius: 14, padding: '0.75rem 0.85rem' }}>
                   <div style={{ fontWeight: 600, fontSize: '0.9rem', lineHeight: 1.25 }}>{a.title}</div>
                   {a.blurb && <div style={{ fontSize: '0.78rem', color: 'var(--h-text-dim)', lineHeight: 1.4, marginTop: '0.2rem' }}>{a.blurb}</div>}
                   {(a.venue || a.whenLabel) && (
@@ -815,7 +815,7 @@ export default function ChatRoom({
                       {[a.venue, a.whenLabel].filter(Boolean).join(' · ')}
                     </div>
                   )}
-                  {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#141414', textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem' }}>details ↗</a>}
+                  {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#26161c', textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem' }}>details ↗</a>}
                 </div>
               ))}
             </div>
@@ -827,7 +827,7 @@ export default function ChatRoom({
 
           {/* MULTIPLE CHOICE — curated date ideas stay primary while live-event
               APIs are held back from the main chat surface. */}
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#141414', margin: '1.5rem 0 0.6rem' }}>pick one you&apos;d actually do</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>pick one you&apos;d actually do</div>
           {!vibes ? (
             null
           ) : (() => {
@@ -857,9 +857,9 @@ export default function ChatRoom({
               </>
             );
           })()}
-          <a href={`/match/${matchId}/date-vibes`} style={{ display: 'block', textAlign: 'center', marginTop: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#141414', textDecoration: 'none' }}>see more date ideas ↗</a>
+          <a href={`/match/${matchId}/date-vibes`} style={{ display: 'block', textAlign: 'center', marginTop: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#26161c', textDecoration: 'none' }}>see more date ideas ↗</a>
 
-          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#141414', margin: '1.5rem 0 0.6rem' }}>{firstName}&apos;s vibe</div>
+          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', margin: '1.5rem 0 0.6rem' }}>{firstName}&apos;s vibe</div>
           {vibes?.partnerInterests?.length ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
               {vibes.partnerInterests.map((i: string) => (

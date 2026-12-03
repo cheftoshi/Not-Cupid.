@@ -97,7 +97,7 @@ export default function FeedbackHost() {
             {confirmReq.spec.body && <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--h-text-dim)', margin: '0 0 1.25rem' }}>{confirmReq.spec.body}</p>}
             <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: confirmReq.spec.body ? 0 : '1.1rem' }}>
               <button onClick={() => settle(false)} style={{ background: 'transparent', border: '1px solid var(--h-border)', color: 'var(--h-text-dim)', borderRadius: 999, padding: '0.65rem 1.2rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>{confirmReq.spec.cancelLabel || 'never mind'}</button>
-              <button onClick={() => settle(true)} autoFocus style={{ background: confirmReq.spec.danger ? '#c0392b' : '#141414', color: '#fff', border: 'none', borderRadius: 999, padding: '0.65rem 1.3rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>{confirmReq.spec.confirmLabel || 'yes, do it'}</button>
+              <button onClick={() => settle(true)} autoFocus style={{ background: confirmReq.spec.danger ? '#c0392b' : '#d6392f', color: '#fff', border: 'none', borderRadius: 999, padding: '0.65rem 1.3rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>{confirmReq.spec.confirmLabel || 'yes, do it'}</button>
             </div>
           </div>
         </div>

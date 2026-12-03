@@ -206,8 +206,8 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
           <h3 style={{ font: '600 1.0625rem/1.3 var(--font-ui)', letterSpacing: '-0.01em', margin: 0 }}>What are you up for?</h3>
         </div>
         {data?.myIntent && (
-          <div style={{ border: '1px solid rgba(20,20,20,0.35)', background: 'rgba(20,20,20,0.08)', borderRadius: 14, padding: '0.65rem 0.75rem', minWidth: 180 }}>
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#d0402a' }}>You’re up for</div>
+          <div style={{ border: '1px solid rgba(38,22,28,0.35)', background: 'rgba(240,82,75,0.08)', borderRadius: 14, padding: '0.65rem 0.75rem', minWidth: 180 }}>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c4302a' }}>You’re up for</div>
             <div style={{ fontWeight: 750, marginTop: '0.15rem' }}>{data.myIntent.activity.emoji} {data.myIntent.activity.label}</div>
             <div style={{ fontSize: '0.75rem', color: 'var(--h-text-dim)', marginTop: '0.15rem' }}>{String(data.myIntent.timeWindow).replaceAll('_', ' ')} · {data.myIntent.interestedCount} down too</div>
             <button onClick={closeIntent} disabled={busy} style={{ marginTop: '0.35rem', padding: 0, border: 0, background: 'none', color: '#a74712', cursor: 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', textDecoration: 'underline' }}>Clear</button>
@@ -268,7 +268,7 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.38rem', marginTop: '0.9rem' }}>
         {shownActivities.map((activity) => (
           <button key={activity.key} onClick={() => { setSelected(activity.key); load(activity.key); }} className={s.chip}
-            style={{ cursor: 'pointer', borderColor: selected === activity.key ? '#d0402a' : undefined, background: selected === activity.key ? 'rgba(20,20,20,0.12)' : 'var(--h-surface)' }}>
+            style={{ cursor: 'pointer', borderColor: selected === activity.key ? '#f0524b' : undefined, background: selected === activity.key ? 'rgba(240,82,75,0.12)' : 'var(--h-surface)' }}>
             {activity.emoji} {activity.label}
           </button>
         ))}
@@ -280,7 +280,7 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
             {FRIEND_TIME_WINDOWS.map((window) => (
               <button key={window.key} onClick={() => setTimeWindow(window.key)} className={s.chip}
-                style={{ cursor: 'pointer', background: timeWindow === window.key ? '#141414' : 'var(--h-surface)', color: timeWindow === window.key ? '#fff' : 'var(--h-text)' }}>
+                style={{ cursor: 'pointer', background: timeWindow === window.key ? '#d6392f' : 'var(--h-surface)', color: timeWindow === window.key ? '#fff' : 'var(--h-text)' }}>
                 {window.label}
               </button>
             ))}
@@ -318,7 +318,7 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
               const action = route.kind === 'event' ? 'I’m in' : route.kind === 'club' ? (route.joined ? 'open' : route.membershipStatus === 'pending' ? 'requested' : route.joinMode === 'open' ? 'join' : 'request') : route.kind === 'community' ? 'open' : route.joined ? 'you’re down' : 'same here';
               const content = (
                 <>
-                  <span style={{ width: 36, height: 36, display: 'grid', placeItems: 'center', borderRadius: 11, background: index === 0 ? 'rgba(20,20,20,0.13)' : 'var(--h-surface-3)', fontSize: '1.15rem', flexShrink: 0 }}>{activity.emoji}</span>
+                  <span style={{ width: 36, height: 36, display: 'grid', placeItems: 'center', borderRadius: 11, background: index === 0 ? 'rgba(240,82,75,0.13)' : 'var(--h-surface-3)', fontSize: '1.15rem', flexShrink: 0 }}>{activity.emoji}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: 'block', fontWeight: 760, lineHeight: 1.2 }}>{route.title}</span>
                     <span style={{ display: 'block', marginTop: '0.16rem', color: 'var(--h-text-dim)', fontSize: '0.75rem' }}>{KIND_LABEL[route.kind]} · {whenLabel(route)}{route.memberCount ? ` · ${route.memberCount} in` : ''}</span>
@@ -327,7 +327,7 @@ export default function FriendDiscoveryCard({ onOpenScene, onOpenCommunities, on
                   <span style={{ flexShrink: 0, fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text)', fontWeight: 600 }}>{capitalizeFirst(action)}</span>
                 </>
               );
-              const style = { width: '100%', display: 'flex', alignItems: 'center', gap: '0.65rem', textAlign: 'left' as const, border: `1px solid ${index === 0 ? 'rgba(20,20,20,0.38)' : 'var(--h-border)'}`, borderRadius: 14, background: index === 0 ? 'rgba(255,255,255,0.58)' : 'var(--h-surface-2)', padding: '0.62rem 0.7rem', color: 'var(--h-text)', textDecoration: 'none', cursor: 'pointer' };
+              const style = { width: '100%', display: 'flex', alignItems: 'center', gap: '0.65rem', textAlign: 'left' as const, border: `1px solid ${index === 0 ? 'rgba(38,22,28,0.38)' : 'var(--h-border)'}`, borderRadius: 14, background: index === 0 ? 'rgba(255,255,255,0.58)' : 'var(--h-surface-2)', padding: '0.62rem 0.7rem', color: 'var(--h-text)', textDecoration: 'none', cursor: 'pointer' };
               if (route.kind === 'community') return <a key={`${route.kind}-${route.id}`} href={route.url} target="_blank" rel="noopener noreferrer" onClick={() => openCommunity(route)} style={style}>{content}</a>;
               return <button key={`${route.kind}-${route.id}`} disabled={busy || (route.kind === 'intent' && route.joined)} onClick={() => {
                 if (route.kind === 'event') { onRsvp(route.id, 'yes'); toast('You’re in. It’s on your plans.', 'success'); }

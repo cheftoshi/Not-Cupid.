@@ -4,9 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ManageSubscription from '@/components/manage-subscription';
 
-const INK = '#141414';
-const BLUE = '#141414';
-const ORANGE = '#d0402a';
+const INK = '#26161c';
+const BLUE = '#d6392f';
+const ORANGE = '#d6392f';
 
 const PERKS = [
   { icon: '🧠', t: 'AI Compatibility Reads, included', d: 'Open the private six-signal personality and fit read for any current Love roster profile without another checkout.' },
@@ -34,15 +34,15 @@ export default function ProClient({ pro, renewsOn, billingLinked = false }: { pr
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg,#141414 0%,#103b32 100%)', color: '#fff', fontFamily: 'ui-sans-serif,system-ui,sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg,#d6392f 0%,#103b32 100%)', color: '#fff', fontFamily: 'ui-sans-serif,system-ui,sans-serif' }}>
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '1.5rem 1.25rem 4rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-          <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '1.15rem', color: '#fff' }}>not<span style={{ color: '#141414' }}>cupid</span></span>
+          <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '1.15rem', color: '#fff' }}>not<span style={{ color: '#26161c' }}>cupid</span></span>
           <Link href="/hub" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', textDecoration: 'none' }}>← hub</Link>
         </div>
 
         <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', marginBottom: '0.6rem' }}>notcupid pro</div>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(3rem,12vw,4.5rem)', lineHeight: 0.92, margin: '0 0 0.5rem', color: '#141414', letterSpacing: '-0.01em' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(3rem,12vw,4.5rem)', lineHeight: 0.92, margin: '0 0 0.5rem', color: '#26161c', letterSpacing: '-0.01em' }}>
           optional extras. one price.
         </h1>
         <p style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', margin: '0 0 2rem' }}>
@@ -51,7 +51,7 @@ export default function ProClient({ pro, renewsOn, billingLinked = false }: { pr
 
         {!pro && (
           <div style={{ margin: '0 0 1rem', padding: '1rem', border: '1px solid rgba(255,255,255,0.16)', borderRadius: 14, background: 'rgba(255,255,255,0.04)' }}>
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.56rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#141414', marginBottom: '0.45rem' }}>always free</div>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.56rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#26161c', marginBottom: '0.45rem' }}>always free</div>
             <p style={{ margin: 0, color: 'rgba(255,255,255,0.78)', fontSize: '0.86rem', lineHeight: 1.6 }}>
               Complete roster profiles · up to ten curated Love options · three distinct picks per roster · accepting · replies · date planning · Friend conversations
             </p>
@@ -70,7 +70,7 @@ export default function ProClient({ pro, renewsOn, billingLinked = false }: { pr
             <p style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', color: 'rgba(255,255,255,0.65)', fontSize: '0.92rem', margin: '0.3rem 0 0' }}>
               {renewsOn ? `renews ${renewsOn}.` : 'active.'} AI Compatibility Reads, extra Love picks, and additional Friend packs are open.
             </p>
-            <Link href="/friends/pack" style={{ display: 'inline-block', marginTop: '1rem', background: '#141414', color: '#ffffff', borderRadius: 999, padding: '0.7rem 1.6rem', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem', letterSpacing: '0.04em', textDecoration: 'none' }}>open a pack →</Link>
+            <Link href="/friends/pack" style={{ display: 'inline-block', marginTop: '1rem', background: '#d6392f', color: '#ffffff', borderRadius: 999, padding: '0.7rem 1.6rem', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem', letterSpacing: '0.04em', textDecoration: 'none' }}>open a pack →</Link>
           </div>
         ) : (
           <>
@@ -86,7 +86,7 @@ export default function ProClient({ pro, renewsOn, billingLinked = false }: { pr
               ))}
             </div>
 
-            <button onClick={subscribe} disabled={busy} style={{ width: '100%', background: '#141414', color: '#ffffff', border: 'none', borderRadius: 16, padding: '1.1rem', fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', letterSpacing: '0.03em', cursor: busy ? 'wait' : 'pointer', boxShadow: '0 18px 50px -18px rgba(0,0,0,0.15)' }}>
+            <button onClick={subscribe} disabled={busy} style={{ width: '100%', background: '#d6392f', color: '#ffffff', border: 'none', borderRadius: 16, padding: '1.1rem', fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', letterSpacing: '0.03em', cursor: busy ? 'wait' : 'pointer', boxShadow: '0 18px 50px -18px rgba(0,0,0,0.15)' }}>
               {busy ? '…' : 'go Pro · $3.99/mo'}
             </button>
             <p style={{ textAlign: 'center', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.56rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', marginTop: '0.8rem' }}>

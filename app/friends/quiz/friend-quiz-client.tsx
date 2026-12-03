@@ -9,16 +9,16 @@ import styles from '../../quiz/quiz.module.css';
 // type + chrome from quiz.module.css) with the friend palette: we flip the
 // quiz's accent CSS vars to orange on the wrapper so it reads as a sibling.
 const ORANGE_VARS: any = {
-  '--accent': '#d0402a',
-  '--accent-dim': 'rgba(20,20,20,0.12)',
-  '--accent-mid': 'rgba(20,20,20,0.4)',
-  '--gold': '#d0402a',
+  '--accent': '#d6392f',
+  '--accent-dim': 'rgba(38,22,28,0.12)',
+  '--accent-mid': 'rgba(38,22,28,0.4)',
+  '--gold': '#d6392f',
   '--gold-dim': 'rgba(210,83,15,0.14)',
   '--ink-muted': 'var(--h-text-dim)',
   '--ink-faint': 'var(--h-text-faint)',
   '--bg-card': 'var(--h-surface)',
   '--bg-subtle': 'var(--h-surface-3)',
-  '--bg-dark': '#141414',
+  '--bg-dark': '#26161c',
   '--border': 'var(--h-border)',
   '--border-md': 'var(--h-border)',
   '--border-dark': 'var(--h-border)',
@@ -130,7 +130,7 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
     <div className={styles.screen} style={ORANGE_VARS}>
       <div className={styles.quizWrap}>
         <div className={styles.quizTop}>
-          <div className={styles.quizLogo} style={{ color: '#d0402a' }}>Friend<span style={{ color: '#d0402a' }}>Line</span></div>
+          <div className={styles.quizLogo} style={{ color: '#c4302a' }}>Friend<span style={{ color: '#c4302a' }}>Line</span></div>
           <div className={styles.qMeta}>
             <span className={styles.qDim}>{dim}</span>
             <span className={styles.qCount}>{stepNum}/{total}</span>

@@ -24,8 +24,8 @@ const buzz = () => { try { navigator.vibrate?.(15); } catch { /* unsupported */ 
 const promptForPush = () => { try { window.dispatchEvent(new Event('nc:show-push-prompt')); } catch { /* browser-only enhancement */ } };
 
 // ── Shared Tide palette with saffron Friend accents ──
-const INK = '#141414';           // brand ink (signage) — aligned to the app ink
-const LINE = '#141414';          // solid teal for controls with white labels
+const INK = '#26161c';           // brand ink (signage) — aligned to the app ink
+const LINE = '#26161c';          // solid teal for controls with white labels
 const LINE_DEEP = 'var(--h-accent)'; // readable accent in both themes
 // (CREAM — the warm station-tile surface — now lives in friend-hub.module.css as var(--h-surface))
 // Activity-rich categories — what people actually do together (fitness/sports
@@ -117,7 +117,7 @@ type NavKey = 'home' | 'scene' | 'crew' | 'pulse';
 const NAV: Array<{ key: NavKey; icon: string; label: string }> = [
   { key: 'home', icon: '', label: 'Home' },
   { key: 'scene', icon: '', label: 'Plans' },
-  { key: 'crew', icon: '', label: 'People' },
+  { key: 'crew', icon: '', label: 'Crew' },
   { key: 'pulse', icon: '', label: 'Clubs' },
 ];
 
@@ -181,9 +181,11 @@ function VibeCard({ a, onRsvp, onAuthor }: { a: any; onRsvp: (id: string, r?: 'y
 
 // Friends home: a greeting, your plans, one suggested next step, the weekly pack,
 // people, a short list of plans and an invite. Kept deliberately short.
-function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, sealedCount = 0, onCrew, onScene, onStart, onRsvp, onAuthor, city, aiMove, aiMoveLoading, onAiAct, onAiRefresh }: {
-  me?: any; firstName: string; acts: any[]; people: Person[]; myEvents: any[]; hasCrew: boolean; sealedCount?: number;
-  onCrew: () => void; onScene: () => void; onStart: () => void;
+type HomeCrew = { live: boolean; members: Array<{ id: string; name: string; photo_url: string | null; here: boolean; you: boolean }>; unread: number };
+
+function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, crew, sealedCount = 0, onCrew, onCrewChat, onScene, onStart, onRsvp, onAuthor, city, aiMove, aiMoveLoading, onAiAct, onAiRefresh }: {
+  me?: any; firstName: string; acts: any[]; people: Person[]; myEvents: any[]; hasCrew: boolean; crew?: HomeCrew; sealedCount?: number;
+  onCrew: () => void; onCrewChat?: () => void; onScene: () => void; onStart: () => void;
   onRsvp: (id: string, response?: 'yes' | 'maybe' | 'no') => void; onAuthor?: (a: any) => void; city?: string | null;
   aiMove?: AiMove | null; aiMoveLoading?: boolean; onAiAct?: (m: AiMove) => void; onAiRefresh?: () => void;
 }) {
@@ -237,9 +239,34 @@ function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, sealedCount 
         <h2 className={h.greetingTitle}>{firstName ? `Hi, ${firstName}.` : 'Hi there.'}</h2>
         <div className={h.greetingActions}>
           <button onClick={onStart} className={h.primary}>Post a plan</button>
-          <button onClick={onCrew} className={h.secondary}>Browse people</button>
         </div>
       </header>
+
+      {crew && crew.live ? (
+        <section className={h.crew} aria-labelledby="fh-crew">
+          <span className={h.crewLabel}>Your crew</span>
+          <h2 id="fh-crew" className={h.crewTitle}>{crewNames(crew.members)}</h2>
+          <div className={h.crewFaces} aria-hidden>
+            {crew.members.slice(0, 5).map((m) => (
+              m.photo_url ? <img key={m.id} src={m.photo_url} alt="" /> : <span key={m.id}>{(m.name || '?').charAt(0)}</span>
+            ))}
+            {crew.members.length > 5 && <span>+{crew.members.length - 5}</span>}
+          </div>
+          <div className={h.crewActions}>
+            <button onClick={onCrewChat || onCrew} className={h.crewPrimary}>
+              Crew chat{crew.unread > 0 && <b className={h.crewBadge} aria-label={`${crew.unread} new`}>{crew.unread}</b>}
+            </button>
+            <button onClick={onStart} className={h.crewSecondary}>Plan something</button>
+          </div>
+        </section>
+      ) : hasCrew ? (
+        <section className={h.crew} aria-labelledby="fh-crew">
+          <span className={h.crewLabel}>Your crew</span>
+          <h2 id="fh-crew" className={h.crewTitle}>Start your crew</h2>
+          <p className={h.crewMeta}>Open one group chat with the people in your pack.</p>
+          <div className={h.crewActions}><button onClick={onCrew} className={h.crewPrimary}>See your pack</button></div>
+        </section>
+      ) : null}
 
       {myEvents.length > 0 && (
         <section className={h.block} aria-labelledby="fh-yours">
@@ -322,6 +349,13 @@ function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, sealedCount 
       </section>
     </div>
   );
+}
+
+function crewNames(members: HomeCrew['members']) {
+  const others = members.filter((m) => !m.you).map((m) => (m.name || 'Someone').split(' ')[0]);
+  if (others.length === 0) return 'Just you so far';
+  if (others.length <= 2) return `You and ${others.join(' and ')}`;
+  return `You, ${others.slice(0, 2).join(', ')} and ${others.length - 2} more`;
 }
 
 function shortCta(cta: string) { return cta === 'join the plan' ? 'Join' : cta === 'ask to join' ? 'Ask to join' : 'Interested'; }
@@ -547,7 +581,7 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
         {/* SOCIAL PROOF — your connections who are in. The strongest "it's safe
             + it'll be fun" signal a plan can carry. */}
         {isEvent && Array.isArray(a.friendsGoing) && a.friendsGoing.length > 0 && (
-          <div style={{ marginTop: '0.55rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(20,20,20,0.1)', border: '1px solid rgba(20,20,20,0.3)', borderRadius: 999, padding: '0.3rem 0.75rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#d0402a', fontWeight: 700 }}>
+          <div style={{ marginTop: '0.55rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(240,82,75,0.1)', border: '1px solid rgba(240,82,75,0.3)', borderRadius: 999, padding: '0.3rem 0.75rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#c4302a', fontWeight: 700 }}>
             🧡 {a.friendsGoing.slice(0, 2).join(' + ')}{a.friendsGoing.length > 2 ? ` + ${a.friendsGoing.length - 2} more` : ''} {a.friendsGoing.length === 1 ? 'you know is' : 'you know are'} going
           </div>
         )}
@@ -564,7 +598,7 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
               {(a.rsvpCount || 0) >= 3
-                ? <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#d0402a', background: 'rgba(20,20,20,0.12)', border: '1px solid rgba(20,20,20,0.32)', borderRadius: 999, padding: '0.18rem 0.55rem' }}>🔥 popular</span>
+                ? <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#c4302a', background: 'rgba(240,82,75,0.12)', border: '1px solid rgba(240,82,75,0.32)', borderRadius: 999, padding: '0.18rem 0.55rem' }}>🔥 popular</span>
                 : <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)' }}>{a.rsvpCount ? `${a.rsvpCount} into this` : 'be the first'}</span>}
               <button onClick={toggleComments} title="comments"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', background: showC ? 'var(--h-surface-3)' : 'transparent', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.2rem 0.6rem', cursor: 'pointer', font: 'inherit', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 700 }}>
@@ -590,7 +624,7 @@ function ActivityPost({ a, onRsvp, onDelete, onAuthor, autoOpenChat = false }: {
                 return (
                   <button key={val} onClick={() => !blocked && onRsvp(a.id, val)} disabled={blocked} title={blocked ? 'this plan is full' : ''}
                     className={s.activityRsvpButton}
-                    style={{ background: on ? (val === 'no' ? '#f0d2c8' : '#141414') : 'transparent', border: `2px solid ${on ? INK : 'rgba(36,29,18,0.2)'}`, cursor: blocked ? 'not-allowed' : 'pointer', opacity: blocked ? 0.45 : 1, color: on ? INK : 'var(--h-text)', fontWeight: on ? 700 : 500 }}>
+                    style={{ background: on ? (val === 'no' ? '#f0d2c8' : '#d6392f') : 'transparent', border: `2px solid ${on ? (val === 'no' ? INK : '#d6392f') : 'rgba(36,29,18,0.2)'}`, cursor: blocked ? 'not-allowed' : 'pointer', opacity: blocked ? 0.45 : 1, color: on ? (val === 'no' ? INK : '#fff') : 'var(--h-text)', fontWeight: on ? 700 : 500 }}>
                     {blocked ? '🔒 full' : label}{val === 'yes' && r.yes ? ` · ${r.yes}` : val === 'maybe' && r.maybe ? ` · ${r.maybe}` : ''}
                   </button>
                 );
@@ -1448,7 +1482,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           else { const toSat = (6 - d.getDay() + 7) % 7; d.setDate(d.getDate() + toSat); d.setHours(12, 0, 0, 0); }
           setNewAct((s) => ({ ...s, happens_at: localDT(d) }));
         };
-        const opt = (active: boolean): React.CSSProperties => ({ cursor: 'pointer', textAlign: 'left', borderRadius: 12, padding: '0.8rem 1rem', border: `2px solid ${active ? LINE : 'var(--h-border)'}`, background: active ? 'rgba(20,20,20,0.08)' : 'var(--h-surface-2)', color: 'var(--h-text)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.78rem' });
+        const opt = (active: boolean): React.CSSProperties => ({ cursor: 'pointer', textAlign: 'left', borderRadius: 12, padding: '0.8rem 1rem', border: `2px solid ${active ? LINE : 'var(--h-border)'}`, background: active ? 'rgba(240,82,75,0.08)' : 'var(--h-surface-2)', color: 'var(--h-text)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.78rem' });
         const back = (to: number) => <button onClick={() => setComposerStep(to)} className={s.backBtn}>← back</button>;
         return (
           <div onClick={close} style={{ position: 'fixed', inset: 0, background: 'rgba(11,11,11,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 130 }}>
@@ -1785,13 +1819,14 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             </button>
           )}
           <HomeFeed me={me} firstName={firstName} acts={acts} people={people} myEvents={myEvents} hasCrew={matches.length > 0} sealedCount={sealedCount} city={city}
-            onCrew={() => goView('crew')} onScene={() => goView('scene')} onStart={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }} onRsvp={rsvp} onAuthor={openAuthorCard}
+            crew={{ live: chatLive, members: crewRoster.filter((m) => m.here), unread: Number(chat.unread || 0) }}
+            onCrew={() => goView('crew')} onCrewChat={() => { goView('crew'); setChatOpen(true); loadChat(true); setTimeout(() => chatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }} onScene={() => goView('scene')} onStart={() => { goView('scene'); setComposerStep(1); setComposerOpen(true); }} onRsvp={rsvp} onAuthor={openAuthorCard}
             aiMove={aiMove} aiMoveLoading={aiMoveLoading} onAiAct={runAiMove} onAiRefresh={() => loadAiMove(true)} />
         </>))}
 
         {view === 'crew' && (
         <div>
-          <div className={s.sectionIntro}><h2>People</h2></div>
+          <div className={s.sectionIntro}><h2>Crew</h2></div>
           <details className={s.profileTools}><summary>Your Friend profile & preferences</summary>
           {/* Existing profile and reset controls remain explicit. */}
           {profileSet && me ? (
@@ -2139,9 +2174,9 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           <span style={{ width: 1, height: 18, background: 'var(--h-border)', margin: '0 0.2rem' }} />
           {([['tonight', '🌙 Tonight'], ['weekend', '🗓 This Weekend']] as const).map(([k, label]) => {
             const on = sceneTime === k;
-            return <button key={k} onClick={() => setSceneTime(on ? 'all' : k)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: on ? '#141414' : 'var(--h-surface-3)', color: on ? INK : 'var(--h-text-dim)', border: `1px solid ${on ? '#141414' : 'var(--h-border)'}` }}>{label}</button>;
+            return <button key={k} onClick={() => setSceneTime(on ? 'all' : k)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: on ? '#d6392f' : 'var(--h-surface-3)', color: on ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${on ? '#d6392f' : 'var(--h-border)'}` }}>{label}</button>;
           })}
-          <button onClick={() => setNearMe((v) => !v)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: nearMe ? '#141414' : 'var(--h-surface-3)', color: nearMe ? INK : 'var(--h-text-dim)', border: `1px solid ${nearMe ? '#141414' : 'var(--h-border)'}` }}>📍 Near me</button>
+          <button onClick={() => setNearMe((v) => !v)} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.85rem', background: nearMe ? '#d6392f' : 'var(--h-surface-3)', color: nearMe ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${nearMe ? '#d6392f' : 'var(--h-border)'}` }}>📍 Near me</button>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.3rem' }}>
             {([['new', '🆕'], ['popular', '🔥']] as const).map(([k, label]) => (
               <button key={k} onClick={() => setSceneSort(k)} title={k} className={s.chip} style={{ cursor: 'pointer', fontSize: '0.75rem', padding: '0.4rem 0.7rem', background: sceneSort === k ? 'var(--h-accent)' : 'var(--h-surface-3)', color: sceneSort === k ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${sceneSort === k ? 'var(--h-accent)' : 'var(--h-border)'}` }}>{label} {k}</button>

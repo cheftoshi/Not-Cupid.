@@ -5,8 +5,8 @@
   flex-direction: column;
   /* ambient brand depth — soft, large, low-opacity glows over the base. */
   background:
-    radial-gradient(1000px 480px at 10% -8%, rgba(20,20,20,0.06), transparent 55%),
-    radial-gradient(800px 420px at 100% 0%, rgba(20,20,20,0.04), transparent 50%),
+    radial-gradient(1000px 480px at 10% -8%, rgba(240,82,75,0.06), transparent 55%),
+    radial-gradient(800px 420px at 100% 0%, rgba(38,22,28,0.04), transparent 50%),
     var(--h-bg);
   color: var(--h-text);
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -71,13 +71,13 @@
   padding: 1.1rem;
   border-bottom: 1px solid var(--h-border);
   background:
-    radial-gradient(circle at 90% 8%, rgba(20,20,20,0.10), transparent 34%),
+    radial-gradient(circle at 90% 8%, rgba(240,82,75,0.10), transparent 34%),
     color-mix(in srgb, var(--h-surface) 94%, var(--blue-pale));
 }
 
 .planStartLabel {
   margin: 0 0 0.3rem 0.2rem;
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.48rem;
   font-weight: 700;
@@ -132,10 +132,10 @@
   position: absolute;
   left: 0.75rem;
   bottom: 0.75rem;
-  border: 1px solid color-mix(in srgb, #141414 35%, var(--h-border));
+  border: 1px solid color-mix(in srgb, #f0524b 35%, var(--h-border));
   border-radius: 999px;
   background: color-mix(in srgb, var(--h-surface) 88%, transparent);
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.58rem;
   font-weight: 700;
@@ -147,14 +147,14 @@
 
 .matchVideoWrap {
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #141414 26%, var(--h-border));
+  border: 1px solid color-mix(in srgb, #f0524b 26%, var(--h-border));
   border-radius: 16px;
   background: #050505;
 }
 
 .matchVideoLabel {
   background: color-mix(in srgb, var(--h-surface) 95%, var(--blue-pale));
-  color: #141414;
+  color: #26161c;
   padding: 0.55rem 0.7rem;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.5rem;
@@ -191,13 +191,13 @@
 .matchPrompts > div {
   display: grid;
   gap: 0.2rem;
-  border-left: 2px solid #141414;
+  border-left: 2px solid #f0524b;
   background: color-mix(in srgb, var(--h-surface) 86%, var(--blue-pale));
   padding: 0.65rem 0.72rem;
 }
 
 .matchPrompts span {
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.46rem;
   letter-spacing: 0.08em;
@@ -214,7 +214,7 @@
 }
 
 .matchKicker {
-  color: #141414;
+  color: #26161c;
   font-size: 0.52rem;
   letter-spacing: 0.18em;
 }
@@ -270,9 +270,9 @@
 .dateDoneButton {
   flex: 0 0 auto;
   max-width: 138px;
-  border: 1px solid #141414;
+  border: 1px solid #f0524b;
   border-radius: 999px;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   cursor: pointer;
   font-family: 'Inter', ui-monospace, monospace;
@@ -301,14 +301,14 @@
   display: grid;
   gap: 0.48rem;
   margin-top: 1rem;
-  border: 1px dashed color-mix(in srgb, #141414 30%, var(--h-border));
+  border: 1px dashed color-mix(in srgb, #f0524b 30%, var(--h-border));
   border-radius: 16px;
   background: color-mix(in srgb, var(--h-surface) 84%, var(--blue-pale));
   padding: 1rem;
 }
 
 .pendingPlanLock span {
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.5rem;
   letter-spacing: 0.12em;
@@ -419,7 +419,7 @@
   font-size: 0.58rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #141414;
+  color: #26161c;
 }
 .headerStatusExpired { color: #c92a2a; }
 
@@ -433,7 +433,7 @@
   font-size: 0.82rem;
   line-height: 1.5;
   color: var(--h-text-dim);
-  background: rgba(20,20,20,0.08);
+  background: rgba(240,82,75,0.08);
   border: 1px solid var(--h-border);
   border-radius: 14px;
   padding: 0.7rem 1.1rem;
@@ -447,7 +447,7 @@
   font-size: 0.5rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
   margin-bottom: 0.35rem;
 }
 
@@ -457,7 +457,7 @@
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--h-surface);
-  box-shadow: 0 4px 12px -4px rgba(20,20,20,0.25);
+  box-shadow: 0 4px 12px -4px rgba(38,22,28,0.25);
   flex-shrink: 0;
 }
 
@@ -465,7 +465,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f5f5f4 0%, #c8c4dc 100%);
+  background: linear-gradient(135deg, #fff1eb 0%, #c8c4dc 100%);
   flex-shrink: 0;
 }
 
@@ -491,9 +491,9 @@
   width: min(100%, 430px);
   align-self: center;
   padding: 1rem;
-  border: 1px solid rgba(20,20,20, 0.3);
+  border: 1px solid rgba(38,22,28, 0.3);
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(20,20,20,0.08), rgba(20,20,20,0.06));
+  background: linear-gradient(135deg, rgba(240,82,75,0.08), rgba(240,82,75,0.06));
 }
 
 .decisionCard span {
@@ -527,7 +527,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
   margin: 0.6rem 0 1.1rem;
 }
 .starters {
@@ -544,26 +544,26 @@
   text-align: left;
   color: var(--h-text);
   background: var(--h-surface);
-  border: 1px solid rgba(20,20,20,0.3);
+  border: 1px solid rgba(38,22,28,0.3);
   border-radius: 14px;
   padding: 0.7rem 0.95rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 .starter:hover {
-  border-color: #141414;
+  border-color: #f0524b;
   background: var(--h-surface);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px -10px rgba(20,20,20,0.35);
+  box-shadow: 0 6px 18px -10px rgba(38,22,28,0.35);
 }
 .starter:active { transform: translateY(0); }
 
 .coachTrigger {
   align-self: center;
-  border: 1px solid rgba(20,20,20,0.3);
+  border: 1px solid rgba(38,22,28,0.3);
   border-radius: 999px;
-  background: rgba(20,20,20,0.06);
-  color: #141414;
+  background: rgba(240,82,75,0.06);
+  color: #26161c;
   padding: 0.55rem 0.85rem;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.54rem;
@@ -577,16 +577,16 @@
 .coachCard {
   width: min(100%, 390px);
   align-self: center;
-  border: 1px solid rgba(20,20,20,0.28);
+  border: 1px solid rgba(38,22,28,0.28);
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(20,20,20,0.08), rgba(20,20,20,0.06));
+  background: linear-gradient(135deg, rgba(240,82,75,0.08), rgba(240,82,75,0.06));
   padding: 0.9rem;
   text-align: left;
 }
 
 .coachKicker {
   margin-bottom: 0.35rem;
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.5rem;
   letter-spacing: 0.14em;
@@ -611,7 +611,7 @@
 .coachOpeners { display: flex; flex-direction: column; gap: 0.4rem; }
 
 .coachOpeners button {
-  border: 1px solid rgba(20,20,20,0.24);
+  border: 1px solid rgba(38,22,28,0.24);
   border-radius: 10px;
   background: var(--h-surface);
   color: var(--h-text);
@@ -636,7 +636,7 @@
 .nudge {
   margin: 0 1rem;
   background: var(--h-surface-3);
-  border: 1px solid rgba(20,20,20,0.4);
+  border: 1px solid rgba(38,22,28,0.4);
   color: var(--h-accent-2);
   font-family: 'Inter', ui-serif, serif;
   font-style: italic;
@@ -660,7 +660,7 @@
 
 .bubbleMine {
   align-self: flex-end;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -669,7 +669,7 @@
   align-self: flex-start;
   background: var(--h-surface-2);
   color: var(--h-text);
-  border: 1px solid rgba(20,20,20,0.25);
+  border: 1px solid rgba(38,22,28,0.25);
   border-bottom-left-radius: 4px;
 }
 
@@ -715,11 +715,11 @@
   transition: border-color 0.15s, background 0.15s;
 }
 .input::placeholder { color: var(--h-text-faint); font-family: 'Inter', ui-serif, serif; font-style: italic; }
-.input:focus { border-color: #141414; background: var(--h-surface); }
+.input:focus { border-color: #f0524b; background: var(--h-surface); }
 .input:disabled { opacity: 0.55; background: var(--h-surface-2); cursor: not-allowed; }
 
 .send {
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   border: none;
   width: 44px;
@@ -733,7 +733,7 @@
   flex-shrink: 0;
   transition: background 0.15s, transform 0.1s;
 }
-.send:hover:not(:disabled) { background: #141414; }
+.send:hover:not(:disabled) { background: #d6392f; }
 .send:active:not(:disabled) { transform: scale(0.94); }
 .send:disabled { opacity: 0.28; cursor: not-allowed; }
 
@@ -748,10 +748,10 @@
 
 .decisionBar button {
   min-height: 46px;
-  border: 1px solid #141414;
+  border: 1px solid #f0524b;
   border-radius: 999px;
   padding: 0.65rem 1rem;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   cursor: pointer;
   font-family: 'Inter', ui-monospace, monospace;
@@ -806,8 +806,8 @@
   }
 
   .mobileMatchTabs button[aria-selected='true'] {
-    border-color: #141414;
-    background: #141414;
+    border-color: #f0524b;
+    background: #d6392f;
     color: #fff;
   }
 
@@ -846,8 +846,8 @@
 }
 
 /* Keep the measured viewport and composer behavior; simplify the reading surface. */
-.page{background:var(--h-bg);font-family:var(--font-ui)}.header{background:#141414;color:#fff;border-bottom-color:#141414}.headerName{font-family:var(--font-display);font-weight:650;color:#fff;letter-spacing:-.04em}.headerMeta,.headerArch{color:#f5f5f4}.header a{color:#fff}.bubbleBody{font-family:var(--font-ui);font-size:1rem;line-height:1.6}.bubbleMine{background:#141414;color:#fff;border-radius:14px 14px 3px 14px}.bubbleMine .bubbleTime{color:#d8e9df}.bubbleTheirs{background:var(--h-surface-2);color:var(--h-text);border-radius:14px 14px 14px 3px}.matchProfile{background:var(--h-surface)}.loadOlder{font-family:var(--font-ui);font-size:.75rem;text-transform:none;letter-spacing:0;min-height:44px}
-.headerArch{background:#141414;color:#ffffff;font-size:.7rem;letter-spacing:0;text-transform:none}.headerStatus{color:#141414;font-size:.7rem;letter-spacing:0}.headerStatusExpired{color:#ffd1ca}.headerName{font-style:normal}.back:hover{background:#ffffff20;color:#fff}
+.page{background:var(--h-bg);font-family:var(--font-ui)}.header{background:#d6392f;color:#fff;border-bottom-color:#f0524b}.headerName{font-family:var(--font-display);font-weight:650;color:#fff;letter-spacing:-.04em}.headerMeta,.headerArch{color:#fff1eb}.header a{color:#fff}.bubbleBody{font-family:var(--font-ui);font-size:1rem;line-height:1.6}.bubbleMine{background:#d6392f;color:#fff;border-radius:14px 14px 3px 14px}.bubbleMine .bubbleTime{color:#d8e9df}.bubbleTheirs{background:var(--h-surface-2);color:var(--h-text);border-radius:14px 14px 14px 3px}.matchProfile{background:var(--h-surface)}.loadOlder{font-family:var(--font-ui);font-size:.75rem;text-transform:none;letter-spacing:0;min-height:44px}
+.headerArch{background:#d6392f;color:#ffffff;font-size:.7rem;letter-spacing:0;text-transform:none}.headerStatus{color:#26161c;font-size:.7rem;letter-spacing:0}.headerStatusExpired{color:#ffd1ca}.headerName{font-style:normal}.back:hover{background:#ffffff20;color:#fff}
 
 .optionalHelp{margin:8px 0;padding:12px;border:1px solid var(--h-border);border-radius:12px;background:var(--h-surface)}.optionalHelp summary{font:500 13px var(--font-ui);cursor:pointer;min-height:32px;align-content:center}.optionalHelp .coachCard{margin-bottom:0}.narrator{font:400 14px/1.6 var(--font-ui)}
 @media(max-width:1023px){.page,.chatCol{height:calc(var(--app-visual-viewport-height,100dvh) - var(--app-top-nav-height,0px) - var(--app-bottom-nav-height,0px))!important;min-height:0!important}}

@@ -16,8 +16,8 @@
   animation: fadeUp 0.4s ease both;
   /* ambient brand depth — subtle, so the focused quiz still reads designed. */
   background:
-    radial-gradient(900px 460px at 12% -6%, rgba(20,20,20,0.05), transparent 55%),
-    radial-gradient(760px 400px at 96% 4%, rgba(20,20,20,0.04), transparent 52%),
+    radial-gradient(900px 460px at 12% -6%, rgba(240,82,75,0.05), transparent 55%),
+    radial-gradient(760px 400px at 96% 4%, rgba(38,22,28,0.04), transparent 52%),
     var(--h-bg);
 }
 
@@ -56,8 +56,8 @@
 
 .intentCardSelected {
   border-color: var(--blue);
-  background: linear-gradient(135deg, rgba(20,20,20,0.10), rgba(20,20,20,0.04)), var(--h-surface);
-  box-shadow: 0 18px 42px -34px rgba(20,20,20,0.65);
+  background: linear-gradient(135deg, rgba(240,82,75,0.10), rgba(240,82,75,0.04)), var(--h-surface);
+  box-shadow: 0 18px 42px -34px rgba(38,22,28,0.65);
 }
 
 .intentIcon {
@@ -160,9 +160,9 @@
 .friendFirstNote {
   display: grid;
   gap: 0.3rem;
-  border: 1px solid rgba(20,20,20,0.28);
+  border: 1px solid rgba(38,22,28,0.28);
   border-radius: 14px;
-  background: rgba(20,20,20,0.06);
+  background: rgba(240,82,75,0.06);
   padding: 0.85rem 0.95rem;
 }
 .friendFirstNote strong {
@@ -404,9 +404,9 @@
   font-family: 'Inter', Georgia, ui-serif, serif;
   font-style: italic;
   font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em;
-  color: #141414;
+  color: #26161c;
 }
-.quizLogo span { color: #d0402a; }
+.quizLogo span { color: #c4302a; }
 .qMeta { display: flex; align-items: center; gap: 0.75rem; }
 .qDim {
   font-family: 'Inter', monospace; font-size: 0.6rem;
@@ -627,7 +627,7 @@
 
 .intentWrap{max-width:760px}.introH1{font-size:clamp(32px,6vw,52px)!important;line-height:1.08!important}.intentCard{padding:18px!important;min-height:0!important}.intentCopy strong{font-size:20px!important}.intentCopy>span{font-size:14px!important;line-height:1.5!important}.intentCopy em{font-size:12px!important}.introLede{font-size:16px!important}.intentGrid{gap:12px!important}@media(max-width:600px){.intentWrap{padding-top:12px!important}.intentCard{padding:15px!important}.intentIcon{font-size:24px!important}.intentCopy strong{font-size:18px!important}.introHero{margin-bottom:20px!important}}
 
-.stickerGold{background:#141414;color:#ffffff}.detailsTitle{font-size:clamp(32px,6vw,48px)}
+.stickerGold{background:#d6392f;color:#ffffff}.detailsTitle{font-size:clamp(32px,6vw,48px)}
 
 .quizTools{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0;color:var(--h-text-dim);font-size:.85rem}.quizTools label{display:flex;gap:8px;align-items:center;min-height:44px}.quizTools input{width:20px;height:20px}.draftNotice{padding:16px;border-radius:var(--brand-radius);background:var(--brand-mint);color:var(--brand-green);font-size:.9rem;line-height:1.5;margin:16px 0}.draftStatus{font-size:.85rem;line-height:1.6;margin:12px 0}.qOpt{min-height:56px;border-radius:16px}.qOpt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.quizSkeleton{display:grid;gap:14px;margin-top:24px}.quizSkeleton span{height:56px;border-radius:16px;background:var(--h-surface-2);border:1px solid var(--h-border)}
 

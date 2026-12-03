@@ -4,8 +4,8 @@
   display: flex;
   flex-direction: column;
   background:
-    linear-gradient(115deg, rgba(20,20,20,0.024) 0 1px, transparent 1px 100%),
-    radial-gradient(900px 480px at 12% -10%, rgba(20,20,20,0.085), transparent 58%),
+    linear-gradient(115deg, rgba(240,82,75,0.024) 0 1px, transparent 1px 100%),
+    radial-gradient(900px 480px at 12% -10%, rgba(38,22,28,0.085), transparent 58%),
     radial-gradient(700px 400px at 100% 3%, rgba(224,69,127,0.035), transparent 54%),
     var(--h-bg);
   background-size: 34px 34px, auto, auto, auto;
@@ -292,14 +292,14 @@
 .loveProfilePreviewPrompts strong { color: var(--h-text); font: 0.9rem/1.45 Georgia, serif; }
 .loveProfilePreviewBoundary { padding: 0.75rem; border: 1px dashed color-mix(in srgb, var(--orange) 34%, var(--h-border)); border-radius: 12px; color: var(--h-text-dim); font-size: 0.74rem; line-height: 1.5; }
 .loveProfilePreviewBoundary strong { color: var(--h-text); }
-.loveProfilePreviewChoose { min-height: 48px; border: 0; border-radius: 12px; background: #141414; color: #fff; font: 700 0.64rem 'Inter', monospace; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.loveProfilePreviewChoose { min-height: 48px; border: 0; border-radius: 12px; background: #d6392f; color: #fff; font: 700 0.64rem 'Inter', monospace; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .loveProfilePreviewChoose:disabled { opacity: 0.5; cursor: wait; }
 .loveCompatibilityLocked { display: grid; gap: 0.75rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--blue) 32%, var(--h-border)); border-radius: 16px; background: linear-gradient(145deg, color-mix(in srgb, var(--blue) 9%, var(--h-surface)), color-mix(in srgb, var(--orange) 7%, var(--h-surface))); }
 .loveCompatibilityLocked > span, .loveCompatibilityHero > span, .loveCompatibilityColumns span, .loveCompatibilityDate span { color: var(--blue); font: 700 0.52rem 'Inter', monospace; letter-spacing: 0.12em; text-transform: uppercase; }
 .loveCompatibilityLocked h4, .loveCompatibilityHero h4 { margin: 0; color: var(--h-text); font: italic 700 1.35rem/1.1 'Inter', Georgia, serif; }
 .loveCompatibilityLocked p, .loveCompatibilityHero p { margin: 0; color: var(--h-text-dim); font: 0.86rem/1.55 system-ui, sans-serif; }
 .loveCompatibilityLocked ul { display: grid; gap: 0.4rem; margin: 0; padding-left: 1.1rem; color: var(--h-text-dim); font-size: 0.78rem; line-height: 1.45; }
-.loveCompatibilityLocked button, .loveCompatibilityError button { min-height: 48px; border: 0; border-radius: 12px; background: #141414; color: #fff; font: 700 0.59rem 'Inter', monospace; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; }
+.loveCompatibilityLocked button, .loveCompatibilityError button { min-height: 48px; border: 0; border-radius: 12px; background: #d6392f; color: #fff; font: 700 0.59rem 'Inter', monospace; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; }
 .loveCompatibilityLocked button:disabled { opacity: 0.55; cursor: wait; }
 .loveCompatibilityLocked small, .loveCompatibilityRead > small { color: var(--h-text-faint); font: 0.65rem/1.5 system-ui, sans-serif; }
 .loveCompatibilityLoading, .loveCompatibilityError { padding: 1.2rem; border: 1px dashed var(--h-border); border-radius: 14px; color: var(--h-text-dim); text-align: center; font: italic 0.86rem/1.5 Georgia, serif; }
@@ -337,8 +337,8 @@
 .loveCompletionCard {
   display: grid;
   gap: 0.6rem;
-  border-color: rgba(20,20,20, 0.28);
-  background: linear-gradient(145deg, rgba(20,20,20, 0.08), var(--h-surface));
+  border-color: rgba(38,22,28, 0.28);
+  background: linear-gradient(145deg, rgba(240,82,75, 0.08), var(--h-surface));
 }
 
 .loveCompletionCard h2 {
@@ -362,7 +362,7 @@
 }
 
 .loveCompletionCard > div:not(.panelKicker) span {
-  border: 1px dashed rgba(20,20,20, 0.35);
+  border: 1px dashed rgba(38,22,28, 0.35);
   border-radius: 999px;
   color: var(--h-accent-2);
   padding: 0.32rem 0.52rem;
@@ -375,7 +375,7 @@
   justify-content: center;
   min-height: 42px;
   border-radius: 999px;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   font-family: 'Inter', ui-monospace, monospace;
   font-size: 0.54rem;
@@ -540,9 +540,9 @@
 
 .loveLinks a:first-child {
   grid-column: 1 / -1;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
-  border-color: #141414;
+  border-color: #f0524b;
 }
 
 .loveHistoryPanel {
@@ -620,7 +620,7 @@
   border: 1px solid color-mix(in srgb, var(--blue) 20%, var(--h-border));
   border-radius: 24px;
   background:
-    radial-gradient(circle at 94% 4%, rgba(20,20,20,0.09), transparent 28%),
+    radial-gradient(circle at 94% 4%, rgba(240,82,75,0.09), transparent 28%),
     color-mix(in srgb, var(--h-surface) 97%, var(--blue-pale));
   box-shadow: var(--shadow-md);
 }
@@ -693,7 +693,7 @@
 }
 
 .connectionFilters button[aria-pressed='true'] {
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   box-shadow: var(--shadow-sm);
 }
@@ -704,9 +704,9 @@
   display: grid;
   gap: 0.2rem;
   padding: 0.78rem 0.9rem;
-  border: 1px solid rgba(20,20,20, 0.3);
+  border: 1px solid rgba(38,22,28, 0.3);
   border-radius: 14px;
-  background: rgba(20,20,20, 0.07);
+  background: rgba(240,82,75, 0.07);
 }
 
 .connectionDecisionCallout strong {
@@ -735,12 +735,12 @@
   background: var(--h-surface);
 }
 
-.connectionRow[data-status='your-move'] { border-left-color: #d0402a; }
+.connectionRow[data-status='your-move'] { border-left-color: #f0524b; }
 .connectionRow[data-status='chatting'] { border-left-color: #2d7a4f; }
-.connectionRow[data-status='waiting'] { border-left-color: #141414; }
+.connectionRow[data-status='waiting'] { border-left-color: #f0524b; }
 .connectionRow[data-focused='true'] {
-  outline: 3px solid rgba(20,20,20, 0.18);
-  box-shadow: 0 12px 28px rgba(20,20,20, 0.12);
+  outline: 3px solid rgba(38,22,28, 0.18);
+  box-shadow: 0 12px 28px rgba(38,22,28, 0.12);
 }
 
 .connectionPerson {
@@ -787,7 +787,7 @@
   height: 11px;
   border: 2px solid var(--h-surface);
   border-radius: 999px;
-  background: #d0402a;
+  background: #d6392f;
 }
 
 .connectionCopy { display: grid; gap: 0.12rem; min-width: 0; }
@@ -839,7 +839,7 @@
   text-transform: uppercase;
 }
 
-.connectionActions a { border-color: #141414; background: #141414; color: #fff; }
+.connectionActions a { border-color: #f0524b; background: #d6392f; color: #fff; }
 .connectionActions button { color: #a4382d; }
 
 .connectionEmpty,

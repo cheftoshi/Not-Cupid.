@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function TypesPage() {
   return (
-    <div style={{ minHeight: '100vh', padding: '4.5rem 1.5rem 4rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(20,20,20,0.09), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(20,20,20,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
+    <div style={{ minHeight: '100vh', padding: '4.5rem 1.5rem 4rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(240,82,75,0.09), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(240,82,75,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
       <div style={{ maxWidth: 640, margin: '0 auto' }}>
         <a href="/" style={{ display: 'block', textAlign: 'center', marginBottom: '1.4rem', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '1.15rem' }}>
-          <span style={{ color: 'var(--blue)' }}>Not</span><span style={{ color: 'var(--orange, #d0402a)' }}>Cupid</span>
+          <span style={{ color: 'var(--blue)' }}>Not</span><span style={{ color: 'var(--orange, #c4302a)' }}>Cupid</span>
         </a>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--blue)', marginBottom: '0.9rem' }}>✦ the glossary</div>

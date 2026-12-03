@@ -37,7 +37,7 @@
 
 .titleAccent {
   font-style: italic;
-  color: #141414;
+  color: #26161c;
 }
 
 .subtitle {
@@ -106,7 +106,7 @@
 }
 
 .button {
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   border: none;
   padding: 1rem 1.5rem;
@@ -202,7 +202,7 @@
 .suggestionButton {
   background: none;
   border: none;
-  color: #141414;
+  color: #26161c;
   font-style: italic;
   font-family: inherit;
   font-size: inherit;
@@ -213,7 +213,7 @@
 }
 
 .suggestionButton:hover {
-  color: #141414;
+  color: #26161c;
 }
 
 .page{background:var(--h-bg);font-family:var(--font-ui)}.container{background:var(--h-surface);padding:32px;border:1px solid var(--h-border);border-radius:16px}.title{font-family:var(--font-display);font-weight:650;font-size:clamp(2.2rem,9vw,3rem);letter-spacing:-.055em;line-height:1.06}.titleAccent{font-style:normal;color:var(--h-accent)}.label{font-size:.8rem;letter-spacing:0;text-transform:none}.subtitle{line-height:1.6}.brand{margin-bottom:24px}@media(max-width:480px){.page{padding:24px 18px}.container{padding:24px}}

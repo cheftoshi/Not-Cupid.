@@ -9,7 +9,7 @@ export default function LegalPage({ title, subtitle, updated, children }: {
       <header style={{ borderBottom: '1px solid var(--h-border)', padding: 'calc(1.1rem + env(safe-area-inset-top, 0px)) calc(1.25rem + env(safe-area-inset-right, 0px)) 1.1rem calc(1.25rem + env(safe-area-inset-left, 0px))' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
           <a href="/" style={{ textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '1.4rem' }}>
-            <span style={{ color: '#141414' }}>Not</span><span style={{ color: '#c94f12' }}>Cupid</span>
+            <span style={{ color: '#26161c' }}>Not</span><span style={{ color: '#c94f12' }}>Cupid</span>
           </a>
           <a href="/" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--h-text-dim)', textDecoration: 'none' }}>← back home</a>
         </div>
@@ -28,7 +28,7 @@ export default function LegalPage({ title, subtitle, updated, children }: {
           .legalBody p { margin: 0 0 0.9rem; overflow-wrap: anywhere; }
           .legalBody ul { margin: 0 0 1rem; padding-left: 1.2rem; }
           .legalBody li { margin: 0 0 0.4rem; }
-          .legalBody a { color: #141414; overflow-wrap: anywhere; }
+          .legalBody a { color: #26161c; overflow-wrap: anywhere; }
           .legalBody strong { color: var(--h-text); }
         `}</style>
       </main>

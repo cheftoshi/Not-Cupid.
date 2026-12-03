@@ -429,7 +429,7 @@ export default function RosterPicker({
             <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: '0.95rem', lineHeight: 1.55, maxWidth: 460, margin: '0 auto' }}>
               this has happened a few times now, so we&apos;ve paused your account on both lines. if you think that&apos;s a mistake, email us and we&apos;ll take a look.
             </p>
-            <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', marginTop: '1.3rem', background: '#141414', color: '#fff', borderRadius: 999, padding: '0.8rem 1.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none' }}>
+            <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', marginTop: '1.3rem', background: '#d6392f', color: '#fff', borderRadius: 999, padding: '0.8rem 1.6rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none' }}>
               email match@notcupid.com →
             </a>
           </>
@@ -495,13 +495,13 @@ export default function RosterPicker({
       )}
 
       {atCapacity && (
-        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(20,20,20,0.4)', color: 'var(--h-accent-2)', borderRadius: 12, padding: '0.75rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>
+        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(240,82,75,0.4)', color: 'var(--h-accent-2)', borderRadius: 12, padding: '0.75rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>
           you reached the {maxConnections}-connection safety limit. profiles stay browseable, but open another only after you genuinely end one.
         </div>
       )}
 
       {!atCapacity && !pro && includedRemaining === 0 && (
-        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(20,20,20,0.35)', color: 'var(--h-text)', borderRadius: 12, padding: '0.8rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.86rem', textAlign: 'center', lineHeight: 1.5 }}>
+        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(240,82,75,0.35)', color: 'var(--h-text)', borderRadius: 12, padding: '0.8rem 0.95rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.86rem', textAlign: 'center', lineHeight: 1.5 }}>
           you used this roster&apos;s {includedPicks} included picks. every profile stays free to view; each extra distinct connection is a one-time $0.99.
         </div>
       )}
@@ -513,7 +513,7 @@ export default function RosterPicker({
       )}
 
       {notice && (
-        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(20,20,20,0.4)', color: 'var(--h-accent-2)', borderRadius: 12, padding: '0.7rem 0.9rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', textAlign: 'center' }}>
+        <div style={{ background: 'var(--h-surface-3)', border: '1px solid rgba(240,82,75,0.4)', color: 'var(--h-accent-2)', borderRadius: 12, padding: '0.7rem 0.9rem', marginBottom: '1rem', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.85rem', textAlign: 'center' }}>
           {notice}
         </div>
       )}
@@ -544,7 +544,7 @@ export default function RosterPicker({
                   <Monogram first={first} />
                 )}
                 <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(11,11,11,0.82)', color: '#fff', borderRadius: 999, padding: '4px 11px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', fontWeight: 600 }}>
-                  {c.score}<span style={{ color: '#141414' }}>%</span>
+                  {c.score}<span style={{ color: '#26161c' }}>%</span>
                 </div>
                 {c.hasIntroVideo && (
                   <div style={{ position: 'absolute', left: 10, bottom: 10, background: 'rgba(11,11,11,0.82)', color: '#fff', borderRadius: 999, padding: '4px 9px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
@@ -556,7 +556,7 @@ export default function RosterPicker({
                 <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '1.3rem', color: 'var(--h-text)', fontWeight: 700 }}>
                   {first}{c.age ? <span style={{ fontWeight: 400, fontStyle: 'normal', color: 'var(--h-text-dim)' }}>, {c.age}</span> : null}
                 </div>
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#141414', fontWeight: 700 }}>✦ {c.score}% compatible</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: '#26161c', fontWeight: 700 }}>✦ {c.score}% compatible</div>
                 {c.why && <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.76rem', lineHeight: 1.35, color: 'var(--h-text-dim)' }}>{(c.scoreConfidence ?? 0) < 0.5 ? 'early read: ' : ''}{c.why}.</div>}
                 {c.archetype && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--h-text-dim)', lineHeight: 1.3 }}>{c.archetype}</div>}
                 {c.occupation && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--h-text-dim)' }}>💼 {c.occupation}</div>}
@@ -573,7 +573,7 @@ export default function RosterPicker({
                   view {first}&apos;s profile
                 </button>
                 {pickedId === c.id ? (
-                  <div style={{ marginTop: 'auto', textAlign: 'center', background: 'rgba(20,20,20,0.1)', border: '1.5px solid #141414', color: '#141414', borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 700, animation: 'ncPickedIn .4s var(--ease) both' }}>
+                  <div style={{ marginTop: 'auto', textAlign: 'center', background: 'rgba(240,82,75,0.1)', border: '1.5px solid #d6392f', color: '#c4302a', borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 700, animation: 'ncPickedIn .4s var(--ease) both' }}>
                     ✓ choice sent — waiting for their answer
                   </div>
                 ) : (
@@ -582,7 +582,7 @@ export default function RosterPicker({
                   onClick={() => pick(c)}
                   disabled={!!picking || pickedId === c.id}
                   style={{
-                    marginTop: 'auto', background: picking === c.id ? '#141414' : '#141414', color: '#fff', border: 'none',
+                    marginTop: 'auto', background: picking === c.id ? '#d6392f' : '#d6392f', color: '#fff', border: 'none',
                     borderRadius: 11, padding: '0.7rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem',
                     letterSpacing: '0.1em', textTransform: 'uppercase', cursor: picking ? 'wait' : 'pointer',
                     opacity: (picking && picking !== c.id) || pickedId === c.id ? 0.4 : 1,
@@ -806,7 +806,7 @@ export default function RosterPicker({
           className={styles.loveModalOverlay}
         >
           <div onClick={(e) => e.stopPropagation()} className={styles.loveSwapSheet}>
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#141414', marginBottom: '0.5rem' }}>AI read + extra Love connection · one-time $0.99</div>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#26161c', marginBottom: '0.5rem' }}>AI read + extra Love connection · one-time $0.99</div>
             <h3 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontSize: '1.4rem', color: 'var(--h-text)', margin: '0 0 0.4rem' }}>
               understand the fit—then choose {(paywallCandidate.name || 'them').split(' ')[0]}.
             </h3>
@@ -821,7 +821,7 @@ export default function RosterPicker({
               type="button"
               disabled={checkoutBusy}
               onClick={() => void openExtraConnectionCheckout(paywallCandidate)}
-              style={{ width: '100%', marginTop: '0.85rem', background: '#141414', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem 1rem', cursor: checkoutBusy ? 'wait' : 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+              style={{ width: '100%', marginTop: '0.85rem', background: '#d6392f', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem 1rem', cursor: checkoutBusy ? 'wait' : 'pointer', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}
             >
               {checkoutBusy ? 'opening secure checkout…' : `unlock read + connection · $0.99 →`}
             </button>
@@ -859,7 +859,7 @@ function Monogram({ first }: { first: string }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'radial-gradient(circle at 30% 26%, rgba(20,20,20,0.18), transparent 58%), radial-gradient(circle at 78% 82%, rgba(20,20,20,0.13), transparent 55%), var(--h-surface-2)',
+      background: 'radial-gradient(circle at 30% 26%, rgba(240,82,75,0.18), transparent 58%), radial-gradient(circle at 78% 82%, rgba(240,82,75,0.13), transparent 55%), var(--h-surface-2)',
     }}>
       <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '3.6rem', color: 'var(--h-accent)', opacity: 0.92, lineHeight: 1 }}>
         {(first?.[0] || '✦').toUpperCase()}

@@ -853,7 +853,7 @@ function QuizInner() {
                     {zipStatus === 'invalid' && <span className={styles.zipBad}>not in our area</span>}
                   </div>
                   {poolPeek && poolPeek.count > 0 && zipStatus === 'valid' && (
-                    <div style={{ marginTop: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(20,20,20,0.08)', border: '1px solid rgba(20,20,20,0.25)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-accent)' }}>
+                    <div style={{ marginTop: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(240,82,75,0.08)', border: '1px solid rgba(240,82,75,0.25)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-accent)' }}>
                       ✦ {poolPeek.count.toLocaleString()} {poolPeek.count === 1 ? 'person is' : 'people are'} in the {poolPeek.city} experiment{poolPeek.recent > 0 ? ` · ${poolPeek.recent} joined this month` : ''}
                     </div>
                   )}
@@ -875,7 +875,7 @@ function QuizInner() {
                         <button
                           type="button"
                           onClick={() => setForm(f => ({ ...f, email: suggestion }))}
-                          style={{background:'rgba(20,20,20,0.15)',border:'1px solid rgba(20,20,20,0.4)',color:'var(--h-accent)',padding:'.15rem .5rem',borderRadius:'4px',fontFamily:'inherit',fontSize:'inherit',cursor:'pointer'}}
+                          style={{background:'rgba(240,82,75,0.15)',border:'1px solid rgba(240,82,75,0.4)',color:'var(--h-accent)',padding:'.15rem .5rem',borderRadius:'4px',fontFamily:'inherit',fontSize:'inherit',cursor:'pointer'}}
                         >
                           {suggestion}
                         </button>
@@ -1166,7 +1166,7 @@ function QuizInner() {
             </div>
             <p className={styles.qText}>{PARTNER_QUESTIONS[currentPartnerQ].q}</p>
             {PARTNER_QUESTIONS[currentPartnerQ].hint && (
-              <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#141414', margin: '-0.4rem 0 0.9rem' }}>
+              <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#26161c', margin: '-0.4rem 0 0.9rem' }}>
                 ⚡ {PARTNER_QUESTIONS[currentPartnerQ].hint}
               </p>
             )}
@@ -1435,9 +1435,9 @@ function QuizInner() {
                       <span
                         key={vq.key}
                         style={{
-                          background:'rgba(20,20,20,0.13)',
+                          background:'rgba(240,82,75,0.13)',
                           color:'var(--h-accent)',
-                          border:'1px solid rgba(20,20,20,0.35)',
+                          border:'1px solid rgba(38,22,28,0.35)',
                           borderRadius:'999px',
                           padding:'.4rem .9rem',
                           fontFamily:"'Inter', system-ui, sans-serif",

@@ -7,7 +7,7 @@ import p from './profile.module.css';
 import RefreshProfileButton from '@/components/refresh-profile-button';
 import { compressImage } from '@/lib/compress-image';
 
-const INK = 'var(--h-border)', LINE = '#141414', LINE_DEEP = 'var(--h-accent)', CREAM = 'var(--h-surface)';
+const INK = 'var(--h-border)', LINE = '#26161c', LINE_DEEP = 'var(--h-accent)', CREAM = 'var(--h-surface)';
 const chip: React.CSSProperties = { fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', background: 'var(--h-surface-3)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.25rem 0.6rem' };
 const label: React.CSSProperties = { fontFamily: "'Inter', sans-serif", fontSize: '1.3rem', letterSpacing: '0.04em', margin: '1.5rem 0 0.6rem' };
 

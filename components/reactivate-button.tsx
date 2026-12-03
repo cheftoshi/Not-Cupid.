@@ -8,7 +8,7 @@ import { toast } from '@/components/feedback';
 // One-click "I'm back" — lifts a matching pause WITHOUT wiping the profile or
 // spending a "start fresh" refresh. Used on the paused-state cards (both lines).
 // `accent` lets the friend side render it in orange; defaults to love-blue.
-export default function ReactivateButton({ accent = '#141414' }: { accent?: string }) {
+export default function ReactivateButton({ accent = '#d6392f' }: { accent?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 

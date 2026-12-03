@@ -174,7 +174,7 @@ function DateMeter({ dateNumber }: { dateNumber: number }) {
         {[1, 2, 3].map((n, i) => {
           const done = n < dateNumber;
           const active = n === dateNumber;
-          const dotBg = done ? '#141414' : active ? '#141414' : 'var(--h-surface-2)';
+          const dotBg = done ? '#26161c' : active ? '#26161c' : 'var(--h-surface-2)';
           const dotColor = done || active ? '#fff' : 'var(--h-text-faint)';
           return (
             <div key={n} style={{ display: 'flex', alignItems: 'center', flex: i < 2 ? 1 : '0 0 auto' }}>
@@ -183,17 +183,17 @@ function DateMeter({ dateNumber }: { dateNumber: number }) {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontFamily: "'Inter', system-ui, sans-serif", fontSize: 13, fontWeight: 600,
                 flexShrink: 0,
-                boxShadow: active ? '0 0 0 4px rgba(20,20,20,0.15)' : 'none',
+                boxShadow: active ? '0 0 0 4px rgba(38,22,28,0.15)' : 'none',
                 transition: 'all 0.2s',
               }}>{done ? '✓' : n}</div>
               {i < 2 && (
-                <div style={{ flex: 1, height: 2, background: n < dateNumber ? '#141414' : 'var(--h-surface-2)', margin: '0 6px' }} />
+                <div style={{ flex: 1, height: 2, background: n < dateNumber ? '#d6392f' : 'var(--h-surface-2)', margin: '0 6px' }} />
               )}
             </div>
           );
         })}
       </div>
-      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#141414', marginBottom: 4 }}>
+      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#26161c', marginBottom: 4 }}>
         date {dateNumber} · {copy.label}
       </div>
       <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: 14, color: 'var(--h-text-dim)', lineHeight: 1.45 }}>
@@ -208,11 +208,11 @@ function Header({ partnerName, matchId }: { partnerName: string; matchId: string
   const first = partnerName.split(' ')[0];
   return (
     <div style={{ marginBottom: 24 }}>
-      <a href={`/match/${matchId}`} style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none' }}>
+      <a href={`/match/${matchId}`} style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none' }}>
         ← back to chat with {first}
       </a>
       <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 36, color: 'var(--h-text)', margin: '14px 0 6px 0', lineHeight: 1.1 }}>
-        Date vibes <span style={{ color: '#141414' }}>·</span> you &amp; {first}
+        Date vibes <span style={{ color: '#26161c' }}>·</span> you &amp; {first}
       </h1>
       <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 14, margin: 0, lineHeight: 1.5 }}>
         Swipe through things you'd actually do together. When you both swipe ✓ on the same thing, it's locked in as a "we both want this." No one sees the other's no's.
@@ -225,8 +225,8 @@ function Header({ partnerName, matchId }: { partnerName: string; matchId: string
 function MutualMatches({ matches, partnerName }: { matches: Activity[]; partnerName: string }) {
   const first = partnerName.split(' ')[0];
   return (
-    <div style={{ background: 'var(--h-surface-2)', border: '1px solid rgba(20,20,20,0.4)', borderRadius: 14, padding: 18, marginBottom: 24 }}>
-      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>
+    <div style={{ background: 'var(--h-surface-2)', border: '1px solid rgba(240,82,75,0.4)', borderRadius: 14, padding: 18, marginBottom: 24 }}>
+      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>
         ✦ you both want this {matches.length > 1 ? `(${matches.length})` : ''}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -239,7 +239,7 @@ function MutualMatches({ matches, partnerName }: { matches: Activity[]; partnerN
               </div>
             </div>
             {a.url && (
-              <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#141414', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+              <a href={a.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#26161c', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                 tickets →
               </a>
             )}
@@ -268,7 +268,7 @@ function Picker({
   const partnerHas = new Set(partnerInterests);
   return (
     <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, padding: 24 }}>
-      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
+      <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
         let's set your date vibes
       </div>
       <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 22, color: 'var(--h-text)', margin: '0 0 8px 0', lineHeight: 1.2 }}>
@@ -277,7 +277,7 @@ function Picker({
       <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--h-text-dim)', fontSize: 13, marginTop: 0, marginBottom: 18, lineHeight: 1.5 }}>
         Pick 3-8 things you're into — we'll use both of your picks to filter the deck.
         {partnerInterests.length > 0
-          ? <> {first} has already picked {partnerInterests.length}. The <span style={{ color: '#141414' }}>⋆</span> shows overlap.</>
+          ? <> {first} has already picked {partnerInterests.length}. The <span style={{ color: '#26161c' }}>⋆</span> shows overlap.</>
           : <> {first} hasn't picked yet — that's fine, the deck still works.</>
         }
       </p>
@@ -303,7 +303,7 @@ function Picker({
                 transition: 'all 0.15s',
               }}
             >
-              {opt.label}{overlap && <span style={{ marginLeft: 6, color: on ? '#c8c4dc' : '#141414' }}>⋆</span>}
+              {opt.label}{overlap && <span style={{ marginLeft: 6, color: on ? '#c8c4dc' : '#26161c' }}>⋆</span>}
             </button>
           );
         })}
@@ -364,7 +364,7 @@ function Deck({
         <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: 'var(--h-text-dim)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
           {remaining} left in deck
         </div>
-        <button type="button" onClick={onChangeInterests} style={{ background: 'transparent', border: 'none', fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#141414', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}>
+        <button type="button" onClick={onChangeInterests} style={{ background: 'transparent', border: 'none', fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#c4302a', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}>
           edit interests
         </button>
       </div>
@@ -385,14 +385,14 @@ function Deck({
 
 function ActivityCard({ card }: { card: Activity }) {
   return (
-    <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, overflow: 'hidden', boxShadow: '0 12px 32px -16px rgba(20,20,20,0.25)' }}>
+    <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, overflow: 'hidden', boxShadow: '0 12px 32px -16px rgba(240,82,75,0.25)' }}>
       {card.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={card.imageUrl} alt="" style={{ width: '100%', height: 240, objectFit: 'cover', display: 'block' }} />
       )}
       <div style={{ padding: 22 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#141414', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 10, color: '#26161c', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             {card.category}{sourceBadge(card.source)}
           </span>
           {card.whenLabel && (
@@ -426,9 +426,9 @@ function CelebrateModal({ activity, partnerName, onClose }: { activity: Activity
   const first = partnerName.split(' ')[0];
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(14,12,26,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 50 }} onClick={onClose}>
-      <div style={{ background: 'var(--h-surface)', borderRadius: 14, maxWidth: 440, width: '100%', padding: 28, textAlign: 'center', border: '2px solid #141414' }} onClick={(e) => e.stopPropagation()}>
+      <div style={{ background: 'var(--h-surface)', borderRadius: 14, maxWidth: 440, width: '100%', padding: 28, textAlign: 'center', border: '2px solid #d6392f' }} onClick={(e) => e.stopPropagation()}>
         <div style={{ fontSize: 44, marginBottom: 8 }}>✦</div>
-        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
+        <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 10 }}>
           you both said yes
         </div>
         <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 26, color: 'var(--h-text)', margin: '0 0 12px 0', lineHeight: 1.2 }}>

@@ -39,9 +39,9 @@ export default async function PublicPlanPage({ params }: { params: Promise<{ id:
   const when = planWhen(plan.happens_at);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', background: 'radial-gradient(900px 480px at 12% -5%, rgba(20,20,20,0.09), transparent 55%), radial-gradient(760px 420px at 96% 8%, rgba(20,20,20,0.06), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', background: 'radial-gradient(900px 480px at 12% -5%, rgba(240,82,75,0.09), transparent 55%), radial-gradient(760px 420px at 96% 8%, rgba(240,82,75,0.06), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
       <div style={{ maxWidth: 480, width: '100%' }}>
-        <div style={{ textAlign: 'center', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#d0402a', marginBottom: '1rem' }}>🧡 a plan on the friend line</div>
+        <div style={{ textAlign: 'center', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#c4302a', marginBottom: '1rem' }}>🧡 a plan on the friend line</div>
         <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 20, padding: '1.8rem 1.6rem', boxShadow: 'var(--shadow-lg)', textAlign: 'center' }}>
           <div style={{ fontSize: '2.2rem', marginBottom: '0.5rem' }}>{CAT_EMOJI[plan.category] || '🧡'}</div>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(1.6rem, 6vw, 2.2rem)', lineHeight: 1.1, margin: '0 0 0.8rem' }}>{plan.title}</h1>

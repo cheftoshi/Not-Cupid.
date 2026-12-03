@@ -11,14 +11,14 @@ export default async function Image() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #fff6ee 0%, #ffe9d6 55%, #eef2ff 100%)', position: 'relative' }}>
-        <div style={{ position: 'absolute', top: 54, display: 'flex', fontSize: 26, letterSpacing: 8, textTransform: 'uppercase', color: '#d0402a', fontWeight: 600 }}>🧡 A PLAN ON THE FRIEND LINE</div>
-        <div style={{ display: 'flex', fontSize: 88, fontStyle: 'italic', fontWeight: 700, color: '#141414', textAlign: 'center', padding: '0 90px', lineHeight: 1.08 }}>
+        <div style={{ position: 'absolute', top: 54, display: 'flex', fontSize: 26, letterSpacing: 8, textTransform: 'uppercase', color: '#c4302a', fontWeight: 600 }}>🧡 A PLAN ON THE FRIEND LINE</div>
+        <div style={{ display: 'flex', fontSize: 88, fontStyle: 'italic', fontWeight: 700, color: '#26161c', textAlign: 'center', padding: '0 90px', lineHeight: 1.08 }}>
           you&apos;re invited to something real.
         </div>
-        <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: '#6b6b6b' }}>join to rsvp — real plans with real people, no swiping</div>
-        <div style={{ position: 'absolute', bottom: 48, display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, color: '#6b6b6b' }}>
-          <span style={{ color: '#141414', fontWeight: 700 }}>Not</span>
-          <span style={{ color: '#d0402a', fontWeight: 700, marginLeft: -12 }}>Cupid</span>
+        <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: '#6f5f63' }}>join to rsvp — real plans with real people, no swiping</div>
+        <div style={{ position: 'absolute', bottom: 48, display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, color: '#6f5f63' }}>
+          <span style={{ color: '#26161c', fontWeight: 700 }}>Not</span>
+          <span style={{ color: '#c4302a', fontWeight: 700, marginLeft: -12 }}>Cupid</span>
           <span>· notcupid.com</span>
         </div>
       </div>

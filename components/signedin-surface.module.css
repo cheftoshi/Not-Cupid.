@@ -2,12 +2,12 @@
 .surface {
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Inter', system-ui, -apple-system, sans-serif;
-  --app-tide: #141414;
-  --app-saffron: #141414;
-  --app-on-saffron: #141414;
+  --app-tide: #26161c;
+  --app-saffron: #26161c;
+  --app-on-saffron: #26161c;
   --app-paper: var(--h-surface, #ffffff);
   --app-line: var(--h-border, #d3ddd4);
-  --app-ink: var(--h-text, #141414);
+  --app-ink: var(--h-text, #26161c);
   --app-muted: var(--h-text-dim, #526863);
   font: 400 1rem/1.5 var(--font-ui);
 }
@@ -25,9 +25,9 @@
   text-align: center;
   cursor: pointer;
 }
-.button:focus-visible { outline: 3px solid var(--h-accent, #141414); outline-offset: 3px; }
+.button:focus-visible { outline: 3px solid var(--h-accent, #f0524b); outline-offset: 3px; }
 .button:disabled { opacity: .55; cursor: not-allowed; }
-.primary { composes: button; background: var(--app-saffron, #141414); color: var(--app-on-saffron, #141414); border-color: var(--app-saffron, #141414); }
-.secondary { composes: button; background: var(--app-paper, #ffffff); color: var(--app-ink, #141414); }
-.card { background: var(--app-paper, #ffffff); border: 1px solid var(--app-line, #d3ddd4); border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(20,20,20,.04); }
+.primary { composes: button; background: var(--app-saffron, #d6392f); color: var(--app-on-saffron, #ffffff); border-color: var(--app-saffron, #f0524b); }
+.secondary { composes: button; background: var(--app-paper, #ffffff); color: var(--app-ink, #26161c); }
+.card { background: var(--app-paper, #ffffff); border: 1px solid var(--app-line, #d3ddd4); border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(38,22,28,.04); }
 .eyebrow { font: 500 .875rem/1.5 var(--font-ui, 'Inter', system-ui, sans-serif); letter-spacing: .02em; text-transform: none; }

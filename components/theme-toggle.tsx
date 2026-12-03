@@ -28,7 +28,7 @@ export default function ThemeToggle({ style }: { style?: React.CSSProperties }) 
         borderRadius: 999,
         width: 32, height: 32,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        cursor: 'pointer', fontSize: '0.9rem', lineHeight: 1, color: 'var(--h-text, #141414)',
+        cursor: 'pointer', fontSize: '0.9rem', lineHeight: 1, color: 'var(--h-text, #26161c)',
         ...style,
       }}
     >

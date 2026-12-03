@@ -39,12 +39,12 @@ export default function UnsubClient({ user, token, alreadyOff: alreadyOffProp }:
     <main style={{ minHeight: '100vh', background: 'var(--h-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
       <div style={{ maxWidth: 520, width: '100%', background: 'var(--h-surface)', padding: '2.5rem', border: '1px solid var(--h-border)', borderRadius: 14 }}>
         <div style={{ fontFamily: '"Inter", sans-serif', fontSize: 26, letterSpacing: '0.14em', color: 'var(--h-text)', marginBottom: 24 }}>
-          NOT<span style={{ color: '#141414' }}>CUPID</span>
+          NOT<span style={{ color: '#26161c' }}>CUPID</span>
         </div>
 
         {!done ? (
           <>
-            <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>
               unsubscribe
             </div>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 30, color: 'var(--h-text)', margin: '0 0 18px 0', lineHeight: 1.15 }}>
@@ -105,7 +105,7 @@ export default function UnsubClient({ user, token, alreadyOff: alreadyOffProp }:
           </>
         ) : (
           <>
-            <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#141414', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div style={{ fontFamily: 'DM Sans, system-ui, sans-serif', fontSize: 11, color: '#26161c', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>
               paused.
             </div>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 30, color: 'var(--h-text)', margin: '0 0 18px 0', lineHeight: 1.15 }}>

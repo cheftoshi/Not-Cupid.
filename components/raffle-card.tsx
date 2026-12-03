@@ -14,18 +14,18 @@ export default function RaffleCard() {
 
   const ev = s.event;
   const other = s.other?.name ? s.other.name.split(' ')[0] : 'your match';
-  let border = '#d0402a', accent = '#d0402a', head = ev.tagline, sub = '', label = 'join the experiment →', href = '/dating-experiment', fine = false;
+  let border = '#d6392f', accent = '#d6392f', head = ev.tagline, sub = '', label = 'join the experiment →', href = '/dating-experiment', fine = false;
 
   if (s.draw?.bothAccepted) {
     border = accent = '#2d7a4f'; head = `it’s a date with ${other}. ✦`; sub = `your $${ev.budget} dinner is locked · ${ev.dateLabel}`; label = 'see the details →';
   } else if (s.shortlist?.length && !s.shortlistRound?.allResponded) {
-    border = accent = '#141414'; head = 'your private shortlist is ready. ✦'; sub = `${s.shortlist.length} compatible ${s.shortlist.length === 1 ? 'person' : 'people'} · say yes to either, both, or neither.`; label = 'make your choices →';
+    border = accent = '#d6392f'; head = 'your private shortlist is ready. ✦'; sub = `${s.shortlist.length} compatible ${s.shortlist.length === 1 ? 'person' : 'people'} · say yes to either, both, or neither.`; label = 'make your choices →';
   } else if (s.shortlist?.length && s.shortlistRound?.allResponded) {
-    border = accent = '#141414'; head = 'your choices are sealed. 🔒'; sub = 'we’ll resolve the round when everyone responds or the window closes.'; label = 'view the experiment →';
+    border = accent = '#d6392f'; head = 'your choices are sealed. 🔒'; sub = 'we’ll resolve the round when everyone responds or the window closes.'; label = 'view the experiment →';
   } else if (s.draw && s.draw.status === 'pending' && !s.draw.myAccepted) {
-    border = accent = '#141414'; head = `🎉 you’ve been selected — meet ${other}!`; sub = 'preview each other privately, then decide.'; label = 'open the experiment →';
+    border = accent = '#d6392f'; head = `🎉 you’ve been selected — meet ${other}!`; sub = 'preview each other privately, then decide.'; label = 'open the experiment →';
   } else if (s.draw?.myAccepted && !s.draw.bothAccepted) {
-    border = accent = '#141414'; head = `you’re in — waiting on ${other}.`; sub = `as soon as ${other} accepts, it’s locked for ${ev.dateLabel}.`; label = 'view your entry →';
+    border = accent = '#d6392f'; head = `you’re in — waiting on ${other}.`; sub = `as soon as ${other} accepts, it’s locked for ${ev.dateLabel}.`; label = 'view your entry →';
   } else if (s.entered) {
     head = s.outcome?.state === 'round-waiting' ? 'your entry is still active. ✓' : 'you’re in the dating experiment. ✓';
     sub = s.outcome?.state === 'round-waiting'
@@ -54,8 +54,8 @@ export default function RaffleCard() {
   }
 
   return (
-    <div style={{ background: 'linear-gradient(135deg, rgba(20,20,20,0.12), var(--h-surface))', border: `2px solid ${border}`, borderRadius: 18, padding: '1.2rem 1.35rem', boxShadow: '0 18px 50px -30px rgba(20,20,20,0.5)' }}>
-      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.54rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#d0402a', marginBottom: '0.4rem', fontWeight: 700 }}>🎟️ {ev.series} · {ev.statusLabel || ev.city}</div>
+    <div style={{ background: 'linear-gradient(135deg, rgba(240,82,75,0.12), var(--h-surface))', border: `2px solid ${border}`, borderRadius: 18, padding: '1.2rem 1.35rem', boxShadow: '0 18px 50px -30px rgba(38,22,28,0.5)' }}>
+      <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.54rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#c4302a', marginBottom: '0.4rem', fontWeight: 700 }}>🎟️ {ev.series} · {ev.statusLabel || ev.city}</div>
       <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1.4rem', color: 'var(--h-text)', margin: '0 0 0.3rem' }}>{head}</h3>
       <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.5, margin: 0 }}>{sub}</p>
       {label && (

@@ -12,7 +12,7 @@
 
 .banner {
   background: transparent;
-  border: 1px dashed rgba(20,20,20,0.4);
+  border: 1px dashed rgba(38,22,28,0.4);
   border-radius: 999px;
   padding: 0.7rem 1.25rem;
   margin-bottom: 1.75rem;
@@ -33,7 +33,7 @@
   border-radius: 18px;
   padding: 2.5rem 2.25rem;
   border: 1px solid var(--h-border);
-  box-shadow: 0 24px 60px -32px rgba(20,20,20,0.25), 0 4px 12px -4px rgba(14,12,26,0.05);
+  box-shadow: 0 24px 60px -32px rgba(38,22,28,0.25), 0 4px 12px -4px rgba(14,12,26,0.05);
   position: relative;
   overflow: hidden;
 }
@@ -44,8 +44,8 @@
   position: absolute;
   top: 1.25rem; right: 1.25rem;
   width: 1.5rem; height: 1.5rem;
-  border-top: 1px solid #141414;
-  border-right: 1px solid #141414;
+  border-top: 1px solid #f0524b;
+  border-right: 1px solid #f0524b;
   opacity: 0.5;
 }
 .mag::after {
@@ -53,8 +53,8 @@
   position: absolute;
   bottom: 1.25rem; left: 1.25rem;
   width: 1.5rem; height: 1.5rem;
-  border-bottom: 1px solid #141414;
-  border-left: 1px solid #141414;
+  border-bottom: 1px solid #f0524b;
+  border-left: 1px solid #f0524b;
   opacity: 0.5;
 }
 
@@ -67,10 +67,10 @@
   font-size: 0.55rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(20,20,20,0.2);
+  border-bottom: 1px solid rgba(38,22,28,0.2);
 }
 .coverName {
   font-family: 'Inter', Georgia, ui-serif, serif;
@@ -82,7 +82,7 @@
   margin: 0;
   color: var(--h-text);
 }
-.coverAge { font-style: italic; font-weight: 400; color: #141414; }
+.coverAge { font-style: italic; font-weight: 400; color: #26161c; }
 .coverMeta {
   display: flex;
   gap: 1.25rem;
@@ -114,7 +114,7 @@
 .photoEmpty {
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', ui-serif, serif;
   font-style: italic;
   font-size: 1rem;
@@ -138,14 +138,14 @@
 
 .videoBlock {
   margin-bottom: 1.75rem;
-  border: 1px solid rgba(20,20,20,0.22);
+  border: 1px solid rgba(38,22,28,0.22);
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(20,20,20,0.07), rgba(20,20,20,0.05));
+  background: linear-gradient(135deg, rgba(240,82,75,0.07), rgba(240,82,75,0.05));
   padding: 0.75rem;
 }
 .videoLabel {
   margin: 0.1rem 0 0.65rem;
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', monospace;
   font-size: 0.55rem;
   font-weight: 700;
@@ -166,7 +166,7 @@
 
 /* ARCHETYPE BAND */
 .archeBand {
-  background: linear-gradient(135deg, #141414 0%, #0a1633 100%);
+  background: linear-gradient(135deg, #d6392f 0%, #0a1633 100%);
   color: #fff;
   padding: 1.5rem 1.75rem;
   border-radius: 12px;
@@ -193,7 +193,7 @@
   font-size: 0.55rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
   margin-bottom: 0.85rem;
 }
 .archeDesc {
@@ -209,11 +209,11 @@
   position: relative;
   padding: 0.5rem 0 1.5rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(20,20,20,0.2);
+  border-bottom: 1px solid rgba(38,22,28,0.2);
 }
 .bioQ, .bioQEnd {
   font-family: 'Inter', ui-serif, serif;
-  color: #141414;
+  color: #26161c;
   font-size: 3rem;
   line-height: 0;
   vertical-align: -0.5em;
@@ -235,12 +235,12 @@
 .promptCard {
   display: grid;
   gap: 0.38rem;
-  border-top: 1px solid rgba(20,20,20,0.18);
+  border-top: 1px solid rgba(38,22,28,0.18);
   padding: 0.9rem 0;
 }
-.promptCard:last-child { border-bottom: 1px solid rgba(20,20,20,0.18); }
+.promptCard:last-child { border-bottom: 1px solid rgba(38,22,28,0.18); }
 .promptCard span {
-  color: #141414;
+  color: #26161c;
   font-family: 'Inter', monospace;
   font-size: 0.54rem;
   letter-spacing: 0.1em;
@@ -272,7 +272,7 @@
   font-size: 0.55rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
 }
 .workV {
   font-family: 'Inter', ui-serif, serif;
@@ -288,7 +288,7 @@
   font-style: italic;
   font-size: 0.9rem;
   text-align: center;
-  color: #141414;
+  color: #26161c;
   margin: 1.25rem 0 1.25rem;
   letter-spacing: 0.05em;
 }
@@ -321,19 +321,19 @@
   justify-content: space-between;
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(20,20,20,0.2);
+  border-top: 1px solid rgba(38,22,28,0.2);
   font-family: 'Inter', monospace;
   font-size: 0.55rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
 }
 
 /* footer back btn */
 .footer { margin-top: 1.5rem; text-align: center; }
 .backButton {
   display: inline-block;
-  background: #141414;
+  background: #d6392f;
   color: #fff;
   padding: 0.85rem 1.75rem;
   border-radius: 999px;
@@ -345,7 +345,7 @@
   font-weight: 600;
   transition: background 0.15s;
 }
-.backButton:hover { background: #141414; }
+.backButton:hover { background: #d6392f; }
 
 @media (max-width: 600px) {
   .mag { padding: 1.75rem 1.4rem; }

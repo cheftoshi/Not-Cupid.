@@ -56,3 +56,21 @@
 .tab{position:relative;flex:0 0 auto;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--h-border);background:var(--h-surface);color:var(--h-text-dim);font:500 .9375rem/1.2 var(--font-ui);cursor:pointer;box-shadow:none}
 .tab[aria-pressed=true]{background:var(--h-accent);border-color:var(--h-accent);color:var(--h-surface)}
 .viewTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(32px,5vw,44px);line-height:1;letter-spacing:-.01em;margin:0}
+
+/* Your crew: the one colored block on Friends home. */
+.crew{display:grid;gap:10px;padding:24px;border-radius:22px;background:var(--brand-teal);color:#fff}
+.crewLabel{font-size:.8125rem;font-weight:600;color:#fff;opacity:.9}
+.crewTitle{font-family:var(--font-serif);font-weight:400;font-size:clamp(28px,5vw,34px);line-height:1.08;letter-spacing:-.01em;margin:0;color:#fff}
+.crewMeta{margin:0;font-size:.9375rem;line-height:1.5;color:#fff}
+.crewFaces{display:flex;margin-top:4px}
+.crewFaces img,.crewFaces span{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-teal);margin-left:-10px;background:#ffece4;color:#26161c;display:grid;place-items:center;font:600 .875rem var(--font-ui)}
+.crewFaces>:first-child{margin-left:0}
+.crewActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.crewPrimary,.crewSecondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font:600 .9375rem/1.2 var(--font-ui);cursor:pointer;white-space:nowrap}
+.crewPrimary{background:#fff;color:#26161c;border:1px solid #fff}
+.crewPrimary:hover{background:#ffece4}
+.crewSecondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.crewSecondary:hover{border-color:#fff}
+.crewBadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--brand-teal);color:#fff;font-size:.75rem;font-weight:700}
+.crewPrimary:focus-visible,.crewSecondary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){.crew{padding:20px}.crewActions>*{flex:1}}

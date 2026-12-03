@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   description: 'A simple guide to joining, private previews, compatibility-weighted selection, dinner, optional video privacy, and safety.',
 };
 
-const ORANGE = '#d0402a';
-const ORANGE_DEEP = '#d0402a';
-const BLUE = '#141414';
+const ORANGE = '#d6392f';
+const ORANGE_DEEP = '#d6392f';
+const BLUE = '#d6392f';
 
 const STEPS = [
   ['1', 'Join for free', `Complete your profile and answer four quick experiment prompts. A private ${RAFFLE.videoMinSeconds}–${RAFFLE.videoMaxSeconds}-second hello video is optional.`],
@@ -113,7 +113,7 @@ export default function DatingExperimentFaqPage() {
         </p>
 
         {raffleEntriesOpen() && (
-          <div style={{ marginTop: '1.25rem', padding: '0.85rem 1rem', border: '1px solid rgba(20,20,20,0.35)', borderRadius: 12, background: 'rgba(20,20,20,0.08)', color: 'var(--h-text-dim)', fontSize: '0.86rem', lineHeight: 1.5 }}>
+          <div style={{ marginTop: '1.25rem', padding: '0.85rem 1rem', border: '1px solid rgba(38,22,28,0.35)', borderRadius: 12, background: 'rgba(240,82,75,0.08)', color: 'var(--h-text-dim)', fontSize: '0.86rem', lineHeight: 1.5 }}>
             <b style={{ color: 'var(--h-text)' }}>Entries are open:</b> join free before {RAFFLE.entryCloseLabel} or before the {RAFFLE.cap}-person cap is reached. The two dinner slots are Thursday, August 20 at 6:30 PM and 8:30 PM ET; the restaurant is revealed privately to selected pairs.
           </div>
         )}

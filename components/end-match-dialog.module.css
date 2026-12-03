@@ -46,7 +46,7 @@
   font-size: 0.55rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #141414;
+  color: #26161c;
   margin-bottom: 0.45rem;
 }
 .endTitle {
@@ -73,7 +73,7 @@
   font-family: inherit;
   transition: all 0.12s;
 }
-.endOpt:hover { border-color: #141414; background: var(--h-surface-2); transform: translateY(-1px); }
+.endOpt:hover { border-color: #f0524b; background: var(--h-surface-2); transform: translateY(-1px); }
 .endOptIcon { font-size: 1.5rem; flex-shrink: 0; }
 .endOptBody { flex: 1; }
 .endOptTitle { font-family: 'Inter', ui-serif, serif; font-size: 1.05rem; color: var(--h-text); margin-bottom: 0.15rem; }
@@ -87,7 +87,7 @@
   transition: color 0.12s, transform 0.12s;
 }
 .endStar:hover { transform: scale(1.1); }
-.endStarOn { color: #d0402a; }
+.endStarOn { color: #c4302a; }
 
 .endRow {
   display: flex; justify-content: space-between; align-items: center;
@@ -108,8 +108,8 @@
   cursor: pointer;
   transition: all 0.12s;
 }
-.endChip:hover { border-color: #141414; color: var(--h-accent); }
-.endChipOn { background: #141414; border-color: #141414; color: #fff; }
+.endChip:hover { border-color: #f0524b; color: var(--h-accent); }
+.endChipOn { background: #d6392f; border-color: #f0524b; color: #fff; }
 
 .endNotes {
   width: 100%;
@@ -125,7 +125,7 @@
   min-height: 70px;
   margin-bottom: 1.25rem;
 }
-.endNotes:focus { outline: none; border-color: #141414; }
+.endNotes:focus { outline: none; border-color: #f0524b; }
 .endNotes::placeholder { color: var(--h-text-faint); }
 
 .endWarn {
@@ -157,10 +157,10 @@
   cursor: pointer;
   transition: all 0.12s;
 }
-.endGhostBtn:hover { border-color: #141414; color: var(--h-accent); }
+.endGhostBtn:hover { border-color: #f0524b; color: var(--h-accent); }
 
 .endPrimaryBtn {
-  background: #141414;
+  background: #d6392f;
   border: none;
   color: #fff;
   padding: 0.85rem 1.5rem;
@@ -173,7 +173,7 @@
   flex: 1;
   transition: background 0.12s;
 }
-.endPrimaryBtn:hover:not(:disabled) { background: #141414; }
+.endPrimaryBtn:hover:not(:disabled) { background: #d6392f; }
 .endPrimaryBtn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .endError { margin-top: 1rem; font-size: 0.85rem; color: #c92a2a; text-align: center; }

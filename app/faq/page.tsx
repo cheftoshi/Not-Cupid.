@@ -3,10 +3,10 @@ import Link from 'next/link';
 export const dynamic = 'force-static';
 
 // FAQ — linked from the landing header. Same palette/voice as /how-it-works.
-const INK = '#141414';
-const BLUE = '#141414';
-const BLUE_DEEP = '#141414';
-const ORANGE = '#d0402a';
+const INK = '#26161c';
+const BLUE = '#d6392f';
+const BLUE_DEEP = '#26161c';
+const ORANGE = '#d6392f';
 
 const FAQS: { q: string; a: string }[] = [
   {
@@ -109,7 +109,7 @@ export default function FAQ() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {FAQS.map((f) => (
-            <details key={f.q} id={f.q.includes("notifications") ? "notifications" : undefined} style={{ background: 'var(--h-surface)', border: '1px solid rgba(20,20,20,0.18)', borderRadius: 16, boxShadow: '0 10px 30px -22px rgba(20,20,20,0.45)', padding: '1.1rem 1.25rem' }}>
+            <details key={f.q} id={f.q.includes("notifications") ? "notifications" : undefined} style={{ background: 'var(--h-surface)', border: '1px solid rgba(240,82,75,0.18)', borderRadius: 16, boxShadow: '0 10px 30px -22px rgba(240,82,75,0.45)', padding: '1.1rem 1.25rem' }}>
               <summary style={{fontFamily:"var(--font-display)",fontSize:"1.1rem",lineHeight:1.5,cursor:"pointer",minHeight:44}}>{f.q}</summary>
               <p style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--h-text-dim)' }}>{f.a}</p>
             </details>

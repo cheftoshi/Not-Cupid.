@@ -38,7 +38,7 @@ export default function ExpandRadiusButton({ radius, maxRadius }: { radius: numb
   return (
     <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
       <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.58rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginBottom: '0.7rem' }}>
-        match distance — searching within <strong style={{ color: '#141414' }}>{r} mi</strong>
+        match distance — searching within <strong style={{ color: '#26161c' }}>{r} mi</strong>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
         {options.map((v) => {
@@ -49,9 +49,9 @@ export default function ExpandRadiusButton({ radius, maxRadius }: { radius: numb
               onClick={() => choose(v)}
               disabled={busy}
               style={{
-                background: active ? '#141414' : 'var(--h-surface)',
+                background: active ? '#d6392f' : 'var(--h-surface)',
                 color: active ? '#fff' : 'var(--h-accent)',
-                border: `1.5px solid ${active ? '#141414' : 'var(--h-border)'}`,
+                border: `1.5px solid ${active ? '#f0524b' : 'var(--h-border)'}`,
                 borderRadius: 999,
                 padding: '0.5rem 1rem',
                 fontFamily: "'Inter', system-ui, sans-serif",

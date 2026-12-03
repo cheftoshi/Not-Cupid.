@@ -36,10 +36,10 @@ export default async function CityPage({ params }: { params: Promise<{ metro: st
   const { plans } = await cityStats(metro);
 
   return (
-    <div style={{ minHeight: '100vh', padding: '4.5rem 1.5rem 4rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(20,20,20,0.09), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(20,20,20,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
+    <div style={{ minHeight: '100vh', padding: '4.5rem 1.5rem 4rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(240,82,75,0.09), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(240,82,75,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
       <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
         <a href="/" style={{ display: 'inline-block', marginBottom: '1.3rem', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif", fontStyle: 'normal', fontWeight: 700, fontSize: '1.15rem' }}>
-          <span style={{ color: 'var(--blue)' }}>Not</span><span style={{ color: 'var(--orange, #d0402a)' }}>Cupid</span>
+          <span style={{ color: 'var(--blue)' }}>Not</span><span style={{ color: 'var(--orange, #c4302a)' }}>Cupid</span>
         </a>
         <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--blue)', marginBottom: '1rem' }}>✦ a connection experiment</div>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(2.2rem, 8vw, 3.2rem)', lineHeight: 1.02, margin: '0 0 1rem' }}>
@@ -56,7 +56,7 @@ export default async function CityPage({ params }: { params: Promise<{ metro: st
 
         {plans.length > 0 && (
           <div style={{ marginTop: '3rem', textAlign: 'left' }}>
-            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.58rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#d0402a', marginBottom: '0.8rem', textAlign: 'center' }}>🧡 real plans happening in {m.city.toLowerCase()}</div>
+            <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.58rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#c4302a', marginBottom: '0.8rem', textAlign: 'center' }}>🧡 real plans happening in {m.city.toLowerCase()}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {plans.map((p: any) => (
                 <a key={p.id} href={`/p/${p.id}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.8rem', background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 14, padding: '0.85rem 1rem', textDecoration: 'none', color: 'var(--h-text)', boxShadow: 'var(--shadow-sm)' }}>

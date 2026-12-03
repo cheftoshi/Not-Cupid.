@@ -38,13 +38,13 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
           <div style={{ width: 84, height: 84, borderRadius: '50%', margin: '0 auto 1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--brand-mint)', border: '2px solid var(--brand-green)', fontFamily: "'Inter', system-ui, sans-serif", fontWeight: 600, fontSize: '2rem', color: 'var(--brand-green)' }}>{first[0]?.toUpperCase()}</div>
         )}
         <div style={{ fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--orange-deep)', marginBottom: '1rem' }}>You’re invited</div>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(2rem, 7vw, 2.8rem)', lineHeight: 1.05, letterSpacing: '-0.01em', color: 'var(--brand-green)', margin: '0 0 1rem' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(2rem, 7vw, 2.8rem)', lineHeight: 1.05, letterSpacing: '-0.01em', color: 'var(--brand-ink)', margin: '0 0 1rem' }}>
           {first} wants you here.
         </h1>
         <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: 'var(--brand-muted)', margin: '0 0 2rem' }}>
           NotCupid is a connection experiment{city ? ` in ${city}` : ''}: meet people, not profiles. Matching built on personality psychology suggests your people, and you choose who to meet. No swiping.
         </p>
-        <a href={`/quiz?ref=${code}`} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, padding: '0 24px', borderRadius: 999, background: 'var(--brand-yellow)', color: 'var(--brand-ink)', fontWeight: 600, fontSize: '1rem', textDecoration: 'none' }}>
+        <a href={`/quiz?ref=${code}`} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, padding: '0 24px', borderRadius: 999, background: 'var(--brand-accent)', color: '#fff', fontWeight: 600, fontSize: '1rem', textDecoration: 'none' }}>
           Join {first} on NotCupid <span aria-hidden>→</span>
         </a>
         <div style={{ marginTop: '1rem', fontSize: '0.875rem', color: 'var(--brand-muted)' }}>

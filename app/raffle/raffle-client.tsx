@@ -31,9 +31,9 @@ type Event = {
 };
 type Profile = { photo: boolean; quiz: boolean; bio: boolean; gender: string; seekingGenders: string[]; age: number | null; ageMin: number; ageMax: number; interests: number; archetype: string | null };
 
-const ORANGE = '#d0402a';
-const ORANGE_DEEP = '#d0402a';
-const BLUE = '#141414';
+const ORANGE = '#d6392f';
+const ORANGE_DEEP = '#d6392f';
+const BLUE = '#d6392f';
 const GREEN = '#2d7a4f';
 const GENDERS = [['m', 'a man'], ['f', 'a woman'], ['nb', 'non-binary / another identity']];
 const SEEKING_GENDERS = [['f', 'women'], ['m', 'men'], ['nb', 'non-binary / another identity']];
@@ -382,7 +382,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
         <Link href="/hub" style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--h-text-dim)', textDecoration: 'none' }}>← hub</Link>
 
         {ev.rehearsal && (
-          <div role="status" style={{ marginTop: '1rem', padding: '0.75rem 0.9rem', border: '1px solid rgba(20,20,20,0.35)', borderRadius: 12, background: 'rgba(20,20,20,0.08)', color: 'var(--h-text-dim)', fontSize: '0.78rem', lineHeight: 1.45 }}>
+          <div role="status" style={{ marginTop: '1rem', padding: '0.75rem 0.9rem', border: '1px solid rgba(38,22,28,0.35)', borderRadius: 12, background: 'rgba(240,82,75,0.08)', color: 'var(--h-text-dim)', fontSize: '0.78rem', lineHeight: 1.45 }}>
             <b style={{ color: 'var(--h-text)' }}>Private admin rehearsal.</b> You can test the real form, optional video upload, submission, persistence, and withdrawal. Public entries are still closed.
           </div>
         )}
@@ -397,7 +397,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
           <Link href="/dating-experiment/terms" style={infoLink}>experiment terms</Link>
           <Link href="/safety" style={infoLink}>safety</Link>
         </div>
-        <div style={{ ...card, marginBottom: '1.1rem', padding: '0.9rem 1rem', background: 'rgba(20,20,20,0.05)', borderColor: 'rgba(20,20,20,0.22)' }}>
+        <div style={{ ...card, marginBottom: '1.1rem', padding: '0.9rem 1rem', background: 'rgba(240,82,75,0.05)', borderColor: 'rgba(240,82,75,0.22)' }}>
           <p style={{ ...cardP, margin: 0, fontSize: '0.82rem' }}><b>Your profile comes with you.</b> We reuse your existing profile, quiz, photos, interests, and compatibility signals. Your optional experiment video, four quick answers, preferences, consent, and shortlist choices stay separate for this round and never change your regular Love Line.</p>
         </div>
 
@@ -443,7 +443,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
             <Link href="/hub" style={{ ...backLink, display: 'inline-block', marginTop: '0.9rem' }}>back to hub →</Link>
           </div>
         ) : st?.outcome?.state === 'not-selected' ? (
-          <div style={{ ...card, border: '1px solid rgba(20,20,20,0.28)', textAlign: 'center' }}>
+          <div style={{ ...card, border: '1px solid rgba(38,22,28,0.28)', textAlign: 'center' }}>
             <div style={{ fontSize: '2rem' }}>✦</div>
             <h2 style={cardH}>your experiment entry is complete.</h2>
             <p style={cardP}>A dinner pair wasn’t confirmed for you this time. Your yes, pass, and favorite choices remain private—we never reveal whether another person passed or did not respond.</p>
@@ -503,11 +503,11 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
           </div>
         ) : (done || st?.entered) ? (
           // ── entered, not yet drawn ──
-          <div style={{ background: 'linear-gradient(135deg, rgba(20,20,20,0.12), var(--h-surface))', border: `2px solid ${ORANGE}`, borderRadius: 18, padding: '1.5rem', textAlign: 'center' }}>
+          <div style={{ background: 'linear-gradient(135deg, rgba(240,82,75,0.12), var(--h-surface))', border: `2px solid ${ORANGE}`, borderRadius: 18, padding: '1.5rem', textAlign: 'center' }}>
             <div style={{ fontSize: '2.2rem' }}>🎉</div>
             <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1.6rem', margin: '0.3rem 0' }}>you’re in{done ? `, ${firstName.toLowerCase()}` : ''}.</h2>
             <p style={{ color: 'var(--h-text-dim)', fontSize: '0.92rem', margin: '0 0 1rem' }}>{st?.outcome?.state === 'round-waiting' ? <>Round {st.shortlistRound?.roundNumber || 1} is underway. We didn’t find a reciprocal option that fit your preferences in this shortlist. Your entry remains active if another round is needed. No action is required.</> : shortlistUnderway ? <>private shortlist selection is underway. We’ll update you when your round status changes.</> : <>shortlists form <b>{ev.drawLabel}</b>. We’ll update you when your round status changes.</>} </p>
-            {!pushOn && <button onClick={enablePush} style={{ display: 'block', margin: '0 auto 0.9rem', background: 'var(--h-surface-2)', border: '1px solid rgba(20,20,20,0.4)', color: ORANGE_DEEP, borderRadius: 999, padding: '0.5rem 1.1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.58rem', letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer' }}>🔔 turn on experiment notifications</button>}
+            {!pushOn && <button onClick={enablePush} style={{ display: 'block', margin: '0 auto 0.9rem', background: 'var(--h-surface-2)', border: '1px solid rgba(240,82,75,0.4)', color: ORANGE_DEEP, borderRadius: 999, padding: '0.5rem 1.1rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.58rem', letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer' }}>🔔 turn on experiment notifications</button>}
             <Link href="/hub" style={{ display: 'inline-block', background: ORANGE, color: '#fff', borderRadius: 999, padding: '0.6rem 1.5rem', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem', textDecoration: 'none' }}>back to hub →</Link>
             <button onClick={withdraw} disabled={busy} style={{ display: 'block', margin: '0.9rem auto 0', border: 'none', background: 'none', color: 'var(--h-text-faint)', textDecoration: 'underline', cursor: busy ? 'wait' : 'pointer', fontSize: '0.72rem' }}>withdraw my entry</button>
           </div>
@@ -631,7 +631,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
                   />
                 </div>
               </div>
-              <div style={{ marginTop: '0.85rem', padding: '0.7rem 0.75rem', borderRadius: 11, background: 'rgba(20,20,20,0.06)', border: '1px solid rgba(20,20,20,0.18)', color: 'var(--h-text-dim)', fontSize: '0.73rem', lineHeight: 1.5 }}>
+              <div style={{ marginTop: '0.85rem', padding: '0.7rem 0.75rem', borderRadius: 11, background: 'rgba(240,82,75,0.06)', border: '1px solid rgba(240,82,75,0.18)', color: 'var(--h-text-dim)', fontSize: '0.73rem', lineHeight: 1.5 }}>
                 <b style={{ color: 'var(--h-text)' }}>How the fit score works:</b> 75% core NotCupid compatibility, 15% shared interests, and 10% this questionnaire. Mutual gender, age, location, and date/time preferences are hard gates—not score boosts.
               </div>
             </div>
@@ -676,7 +676,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
             </div>
 
             {!canEnter && (
-              <div id="experiment-gate-summary" role="status" aria-live="polite" style={{ padding: '0.85rem 0.95rem', borderRadius: 14, border: '1px solid rgba(20,20,20,0.34)', background: 'rgba(20,20,20,0.07)' }}>
+              <div id="experiment-gate-summary" role="status" aria-live="polite" style={{ padding: '0.85rem 0.95rem', borderRadius: 14, border: '1px solid rgba(38,22,28,0.34)', background: 'rgba(240,82,75,0.07)' }}>
                 <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.56rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: ORANGE_DEEP, fontWeight: 700 }}>{gateIssues.length} {gateIssues.length === 1 ? 'item' : 'items'} left</div>
                 <p style={{ margin: '0.35rem 0 0', color: 'var(--h-text)', fontSize: '0.84rem', lineHeight: 1.45 }}><b>Next:</b> {gateIssues[0].label}.</p>
                 <details style={{ marginTop: '0.45rem' }}>
@@ -692,7 +692,7 @@ export default function RaffleClient({ firstName, eligible, profile, event }: {
               </div>
             )}
 
-            <button type="button" onClick={enter} disabled={busy || uploading} aria-describedby={!canEnter ? 'experiment-gate-summary' : undefined} style={{ background: canEnter ? ORANGE : 'rgba(20,20,20,0.08)', color: canEnter ? '#fff' : ORANGE_DEEP, border: canEnter ? 'none' : '1px solid rgba(20,20,20,0.45)', borderRadius: 16, padding: '1.05rem', fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', letterSpacing: '0.03em', cursor: busy || uploading ? 'wait' : 'pointer', boxShadow: canEnter ? '0 16px 44px -18px rgba(20,20,20,0.7)' : 'none' }}>
+            <button type="button" onClick={enter} disabled={busy || uploading} aria-describedby={!canEnter ? 'experiment-gate-summary' : undefined} style={{ background: canEnter ? ORANGE : 'rgba(240,82,75,0.08)', color: canEnter ? '#fff' : ORANGE_DEEP, border: canEnter ? 'none' : '1px solid rgba(240,82,75,0.45)', borderRadius: 16, padding: '1.05rem', fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', letterSpacing: '0.03em', cursor: busy || uploading ? 'wait' : 'pointer', boxShadow: canEnter ? '0 16px 44px -18px rgba(240,82,75,0.7)' : 'none' }}>
               {busy ? '…' : canEnter ? '✦ join the dating experiment' : 'show me what’s missing ↑'}
             </button>
             <p style={{ textAlign: 'center', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--h-text-faint)', margin: '0.4rem 0 0' }}>
@@ -860,7 +860,7 @@ function ShortlistPanel({ offers, round, budget, busy, setBusy, setErr }: {
           const first = (person?.name || 'this person').split(' ')[0];
           const choice = decisions[offer.id] || { accept: null, favorite: false };
           return (
-            <div key={offer.id} style={{ ...card, padding: '0.9rem', border: choice.accept === true ? `2px solid ${BLUE}` : choice.accept === false ? '1px solid var(--h-border)' : '1px solid rgba(20,20,20,0.3)' }}>
+            <div key={offer.id} style={{ ...card, padding: '0.9rem', border: choice.accept === true ? `2px solid ${BLUE}` : choice.accept === false ? '1px solid var(--h-border)' : '1px solid rgba(38,22,28,0.3)' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '0.35rem' }}>
                 {[person?.photo_url, ...(person?.gallery || [])].filter(Boolean).slice(0, 4).map((src: string, index: number) => (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -920,9 +920,9 @@ const backLink: React.CSSProperties = { display: 'inline-block', marginTop: '1re
 const infoLink: React.CSSProperties = { display: 'inline-block', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.42rem 0.7rem', background: 'var(--h-surface)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.52rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--h-text-dim)', textDecoration: 'none' };
 const choiceBtn: React.CSSProperties = { minHeight: 44, border: '1px solid var(--h-border)', borderRadius: 10, padding: '0.55rem 0.35rem', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' };
 const reasonBtn: React.CSSProperties = { minHeight: 44, maxWidth: '100%', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.55rem 0.7rem', fontSize: '0.7rem', lineHeight: 1.3, textAlign: 'left', cursor: 'pointer' };
-const profileFact: React.CSSProperties = { fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.52rem', color: BLUE, letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.2rem 0.35rem', borderRadius: 999, background: 'rgba(20,20,20,0.08)' };
+const profileFact: React.CSSProperties = { fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.52rem', color: BLUE, letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.2rem 0.35rem', borderRadius: 999, background: 'rgba(240,82,75,0.08)' };
 const rulesBackdrop: React.CSSProperties = { position: 'fixed', inset: 0, zIndex: 1000, display: 'grid', placeItems: 'center', padding: 'max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom))', background: 'rgba(10,8,14,0.72)', backdropFilter: 'blur(8px)', overflowY: 'auto' };
-const rulesModal: React.CSSProperties = { width: 'min(100%, 520px)', maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--h-surface)', border: '1px solid rgba(20,20,20,0.34)', borderRadius: 22, padding: 'clamp(1rem,4vw,1.45rem)', boxShadow: '0 26px 80px rgba(0,0,0,0.35)' };
+const rulesModal: React.CSSProperties = { width: 'min(100%, 520px)', maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto', boxSizing: 'border-box', background: 'var(--h-surface)', border: '1px solid rgba(240,82,75,0.34)', borderRadius: 22, padding: 'clamp(1rem,4vw,1.45rem)', boxShadow: '0 26px 80px rgba(0,0,0,0.35)' };
 function chip(on: boolean): React.CSSProperties {
   return { minHeight: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: on ? ORANGE : 'var(--h-surface-2)', color: on ? '#fff' : 'var(--h-text-dim)', border: `1px solid ${on ? ORANGE : 'var(--h-border)'}`, borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.04em', cursor: 'pointer' };
 }

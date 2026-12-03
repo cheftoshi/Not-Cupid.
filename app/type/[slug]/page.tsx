@@ -30,7 +30,7 @@ export default async function TypePage({ params }: { params: Promise<{ slug: str
   if (!t) redirect('/quiz');
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(20,20,20,0.10), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(20,20,20,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', background: 'radial-gradient(900px 480px at 15% -5%, rgba(240,82,75,0.10), transparent 55%), radial-gradient(760px 420px at 95% 8%, rgba(240,82,75,0.07), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
       <div style={{ maxWidth: 480, width: '100%', textAlign: 'center' }}>
         <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--blue)', marginBottom: '1rem' }}>✦ a notcupid type</div>
         <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 22, padding: '2.2rem 1.8rem', boxShadow: 'var(--shadow-lg)' }}>

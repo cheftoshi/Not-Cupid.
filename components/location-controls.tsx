@@ -23,7 +23,7 @@ const BY_STATE = [...STATE_ORDER.filter((s) => _states.includes(s)), ..._states.
 const RADIUS_LADDER = [5, 10, 15, 25, 50, 75];
 
 export default function LocationControls({
-  city, currentMetro, radius = 15, showRadius = false, accent = '#141414',
+  city, currentMetro, radius = 15, showRadius = false, accent = '#d6392f',
 }: {
   city?: string | null; currentMetro?: string | null; radius?: number; showRadius?: boolean; accent?: string;
 }) {

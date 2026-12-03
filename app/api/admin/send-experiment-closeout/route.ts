@@ -144,10 +144,10 @@ function nonSelectedEmail(user: UserRow & { email: string }, mailingAddress: str
         <p style="margin:0 0 18px 0;">Thank you for joining the first NotCupid Dating Experiment. We weren’t able to confirm a mutual dinner pairing for you this time, but your participation mattered. It helped us understand how to make the next round more thoughtful and give people better options.</p>
         <p style="margin:0 0 20px 0;">We’re planning our next Boston Dating Experiment for <strong>Thursday, September 17</strong>. You’ll be among the first to hear when it opens. Joining again will always be your choice.</p>
         ${button({ href: 'https://notcupid.com/hub?from=experiment-round-complete-email', label: 'KEEP EXPLORING NOTCUPID →' })}
-        <div style="margin-top:28px;padding:18px 20px;background:#f4f6ff;border-left:3px solid #141414;">
-          <div style="font-family:'DM Mono','SF Mono',monospace;font-size:10px;color:#141414;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">A note from Sunny</div>
-          <p style="margin:0 0 10px 0;color:#6b6b6b;">I started NotCupid because meeting people should feel more human than endless swiping. Thank you for trusting this experiment and helping us build the next one better.</p>
-          <p style="margin:0;color:#141414;">Sunny<br>Founder, NotCupid</p>
+        <div style="margin-top:28px;padding:18px 20px;background:#f4f6ff;border-left:3px solid #f0524b;">
+          <div style="font-family:'DM Mono','SF Mono',monospace;font-size:10px;color:#26161c;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">A note from Sunny</div>
+          <p style="margin:0 0 10px 0;color:#6f5f63;">I started NotCupid because meeting people should feel more human than endless swiping. Thank you for trusting this experiment and helping us build the next one better.</p>
+          <p style="margin:0;color:#26161c;">Sunny<br>Founder, NotCupid</p>
         </div>`,
     }),
   };

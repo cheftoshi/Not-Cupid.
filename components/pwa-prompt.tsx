@@ -49,7 +49,7 @@ function getInstallMode(): false | "native" | "ios" | "fallback" {
   return false;
 }
 
-export default function PwaPrompt({ accent = "#141414" }: { accent?: string }) {
+export default function PwaPrompt({ accent = "#26161c" }: { accent?: string }) {
   const pathname = usePathname();
   const setupRoute = pathname === "/quiz" || pathname === "/login" || pathname === "/friends/quiz" || pathname === "/friends/profile";
   // Public marketing pages are where people meet NotCupid for the first time

@@ -39,8 +39,8 @@ export default function Wordmark({
           textTransform: 'uppercase',
         }}
       >
-        <span style={{ color: '#141414' }}>your connection </span>
-        <span style={{ color: '#d0402a' }}>destination.</span>
+        <span style={{ color: '#26161c' }}>your connection </span>
+        <span style={{ color: '#c4302a' }}>destination.</span>
       </span>
     </span>
   ) : (

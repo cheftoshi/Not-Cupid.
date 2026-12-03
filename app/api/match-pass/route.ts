@@ -27,7 +27,7 @@ function invalidLink() {
   return htmlPage(
     'Invalid or expired link',
     `<p style="color:#7a7590;line-height:1.65;margin-bottom:2rem">This link is no longer valid. If you think this is a mistake, contact match@notcupid.com.</p>
-     <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#141414">Back to NotCupid →</a>`,
+     <a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c">Back to NotCupid →</a>`,
     400
   )
 }
@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
   const tk = escapeHtml(token)
   return new NextResponse(`
     <html><body style="font-family:monospace;max-width:520px;margin:4rem auto;padding:2rem;background:#f6f6f6;text-align:center;">
-      <div style="font-family:Georgia,serif;font-style:italic;font-size:1.5rem;font-weight:700;margin-bottom:2rem"><span style="color:#141414">Not</span><span style="color:#ff6a1f">Cupid</span></div>
+      <div style="font-family:Georgia,serif;font-style:italic;font-size:1.5rem;font-weight:700;margin-bottom:2rem"><span style="color:#26161c">Not</span><span style="color:#ff6a1f">Cupid</span></div>
       <h1 style="font-size:1.8rem;color:#0e0c1a;margin-bottom:1rem">Confirm: pass on this match</h1>
       <p style="color:#7a7590;line-height:1.65;margin-bottom:2rem">Click below to confirm. You'll go back in the Boston pool and we'll find you another match.</p>
       <form method="POST" action="/api/match-pass" style="display:inline-block">
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
         <input type="hidden" name="token" value="${tk}" />
         <button type="submit" style="background:transparent;color:#0e0c1a;border:1px solid #c8c4dc;padding:1rem 2rem;font-family:monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer">Pass on this one →</button>
       </form>
-      <p style="margin-top:2rem"><a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#141414;font-size:.75rem">← back to NotCupid</a></p>
+      <p style="margin-top:2rem"><a href="${process.env.NEXT_PUBLIC_SITE_URL}" style="color:#26161c;font-size:.75rem">← back to NotCupid</a></p>
     </body></html>
   `, { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } })
 }

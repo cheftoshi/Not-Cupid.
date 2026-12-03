@@ -84,7 +84,7 @@ export default function ReportDialog({
                   style={{
                     textAlign: 'left', padding: '11px 14px', borderRadius: 10, cursor: 'pointer',
                     fontFamily: 'DM Sans, sans-serif', fontSize: 14,
-                    border: `1.5px solid ${reason === r.value ? '#d0402a' : 'var(--h-border)'}`,
+                    border: `1.5px solid ${reason === r.value ? '#f0524b' : 'var(--h-border)'}`,
                     background: reason === r.value ? 'var(--h-surface-3)' : 'var(--h-surface)',
                     color: 'var(--h-text)',
                   }}
@@ -117,6 +117,6 @@ export default function ReportDialog({
 
 const overlay: React.CSSProperties = { position: 'fixed', inset: 0, background: 'rgba(11,11,11,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 70 };
 const modal: React.CSSProperties = { background: 'var(--h-surface)', borderRadius: 16, maxWidth: 440, width: '100%', padding: 24, maxHeight: '88vh', overflowY: 'auto', boxShadow: '0 20px 60px -20px rgba(11,11,11,0.4)' };
-const primary: React.CSSProperties = { background: '#141414', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 24px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' };
+const primary: React.CSSProperties = { background: '#d6392f', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 24px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' };
 const ghost: React.CSSProperties = { background: 'transparent', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '12px 18px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' };
 const danger: React.CSSProperties = { background: '#c0392b', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 18px', fontFamily: "'Inter', system-ui, sans-serif", fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' };

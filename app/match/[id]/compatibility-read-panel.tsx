@@ -39,7 +39,7 @@ export default function CompatibilityReadPanel({ candidateId, firstName }: { can
 
   if (!read) {
     return (
-      <div style={{ display: 'grid', gap: '0.55rem', padding: '0.8rem', border: '1px solid rgba(20,20,20,0.24)', borderRadius: 12, background: 'rgba(20,20,20,0.05)' }}>
+      <div style={{ display: 'grid', gap: '0.55rem', padding: '0.8rem', border: '1px solid rgba(38,22,28,0.24)', borderRadius: 12, background: 'rgba(240,82,75,0.05)' }}>
         <span style={kicker}>AI + HEXACO · yours to keep</span>
         <strong style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.96rem' }}>your private compatibility read with {firstName}</strong>
         <p style={{ margin: 0, color: 'var(--h-text-dim)', fontSize: '0.76rem', lineHeight: 1.5 }}>Six broad personality signals, pair dynamics, and a first-date angle. Raw answers and exact scores stay private.</p>
@@ -52,7 +52,7 @@ export default function CompatibilityReadPanel({ candidateId, firstName }: { can
   }
 
   return (
-    <div style={{ display: 'grid', gap: '0.7rem', padding: '0.8rem', border: '1px solid rgba(20,20,20,0.24)', borderRadius: 12, background: 'rgba(20,20,20,0.05)' }}>
+    <div style={{ display: 'grid', gap: '0.7rem', padding: '0.8rem', border: '1px solid rgba(38,22,28,0.24)', borderRadius: 12, background: 'rgba(240,82,75,0.05)' }}>
       <span style={kicker}>{read.source === 'ai' ? 'AI-personalized compatibility read' : 'curated compatibility read'}</span>
       <strong style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '1rem' }}>{read.headline}</strong>
       <p style={copy}>{read.overview}</p>
@@ -73,8 +73,8 @@ export default function CompatibilityReadPanel({ candidateId, firstName }: { can
         <span style={{ ...kicker, marginTop: '0.25rem' }}>worth asking about</span>
         {read.watchouts.map((item) => <p key={item} style={copy}>↗ {item}</p>)}
       </div>
-      <div style={{ padding: '0.65rem', borderRadius: 10, background: 'rgba(20,20,20,0.08)' }}>
-        <span style={{ ...kicker, color: '#d0402a' }}>first-date angle</span>
+      <div style={{ padding: '0.65rem', borderRadius: 10, background: 'rgba(240,82,75,0.08)' }}>
+        <span style={{ ...kicker, color: '#c4302a' }}>first-date angle</span>
         <p style={{ ...copy, marginTop: '0.3rem' }}>{read.firstDateIdea}</p>
       </div>
       <small style={{ color: 'var(--h-text-faint)', fontSize: '0.62rem', lineHeight: 1.45 }}>{read.disclosure}</small>
@@ -83,12 +83,12 @@ export default function CompatibilityReadPanel({ candidateId, firstName }: { can
 }
 
 const kicker: React.CSSProperties = {
-  color: '#141414', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.48rem',
+  color: '#26161c', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.48rem',
   fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
 };
 const copy: React.CSSProperties = { margin: 0, color: 'var(--h-text-dim)', fontSize: '0.74rem', lineHeight: 1.48 };
 const button: React.CSSProperties = {
-  minHeight: 44, border: 0, borderRadius: 10, background: '#141414', color: '#fff',
+  minHeight: 44, border: 0, borderRadius: 10, background: '#d6392f', color: '#fff',
   fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.54rem', fontWeight: 700,
   letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer',
 };

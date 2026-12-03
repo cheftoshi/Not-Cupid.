@@ -22,6 +22,6 @@ export default function HowItWorks() {
       <p style={{lineHeight:1.6}}>Your crews and group chats are free. An additional pack of up to five suggested people is a one-time $0.99, or included with Pro. Connecting remains your choice.</p>
       <Link href="/pro" style={{color:'var(--h-accent)'}}>See optional Pro benefits →</Link>
     </section>
-    <Link href="/friends" style={{display:'inline-block',padding:'14px 22px',borderRadius:10,background:'#141414',color:'#fff',textDecoration:'none',fontWeight:600}}>Explore Friendship →</Link>
+    <Link href="/friends" style={{display:'inline-block',padding:'14px 22px',borderRadius:10,background:'#d6392f',color:'#fff',textDecoration:'none',fontWeight:600}}>Explore Friendship →</Link>
   </main>;
 }
