@@ -18,7 +18,7 @@ export default function LegalPage({ title, subtitle, updated, children }: {
       <main style={{ boxSizing: 'border-box', flex: 1, minWidth: 0, maxWidth: 760, margin: '0 auto', padding: '2.5rem calc(1.25rem + env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) calc(1.25rem + env(safe-area-inset-left, 0px))', width: '100%' }}>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(2.2rem, 7vw, 3.2rem)', lineHeight: 1, margin: 0 }}>{title}</h1>
         {subtitle && <p style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', color: 'var(--h-text-dim)', margin: '0.5rem 0 0', fontSize: '1.05rem' }}>{subtitle}</p>}
-        {updated && <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)', margin: '0.9rem 0 0' }}>last updated · {updated}</p>}
+        {updated && <p style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', color: 'var(--h-text-faint)', margin: '0.9rem 0 0' }}>Last updated {updated}</p>}
         <div className="legalBody" style={{ marginTop: '2rem', fontFamily: 'DM Sans, sans-serif', fontSize: '0.98rem', lineHeight: 1.65, color: 'var(--h-text)' }}>
           {children}
         </div>

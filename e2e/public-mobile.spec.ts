@@ -156,7 +156,7 @@ test.describe('quiz profile recovery without real accounts or writes', () => {
         await expect(loadError).toHaveCount(0);
         await expect(page.getByRole('status').filter({ hasText: 'Loading your quiz' })).toHaveCount(0);
         if (mode === 'line=love') {
-          await expect(page.getByRole('heading', { name: /what you’re looking for/ })).toBeVisible();
+          await expect(page.getByRole('heading', { name: /what you’re looking for/i })).toBeVisible();
         } else {
           await expect(page.getByText('1/12', { exact: true })).toBeVisible();
         }
@@ -372,11 +372,11 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
   await page.locator('[data-core-answer]').first().click();
   await expect(page.getByText('2/12', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Back',exact:true}).click();
-  for (let i=0;i<12;i++) await page.getByRole('button', {name:'skip this one',exact:true}).click();
+  for (let i=0;i<12;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
   await page.getByRole('button', {name:'Start',exact:true}).click();
-  for (let i=0;i<6;i++) await page.getByRole('button', {name:'skip this one',exact:true}).click();
+  for (let i=0;i<6;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
   await page.getByRole('button', {name:'Let’s go',exact:true}).click();
-  for (let i=0;i<8;i++) await page.getByRole('button', {name:'no preference',exact:true}).click();
+  for (let i=0;i<8;i++) await page.getByRole('button', {name:'No preference',exact:true}).click();
   await expect(page.getByRole('button', {name:'Save story image'})).toBeVisible();
   expect(submitted).toMatchObject({archetype:'The Honest Eccentric',score_honesty:4,score_emotionality:4,score_extraversion:4,score_agreeableness:4,score_conscientiousness:4,score_openness:4});
   const downloadPromise = page.waitForEvent('download');

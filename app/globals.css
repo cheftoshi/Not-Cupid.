@@ -218,7 +218,7 @@ html[data-theme="dark"] body { background: #160e11; color: var(--h-text); }
 .friendDark{
   --h-bg:linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
   --h-surface:#ffffff; --h-surface-2:#fff1eb; --h-surface-3:#fff1eb;
-  --h-text:#16110d; --h-text-dim:#6f5f63; --h-text-faint:#9c8c90;
+  --h-text:#16110d; --h-text-dim:#6f5f63; --h-text-faint:#78686c;
   --h-border:rgba(38,22,28,0.13); --h-accent:#d6392f; --h-accent-2:#26161c; --h-human:#d6392f;
 }
 
@@ -246,7 +246,7 @@ html[data-theme="dark"] body { background: #160e11; color: var(--h-text); }
  --accent:var(--blue);--accent-dim:var(--blue-mid);--accent-mid:rgba(240,82,75,.35);--gold:#d6392f;--gold-dim:var(--orange-mid);--bg-dark:#26161c;
  --border:#f1e3dd;--border-md:#e6d3cb;
  --h-bg:#fffaf7;--h-surface:#fff;--h-surface-2:#fff1eb;--h-surface-3:#ffece4;
- --h-text:#26161c;--h-text-dim:#6f5f63;--h-text-faint:#86767a;--h-border:#f1e3dd;
+ --h-text:#26161c;--h-text-dim:#6f5f63;--h-text-faint:#78686c;--h-border:#f1e3dd;
  --h-accent:#d6392f;--h-accent-2:#c4302a;--h-human:#d6392f;--h-glass:rgba(255,250,247,.96);
  --shadow-sm:0 1px 2px rgba(38,22,28,.04);--shadow-md:0 4px 16px -8px rgba(38,22,28,.12);--shadow-lg:0 16px 40px -16px rgba(38,22,28,.18);
  --r-sm:10px;--r-md:14px;--r-lg:20px;--brand-radius:16px;
@@ -258,7 +258,7 @@ html[data-theme="dark"] body { background: #160e11; color: var(--h-text); }
  --c-music:#e5e5e5;--c-food:#ff8a7f;--c-hobby:#b794ff;--c-sport:#4fce93;--c-vibe:#ff7ab3;
 }
 html[data-theme="dark"] body{background:var(--h-bg)}
-.friendDark{--h-bg:#fffaf7;--h-surface:#fff;--h-surface-2:#fff1eb;--h-surface-3:#ffece4;--h-text:#26161c;--h-text-dim:#6f5f63;--h-text-faint:#86767a;--h-border:#f1e3dd;--h-accent:#d6392f;--h-accent-2:#c4302a}
+.friendDark{--h-bg:#fffaf7;--h-surface:#fff;--h-surface-2:#fff1eb;--h-surface-3:#ffece4;--h-text:#26161c;--h-text-dim:#6f5f63;--h-text-faint:#78686c;--h-border:#f1e3dd;--h-accent:#d6392f;--h-accent-2:#c4302a}
 body{font-family:var(--font-ui);font-weight:400}
 button,input,textarea,select{font-family:var(--font-ui)}
 h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em}
