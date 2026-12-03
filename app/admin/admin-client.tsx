@@ -218,6 +218,102 @@ function ConnectionIntelligenceAdmin() {
   )
 }
 
+type AppFeedbackItem = {
+  id: string
+  kind: 'product-feedback' | 'safety-report' | 'security-test'
+  body: string | null
+  created_at: string
+  replied_at: string | null
+  reply_body: string | null
+  user: { name: string | null; email: string } | null
+  authorUnavailable: boolean
+}
+
+type AppFeedbackState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; items: AppFeedbackItem[] }
+
+type AppFeedbackSectionProps = {
+  appFeedback: AppFeedbackState
+  loadFeedback: () => void
+  replyOpen: string | null
+  toggleReply: (id: string) => void
+  replyText: string
+  setReplyText: (text: string) => void
+  replyBusy: boolean
+  sendFeedbackReply: (id: string) => void
+}
+
+export function AppFeedbackSection({
+  appFeedback, loadFeedback, replyOpen, toggleReply, replyText, setReplyText, replyBusy, sendFeedbackReply,
+}: AppFeedbackSectionProps) {
+  return (
+    <div className={s.card} id="app-feedback">
+      <div className={s.cardHead}><p className={s.cardTitle}>App feedback — <b>what users are telling you</b></p></div>
+
+      {appFeedback.status === 'loading' && <p role="status" className={s.note}>Loading app feedback…</p>}
+      {appFeedback.status === 'error' && (
+        <div>
+          <p role="alert" className={s.noteErr}>Couldn’t load app feedback.</p>
+          <button type="button" onClick={loadFeedback}>Retry loading app feedback</button>
+        </div>
+      )}
+      {appFeedback.status === 'ready' && appFeedback.items.length === 0 && <p className={s.note}>No feedback yet.</p>}
+
+      {appFeedback.status === 'ready' && appFeedback.items.length > 0 && [
+        { id: 'product', title: 'Product feedback', items: appFeedback.items.filter((f) => f.kind !== 'safety-report' && f.kind !== 'security-test') },
+        { id: 'labeled', title: 'Entries labeled as safety reports or security tests', items: appFeedback.items.filter((f) => f.kind === 'safety-report' || f.kind === 'security-test') },
+      ].map((group) => (
+        <section key={group.id} aria-labelledby={`app-feedback-${group.id}`}>
+          <h3 id={`app-feedback-${group.id}`}>{group.title} ({group.items.length})</h3>
+          {group.items.length === 0 && <p className={s.note}>No entries in this group.</p>}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          {group.items.map((f) => (
+            <div key={f.id} style={{ background: '#f8f5ff', border: '1px solid rgba(14,12,26,0.06)', borderRadius: 8, padding: '0.7rem 0.9rem' }}>
+              <div style={{ fontFamily: 'Georgia, serif', fontSize: '0.9rem', color: '#0e0c1a', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{f.kind === 'security-test' ? 'Security-test body hidden.' : f.body}</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
+                <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.08em', color: '#7a7590', textTransform: 'uppercase' }}>
+                  {f.user ? `${f.user.name || 'user'} · ${f.user.email}` : f.authorUnavailable ? 'author unavailable' : 'anonymous'} · {f.created_at?.split('T')[0]}
+                </div>
+                {f.replied_at ? (
+                  <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.08em', color: '#3a7a4f', textTransform: 'uppercase' }}>✓ replied {f.replied_at?.split('T')[0]}</span>
+                ) : f.user ? (
+                  <button onClick={() => toggleReply(f.id)} style={{ background: '#0e0c1a', color: '#fff', border: 'none', borderRadius: 6, padding: '0.3rem 0.7rem', fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
+                    {replyOpen === f.id ? 'cancel' : '↩ reply'}
+                  </button>
+                ) : (
+                  <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', color: '#c8c4dc', textTransform: 'uppercase' }}>no reply available</span>
+                )}
+              </div>
+
+              {f.replied_at && f.reply_body && (
+                <div style={{ marginTop: '0.5rem', paddingLeft: '0.7rem', borderLeft: '2px solid #2563ff', fontFamily: 'Georgia, serif', fontSize: '0.82rem', color: '#1b46c9', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{f.reply_body}</div>
+              )}
+
+              {replyOpen === f.id && (
+                <div style={{ marginTop: '0.6rem' }}>
+                  <textarea
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    rows={3}
+                    placeholder={`reply to ${f.user?.name || 'them'} — emails them directly`}
+                    style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(14,12,26,0.15)', padding: '0.55rem 0.7rem', fontFamily: 'system-ui, sans-serif', fontSize: '0.85rem', resize: 'vertical', outline: 'none' }}
+                  />
+                  <button onClick={() => sendFeedbackReply(f.id)} disabled={!replyText.trim() || replyBusy} style={{ marginTop: '0.4rem', background: '#2563ff', color: '#fff', border: 'none', borderRadius: 6, padding: '0.45rem 1rem', fontFamily: 'DM Mono, monospace', fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: replyText.trim() && !replyBusy ? 'pointer' : 'not-allowed', opacity: replyText.trim() && !replyBusy ? 1 : 0.5 }}>
+                    {replyBusy ? 'sending…' : 'send reply email →'}
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
 export default function AdminClient() {
   const [data, setData] = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -227,7 +323,7 @@ export default function AdminClient() {
   const [pools, setPools] = useState<any>(null)
   const [health, setHealth] = useState<any>(null)
   const [metroHealth, setMetroHealth] = useState<any>(null)
-  const [appFeedback, setAppFeedback] = useState<any>(null)
+  const [appFeedback, setAppFeedback] = useState<AppFeedbackState>({ status: 'loading' })
   const [reports, setReports] = useState<any>(null)
   const [experimentEmailDryRun, setExperimentEmailDryRun] = useState<any>(null)
   const [seedAccounts, setSeedAccounts] = useState<Array<{ name: string; email: string; loginUrl: string }> | null>(null)
@@ -236,16 +332,19 @@ export default function AdminClient() {
   const [replyBusy, setReplyBusy] = useState(false)
 
   async function loadFeedback() {
+    setAppFeedback({ status: 'loading' })
     try {
       const r = await fetch('/api/admin/feedback')
       if (!r.ok) {
-        const b = await parseResponse<any>(r).catch(() => ({}))
-        setAppFeedback({ __error: b?.error || `HTTP ${r.status}`, items: [] })
+        setAppFeedback({ status: 'error' })
         return
       }
-      setAppFeedback(await parseResponse<any>(r))
-    } catch (e: any) {
-      setAppFeedback({ __error: e?.message || 'network error', items: [] })
+      const result = await parseResponse<{ items: AppFeedbackItem[] }>(r)
+      setAppFeedback(Array.isArray(result?.items)
+        ? { status: 'ready', items: result.items }
+        : { status: 'error' })
+    } catch {
+      setAppFeedback({ status: 'error' })
     }
   }
 
@@ -1519,56 +1618,16 @@ export default function AdminClient() {
           </div>
 
           {/* ── APP FEEDBACK ── */}
-          <div className={s.card} id="app-feedback">
-            <div className={s.cardHead}><p className={s.cardTitle}>App feedback — <b>what users are telling you</b></p></div>
-
-            {!appFeedback && <p className={s.note}>loading…</p>}
-            {appFeedback?.__error && <p className={s.noteErr}>couldn’t load: {appFeedback.__error}</p>}
-            {appFeedback && !appFeedback.__error && appFeedback.items?.length === 0 && <p className={s.note}>no feedback yet</p>}
-
-            {appFeedback?.items?.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                {appFeedback.items.map((f: any) => (
-                  <div key={f.id} style={{ background: '#f8f5ff', border: '1px solid rgba(14,12,26,0.06)', borderRadius: 8, padding: '0.7rem 0.9rem' }}>
-                    <div style={{ fontFamily: 'Georgia, serif', fontSize: '0.9rem', color: '#0e0c1a', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{f.body}</div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
-                      <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.08em', color: '#7a7590', textTransform: 'uppercase' }}>
-                        {f.user ? `${f.user.name || 'user'} · ${f.user.email}` : 'anonymous'} · {f.created_at?.split('T')[0]}
-                      </div>
-                      {f.replied_at ? (
-                        <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.08em', color: '#3a7a4f', textTransform: 'uppercase' }}>✓ replied {f.replied_at?.split('T')[0]}</span>
-                      ) : f.user ? (
-                        <button onClick={() => { setReplyOpen(replyOpen === f.id ? null : f.id); setReplyText('') }} style={{ background: '#0e0c1a', color: '#fff', border: 'none', borderRadius: 6, padding: '0.3rem 0.7rem', fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}>
-                          {replyOpen === f.id ? 'cancel' : '↩ reply'}
-                        </button>
-                      ) : (
-                        <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', color: '#c8c4dc', textTransform: 'uppercase' }}>anonymous · no reply</span>
-                      )}
-                    </div>
-
-                    {f.replied_at && f.reply_body && (
-                      <div style={{ marginTop: '0.5rem', paddingLeft: '0.7rem', borderLeft: '2px solid #2563ff', fontFamily: 'Georgia, serif', fontSize: '0.82rem', color: '#1b46c9', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{f.reply_body}</div>
-                    )}
-
-                    {replyOpen === f.id && (
-                      <div style={{ marginTop: '0.6rem' }}>
-                        <textarea
-                          value={replyText}
-                          onChange={(e) => setReplyText(e.target.value)}
-                          rows={3}
-                          placeholder={`reply to ${f.user?.name || 'them'} — emails them directly`}
-                          style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(14,12,26,0.15)', padding: '0.55rem 0.7rem', fontFamily: 'system-ui, sans-serif', fontSize: '0.85rem', resize: 'vertical', outline: 'none' }}
-                        />
-                        <button onClick={() => sendFeedbackReply(f.id)} disabled={!replyText.trim() || replyBusy} style={{ marginTop: '0.4rem', background: '#2563ff', color: '#fff', border: 'none', borderRadius: 6, padding: '0.45rem 1rem', fontFamily: 'DM Mono, monospace', fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: replyText.trim() && !replyBusy ? 'pointer' : 'not-allowed', opacity: replyText.trim() && !replyBusy ? 1 : 0.5 }}>
-                          {replyBusy ? 'sending…' : 'send reply email →'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <AppFeedbackSection
+            appFeedback={appFeedback}
+            loadFeedback={loadFeedback}
+            replyOpen={replyOpen}
+            toggleReply={(id) => { setReplyOpen(replyOpen === id ? null : id); setReplyText('') }}
+            replyText={replyText}
+            setReplyText={setReplyText}
+            replyBusy={replyBusy}
+            sendFeedbackReply={sendFeedbackReply}
+          />
 
           {/* ── REPORTS / MODERATION ── */}
           <div className={s.card} id="reports">
