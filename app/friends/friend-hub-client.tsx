@@ -54,7 +54,6 @@ const CAT_EMOJI: Record<string, string> = {
 };
 const CLUB_CATS = ['running', 'books', 'fitness', 'sports', 'food', 'coffee', 'movies', 'music', 'arts', 'games', 'outdoors', 'other'];
 const LINK_KINDS = ['discord', 'whatsapp', 'groupme', 'telegram', 'slack', 'other'];
-const KIND_EMOJI: Record<string, string> = { discord: '🎮', whatsapp: '💬', groupme: '👥', telegram: '✈️', slack: '💼', other: '🔗' };
 const MAX_REWIPES = 3;
 const PACK_GAMES: { label: string; text: string }[] = [
   { label: 'two truths', text: "Game: two truths and a lie. I'll start: " },
@@ -1791,8 +1790,8 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
 
         {view === 'crew' && (
         <div>
-          <div className={s.sectionIntro}><h2>People</h2></div>
-          <details className={s.profileTools}><summary>Your Friend profile & preferences</summary>
+          <header className={s.compactIntro}><h2 className={h.viewTitle}>People</h2></header>
+          <details className={`${s.profileTools} ${s.compactProfile}`}><summary>Your Friend profile & preferences</summary>
           {/* Existing profile and reset controls remain explicit. */}
           {profileSet && me ? (
             <div className={s.card} style={{ padding: '0.85rem 1rem', marginBottom: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
@@ -1800,19 +1799,18 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 ? <img src={me.photo_url} alt="" style={{ width: 66, height: 66, borderRadius: 14, objectFit: 'cover', border: '1px solid var(--h-border)', flexShrink: 0 }} />
                 : <div style={{ width: 66, height: 66, borderRadius: 14, border: '1px solid var(--h-border)', background: 'var(--h-surface-3)', flexShrink: 0 }} />}
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: LINE_DEEP }}>Your friendship profile</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: LINE_DEEP }}>Friend card</div>
                 <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.75rem', lineHeight: 1.05 }}>{me.name}{me.archetype && <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: LINE_DEEP, marginLeft: '0.5rem' }}>{me.archetype}</span>}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.35rem' }}>
                   {[...me.hobbies, ...me.music, ...me.food].slice(0, 5).map((t) => <span key={t} className={s.chip}>{t}</span>)}
                 </div>
               </div>
-              <a href="/friends/profile" style={{ flexShrink: 0, alignSelf: 'flex-start', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, textDecoration: 'none' }}>edit →</a>
+              <a href="/friends/profile" style={{ flexShrink: 0, alignSelf: 'flex-start', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, textDecoration: 'none' }}>Edit profile</a>
             </div>
           ) : (
             <a href="/friends/profile" className={s.card} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.9rem 1rem', marginBottom: '1.2rem', textDecoration: 'none', color: 'var(--h-text)' }}>
-              <span style={{ fontSize: '1.6rem' }}>📸</span>
-              <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal' }}>Complete your friendship profile.</span>
-              <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: LINE_DEEP }}>set up →</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal' }}>Show people what you’re up for.</span>
+              <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: LINE_DEEP }}>Set up profile</span>
             </a>
           )}
 
@@ -1820,12 +1818,12 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             <div>
               <div className={s.sideHd}>Friendship preferences</div>
               <p style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.84rem', lineHeight: 1.45 }}>
-                Retake the friend quiz when your season changes, or use a limited rewipe when the current friend scene is not it.
+                Retake the quiz or reset your suggestions.
               </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <a href="/friends/quiz?retake=1" className={s.pulseBtn} style={{ textDecoration: 'none', color: 'var(--h-text)' }}>retake quiz</a>
-              <button onClick={resetFriendScene} disabled={busy || rewipesLeft <= 0} className={s.pulseBtnGhost} style={{ color: rewipesLeft <= 0 ? 'var(--h-text-faint)' : '#c0392b', opacity: busy || rewipesLeft <= 0 ? 0.6 : 1, cursor: busy || rewipesLeft <= 0 ? 'not-allowed' : 'pointer' }}>{busy ? 'refreshing…' : rewipesLeft <= 0 ? 'rewipes locked' : `restart scene · ${rewipesLeft} left`}</button>
+              <a href="/friends/quiz?retake=1" className={s.pulseBtn} style={{ textDecoration: 'none', color: 'var(--h-text)' }}>Retake quiz</a>
+              <button onClick={resetFriendScene} disabled={busy || rewipesLeft <= 0} className={s.pulseBtnGhost} style={{ color: rewipesLeft <= 0 ? 'var(--h-text-faint)' : '#c0392b', opacity: busy || rewipesLeft <= 0 ? 0.6 : 1, cursor: busy || rewipesLeft <= 0 ? 'not-allowed' : 'pointer' }}>{busy ? 'Resetting…' : rewipesLeft <= 0 ? 'No resets left' : `Reset suggestions · ${rewipesLeft} left`}</button>
             </div>
           </div>
 
@@ -1834,20 +1832,20 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
           {/* PAUSED / EMPTY / CHOOSE-PACK — your pack itself lives in the right rail */}
           {ghosted ? (
             <div className={s.card} style={{ padding: '1.25rem' }}>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ your matching is paused</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>Matching is paused</div>
               {hardLocked ? (
                 <>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.5, margin: '0 0 0.8rem' }}>
-                    this has happened a few times now, so we&apos;ve paused your account on both lines. if you think that&apos;s a mistake, email us and we&apos;ll take a look.
+                    Matching is paused on both lines. Contact support if you think this is a mistake.
                   </p>
                   <a href="mailto:match@notcupid.com" style={{ display: 'inline-block', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', background: INK, border: `1px solid var(--h-border)`, borderRadius: 10, padding: '0.55rem 1rem', boxShadow: '0 10px 24px -12px rgba(0,0,0,0.45)', textDecoration: 'none' }}>
-                    email match@notcupid.com →
+                    Contact support
                   </a>
                 </>
               ) : (
                 <>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.5, margin: '0 0 0.8rem' }}>
-                    a few of your matches went quiet, so we paused you on both lines to keep things fair. no harm done — your crew &amp; profile stay put. pick back up whenever you&apos;re ready.
+                    Matching paused on both lines after inactivity. Your profile and connections are unchanged.
                   </p>
                   <ReactivateButton accent={LINE} />
                 </>
@@ -1855,21 +1853,21 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             </div>
           ) : cooledUntil !== null ? (
             <div className={s.card} style={{ padding: '1.4rem 1.25rem', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>⏸ taking a little break</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.7rem', color: LINE_DEEP, marginBottom: '0.3rem' }}>New packs are paused</div>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.9rem', color: 'var(--h-text-dim)', lineHeight: 1.55, margin: 0 }}>
-                you got a few packs and didn&apos;t open up to anyone, so we&apos;ve paused new packs to keep things fresh for everyone.{cooledUntil ? ` you're back on ${new Date(cooledUntil).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.` : ''} your existing chats &amp; connections stay put — and turn on notifications so you don&apos;t miss the next pack.
+                New packs return {new Date(cooledUntil).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Your chats and connections are unchanged.
               </p>
             </div>
           ) : matches.length === 0 ? (
-            <div className={`${s.card} ${s.cardEmpty}`}>No people to show yet. Check back later or explore plans.</div>
+            <section className={s.compactEmpty} aria-labelledby="friend-people-empty"><h3 id="friend-people-empty">No people to show yet</h3><p>Check back later or see what’s happening nearby.</p><button type="button" className={s.compactPrimary} onClick={() => goView('scene')}>Explore plans</button></section>
           ) : (!chat.circleId && matches.some((m) => !m.connected && !m.iAccepted)) ? (
             <div className={s.card} style={{ padding: '1rem 1.2rem', marginBottom: '1.1rem' }}>
               <div style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', marginBottom: '0.6rem', color: 'var(--h-text-dim)', fontSize: '0.92rem' }}>
-                a <b style={{ color: 'var(--h-text)' }}>pack</b> is a batch of people to meet. <b>choose your pack</b> to open one group chat with everyone — then tap <b>connect</b> on anyone in <b>your pack</b> in the people panel for a private 1:1.
+                Meet your pack in a group chat. Connect from a profile to start a private chat.
               </div>
               <button onClick={choosePack} disabled={busy || !termsOk}
                 className={s.poppyBtn} style={{ width: '100%', opacity: termsOk ? 1 : 0.45, cursor: termsOk && !busy ? 'pointer' : 'not-allowed' }}>
-                {busy ? '…' : 'Open group chat →'}
+                {busy ? '…' : 'Open group chat'}
               </button>
             </div>
           ) : null}
@@ -1883,7 +1881,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                   <div className={s.card} style={{ padding: '0.9rem 1rem', marginBottom: '0.75rem', background: 'linear-gradient(135deg, color-mix(in srgb, var(--h-surface) 92%, #fff0e5), var(--h-surface))' }}>
                     <div className={s.sideHd}>Group chat</div>
                     <p style={{ margin: '0.25rem 0 0.75rem', fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', fontSize: '0.86rem', lineHeight: 1.45 }}>
-                      Pack Chat should make the first move easy. Pick a tiny game, vote on a plan, or drop a prompt so the group has somewhere to start.
+                      Pick a prompt to get the conversation going.
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                       {PACK_GAMES.map((x) => (
@@ -1895,19 +1893,19 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                     </div>
                   </div>
                   <button onClick={() => { const next = !chatOpen; setChatOpen(next); if (next) loadChat(true); setTimeout(() => chatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80); }}
-                    className={s.poppyBtn} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span>💬 Group chat{!chatOpen && Number(chat.unread || 0) > 0 ? ` · ${chat.unread} new` : ''}</span>
-                    <span style={{ fontSize: '0.8rem' }}>{chatOpen ? '▲ hide' : `▾ ${crewRoster.length}`}</span>
+                    aria-expanded={chatOpen} aria-controls={chatOpen ? "pack-chat-content" : undefined} className={s.poppyBtn} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span>Group chat{!chatOpen && Number(chat.unread || 0) > 0 ? ` · ${chat.unread} new` : ''}</span>
+                    <span style={{ fontSize: '0.8rem' }}>{chatOpen ? 'Hide' : `${crewRoster.length} people`}</span>
                   </button>
                   <div ref={chatRef} id="pack-chat" />
                   {chatOpen && (
-                    <div className={s.card} style={{ overflow: 'hidden', marginTop: '0.6rem', padding: 0 }}>
+                    <div id="pack-chat-content" className={s.card} style={{ overflow: 'hidden', marginTop: '0.6rem', padding: 0 }}>
                       {/* header + who's-here roster — names, not just avatars */}
                       <div style={{ background: LINE, color: '#fff', padding: '0.6rem 0.85rem 0.7rem', borderBottom: "1px solid var(--h-border)" }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontFamily: "'Inter', sans-serif", fontSize: '1.2rem' }}>
-                          💬 Group chat · {crewRoster.length}
-                          <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', background: chatLive ? '#3f7d57' : 'rgba(255,255,255,0.25)', color: '#fff', borderRadius: 999, padding: '0.18rem 0.55rem' }}>
-                            {chatLive ? '● live' : '○ forming'}
+                          Group chat · {crewRoster.length}
+                          <span style={{ marginLeft: 'auto', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', background: chatLive ? 'var(--h-accent-2)' : 'rgba(255,255,255,0.25)', color: '#fff', borderRadius: 999, padding: '0.18rem 0.55rem' }}>
+                            {chatLive ? 'Open' : 'Forming'}
                           </span>
                         </div>
                         <div style={{ display: 'flex', gap: '0.4rem', overflowX: 'auto', marginTop: '0.55rem', paddingBottom: '0.1rem' }} className={s.crewWho}>
@@ -1918,8 +1916,8 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                                 ? <img src={u.photo_url} alt="" style={{ width: 22, height: 22, borderRadius: '50%', objectFit: 'cover', border: `1px solid var(--h-border)` }} />
                                 : <span style={{ width: 22, height: 22, borderRadius: '50%', background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, display: 'inline-block' }} />}
                               <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', whiteSpace: 'nowrap', fontWeight: u.you ? 700 : 400 }}>{u.you ? 'you' : (u.name?.split(' ')[0] || '—')}</span>
-                              {!u.you && matches.find((x) => x.otherId === u.id)?.connected && <span title="your connection — message them" style={{ fontSize: '0.75rem', flexShrink: 0 }}>🧡</span>}
-                              <span style={{ width: 7, height: 7, borderRadius: '50%', background: u.here ? '#3f7d57' : '#c9a06a', flexShrink: 0 }} />
+                              {!u.you && matches.find((x) => x.otherId === u.id)?.connected && <span className={s.compactConnection}>Connected</span>}
+                              <span style={{ width: 7, height: 7, borderRadius: '50%', background: u.here ? 'var(--h-accent-2)' : 'var(--h-text-faint)', flexShrink: 0 }} />
                             </button>
                           ))}
                         </div>
@@ -1955,12 +1953,11 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                         </div>
                       </>) : (
                         <div style={{ padding: '2rem 1.5rem', textAlign: 'center' }}>
-                          <div style={{ fontSize: '2rem' }}>🚥</div>
-                          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', margin: '0.3rem 0 0.5rem' }}>Group chat opens when everyone joins</div>
+                            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.6rem', margin: '0.3rem 0 0.5rem' }}>Group chat opens when everyone joins</div>
                           <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: LINE_DEEP, fontSize: '0.92rem', margin: '0 auto', maxWidth: 420, lineHeight: 1.5 }}>
                             {matches.some((m) => m.iAccepted)
-                              ? <>you&apos;re in 🎒 — waiting on the others to say they&apos;re in too. the second they do, this becomes your group thread.</>
-                              : <>say <b>“I&apos;m in”</b> above to lock in your crew — then this opens up as your group thread.</>}
+                              ? <>You joined. We’re waiting for the rest of the group.</>
+                              : <>Choose <b>“I&apos;m in”</b> to join.</>}
                           </p>
                         </div>
                       )}
@@ -1975,111 +1972,64 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
 
         {view === 'pulse' && (
         <div>
-          <div className={s.sectionIntro}><h2>Clubs</h2></div>
-          <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', color: 'var(--h-text-dim)', margin: '-0.3rem 0 1.3rem', fontSize: '0.98rem' }}>
-            Find a recurring group or trusted community without digging through Reddit threads and dead invite links around {city ? city.split(',')[0].toLowerCase() : 'your city'}.
-          </p>
+          <header className={s.compactIntro}>
+            <h2 className={h.viewTitle}>Clubs</h2>
+            <p>Find a group that keeps getting together{city ? ` in ${city.split(',')[0]}` : ''}.</p>
+          </header>
 
-          <div className={s.pulseGrid}>
-            <section className={s.card} style={{ padding: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.8rem' }}>
+          <div className={s.compactClubs}>
+            <section className={s.compactPanel}>
+              <div className={s.compactHeader}>
                 <div>
-                  <div className={s.sideHd}>💬 community hubs</div>
-                  <h3 className={s.pulseH3}>Community links</h3>
+                  <h3 className={s.pulseH3}>Local clubs</h3>
                 </div>
-                <button onClick={() => setShowNewLink((v) => !v)} className={s.pulseBtnGhost} style={{ marginLeft: 'auto' }}>{showNewLink ? '✕ cancel' : '+ submit'}</button>
-              </div>
-              {showNewLink && (
-                <div style={{ border: '1px solid var(--h-border)', borderRadius: 14, padding: '0.75rem', marginBottom: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', background: 'var(--h-surface-2)' }}>
-                  <input value={newLink.title} onChange={(e) => setNewLink({ ...newLink, title: e.target.value })} maxLength={100} placeholder="what is it? (e.g. boston runners discord)" className={s.inputStyle} />
-                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <select value={newLink.kind} onChange={(e) => setNewLink({ ...newLink, kind: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}>{LINK_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</select>
-                    <select value={newLink.activityKey} onChange={(e) => setNewLink({ ...newLink, activityKey: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}>{FRIEND_ACTIVITIES.map((a) => <option key={a.key} value={a.key}>{a.emoji} {a.label}</option>)}</select>
-                    <select value={newLink.cadence} onChange={(e) => setNewLink({ ...newLink, cadence: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="weekly">weekly</option><option value="biweekly">every 2 weeks</option><option value="monthly">monthly</option><option value="occasional">occasional</option><option value="ongoing">always on</option></select>
-                  </div>
-                  <input value={newLink.url} onChange={(e) => setNewLink({ ...newLink, url: e.target.value })} maxLength={400} placeholder="paste the invite link" className={s.inputStyle} />
-                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <input value={newLink.area} onChange={(e) => setNewLink({ ...newLink, area: e.target.value })} maxLength={60} placeholder="area (optional)" className={s.inputStyle} style={{ flex: 1 }} />
-                    <input value={newLink.audience} onChange={(e) => setNewLink({ ...newLink, audience: e.target.value })} maxLength={100} placeholder="who is it for?" className={s.inputStyle} style={{ flex: 1 }} />
-                  </div>
-                  <textarea value={newLink.description} onChange={(e) => setNewLink({ ...newLink, description: e.target.value })} maxLength={240} placeholder="what actually happens in this community?" rows={2} className={s.inputStyle} style={{ resize: 'vertical', borderRadius: 12 }} />
-                  <button onClick={submitLink} disabled={clubBusy || !newLink.title.trim() || !newLink.url.trim()} className={s.poppyBtn} style={{ alignSelf: 'flex-start', opacity: newLink.title.trim() && newLink.url.trim() ? 1 : 0.5 }}>{clubBusy ? '…' : 'submit for review →'}</button>
-                  <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.76rem', color: 'var(--h-text-faint)' }}>reviewed before it goes live.</span>
-                </div>
-              )}
-              {comLinks.length === 0 ? (
-                <div className={s.sideEmpty} role="status">{!linksLoaded ? "Loading community links…" : loadErrors.communities ? "Community links could not be loaded. Use retry above." : "No community links yet. Submit an external group for review."}</div>
-              ) : (
-                <div style={{ display: 'grid', gap: '0.55rem' }}>
-                  {comLinks.map((l) => (
-                    <a key={l.id} className={s.communityLink} href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => trackCommunityOpen(l.id)} style={{ border: '1px solid var(--h-border)', borderRadius: 14, background: 'var(--h-surface-2)', padding: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', color: 'var(--h-text)' }}>
-                      <span style={{ fontSize: '1.35rem', flexShrink: 0 }}>{KIND_EMOJI[l.kind] || '🔗'}</span>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.18rem', lineHeight: 1 }}>{l.title}</div>
-                        {l.description && <div style={{ fontSize: '0.78rem', color: 'var(--h-text-dim)', marginTop: '0.1rem', lineHeight: 1.35 }}>{l.description}</div>}
-                        <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
-                      </div>
-                      <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, flexShrink: 0 }}>join →</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section className={s.card} style={{ padding: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.8rem' }}>
-                <div>
-                  <div className={s.sideHd}>🤝 clubs</div>
-                  <h3 className={s.pulseH3}>Clubs</h3>
-                </div>
-                <button onClick={() => setShowNewClub((v) => !v)} className={s.poppyBtn} style={{ marginLeft: 'auto', fontSize: '0.95rem', padding: '0.38rem 0.9rem' }}>{showNewClub ? '✕ cancel' : '+ start'}</button>
+                <button onClick={() => setShowNewClub((v) => !v)} aria-expanded={showNewClub} className={showNewClub ? s.compactSecondary : s.compactPrimary}>{showNewClub ? 'Cancel' : 'Start a club'}</button>
               </div>
               {showNewClub && (
-                <div style={{ border: '1px solid var(--h-border)', borderRadius: 14, padding: '0.75rem', marginBottom: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', background: 'var(--h-surface-2)' }}>
-                  <input value={newClub.name} onChange={(e) => setNewClub({ ...newClub, name: e.target.value })} maxLength={80} placeholder="club name (e.g. sunday run club)" className={s.inputStyle} style={{ borderColor: newClub.name.trim().length > 0 && newClub.name.trim().length < 3 ? '#d94f3d' : undefined }} />
+                <div className={s.compactFields}>
+                  <input aria-label="Club name" value={newClub.name} onChange={(e) => setNewClub({ ...newClub, name: e.target.value })} maxLength={80} placeholder="Club name" className={s.inputStyle} style={{ borderColor: newClub.name.trim().length > 0 && newClub.name.trim().length < 3 ? '#d94f3d' : undefined }} />
                   {newClub.name.trim().length > 0 && newClub.name.trim().length < 3 && (
-                    <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.75rem', color: '#c0392b', marginTop: '-0.3rem' }}>give it at least 3 characters — people search by name</span>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.75rem', color: '#c0392b', marginTop: '-0.3rem' }}>Enter at least 3 characters.</span>
                   )}
                   <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <select value={newClub.category} onChange={(e) => setNewClub({ ...newClub, category: e.target.value, activityKey: e.target.value })} className={s.inputStyle} style={{ flex: '0 0 auto' }}>{CLUB_CATS.map((c) => <option key={c} value={c}>{c}</option>)}</select>
-                    <input value={newClub.area} onChange={(e) => setNewClub({ ...newClub, area: e.target.value })} maxLength={60} placeholder="📍 area (optional)" className={s.inputStyle} style={{ flex: 1, minWidth: 120 }} />
+                    <select aria-label="Club interest" value={newClub.category} onChange={(e) => setNewClub({ ...newClub, category: e.target.value, activityKey: e.target.value })} className={s.inputStyle} style={{ flex: '0 0 auto' }}>{CLUB_CATS.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+                    <input aria-label="Club area (optional)" value={newClub.area} onChange={(e) => setNewClub({ ...newClub, area: e.target.value })} maxLength={60} placeholder="Area (optional)" className={s.inputStyle} style={{ flex: 1, minWidth: 120 }} />
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <select value={newClub.cadence} onChange={(e) => setNewClub({ ...newClub, cadence: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="weekly">weekly</option><option value="biweekly">every 2 weeks</option><option value="monthly">monthly</option><option value="occasional">occasional</option><option value="ongoing">forming now</option></select>
-                    <select value={newClub.joinMode} onChange={(e) => setNewClub({ ...newClub, joinMode: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="open">open — one-tap join</option><option value="request">request approval</option></select>
+                    <select aria-label="Club frequency" value={newClub.cadence} onChange={(e) => setNewClub({ ...newClub, cadence: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="weekly">weekly</option><option value="biweekly">every 2 weeks</option><option value="monthly">monthly</option><option value="occasional">occasional</option><option value="ongoing">forming now</option></select>
+                    <select aria-label="Club joining preference" value={newClub.joinMode} onChange={(e) => setNewClub({ ...newClub, joinMode: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="open">open — one-tap join</option><option value="request">request approval</option></select>
                     <input type="datetime-local" value={newClub.nextMeetAt} onChange={(e) => setNewClub({ ...newClub, nextMeetAt: e.target.value })} className={s.inputStyle} style={{ flex: 1 }} aria-label="next meetup" />
                   </div>
-                  <textarea value={newClub.description} onChange={(e) => setNewClub({ ...newClub, description: e.target.value })} maxLength={400} placeholder="what's it about? when do you meet?" rows={2} className={s.inputStyle} style={{ resize: 'vertical', borderRadius: 12 }} />
-                  <button onClick={createClub} disabled={clubBusy || newClub.name.trim().length < 3 || !termsOk} className={s.poppyBtn} style={{ alignSelf: 'flex-start', opacity: newClub.name.trim().length >= 3 && termsOk ? 1 : 0.5 }}>{clubBusy ? '…' : 'create the club →'}</button>
+                  <textarea aria-label="Club description" value={newClub.description} onChange={(e) => setNewClub({ ...newClub, description: e.target.value })} maxLength={400} placeholder="What do you do together?" rows={2} className={s.inputStyle} style={{ resize: 'vertical', borderRadius: 12 }} />
+                  <button onClick={createClub} disabled={clubBusy || newClub.name.trim().length < 3 || !termsOk} className={s.poppyBtn} style={{ alignSelf: 'flex-start', opacity: newClub.name.trim().length >= 3 && termsOk ? 1 : 0.5 }}>{clubBusy ? '…' : 'Create club'}</button>
                 </div>
               )}
               {clubs.length === 0 ? (
-                <div className={s.sideEmpty} role="status">{!clubsLoaded ? "Loading clubs…" : loadErrors.clubs ? "Clubs could not be loaded. Use retry above." : "No clubs in your city yet. Start one around something you enjoy."}</div>
+                <div className={s.sideEmpty} role="status">{!clubsLoaded ? "Loading clubs…" : loadErrors.clubs ? "Clubs could not be loaded. Use retry above." : "No clubs in your city yet."}</div>
               ) : (
                 <div style={{ display: 'grid', gap: '0.65rem' }}>
                   {clubs.map((c) => (
-                    <div key={c.id} className={s.clubCard}>
+                    <div key={c.id} className={s.compactClubCard}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                        <span style={{ fontSize: '1.45rem', flexShrink: 0 }}>{CAT_EMOJI[c.category] || '✨'}</span>
                         <div style={{ minWidth: 0, flex: 1 }}>
                           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.28rem', lineHeight: 1 }}>{c.name}</div>
-                          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.2rem' }}>{c.category} · {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}{c.area ? ` · 📍 ${c.area}` : ''}</div>
+                          <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--h-text-dim)', marginTop: '0.2rem' }}>{c.category} · {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}{c.area ? ` · ${c.area}` : ''}</div>
                         </div>
-                        <button onClick={async () => { if (await confirmDialog({ title: `report "${c.name}"?`, body: 'The team reviews every report. Clubs with repeat reports are hidden automatically.', confirmLabel: 'report it', danger: true })) { await clubAct(c.id, 'report'); await loadClubs(); toast('thanks — the team will take a look', 'success'); } }} title="report this club" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--h-text-faint)', fontSize: '0.85rem', flexShrink: 0 }}>⚑</button>
+                        <button onClick={async () => { if (await confirmDialog({ title: `report "${c.name}"?`, body: 'The team reviews every report. Clubs with repeat reports are hidden automatically.', confirmLabel: 'report it', danger: true })) { await clubAct(c.id, 'report'); await loadClubs(); toast('thanks — the team will take a look', 'success'); } }} aria-label={`Report ${c.name}`} className={s.compactTextButton}>Report</button>
                       </div>
                       {c.description && <p style={{ margin: '0.5rem 0 0', fontSize: '0.86rem', lineHeight: 1.45, color: 'var(--h-text-dim)' }}>{c.description}</p>}
                       <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.35rem' }}>{[c.cadence && c.cadence !== 'ongoing' ? c.cadence : 'forming now', c.nextMeetAt ? `next: ${friendlyWhen(c.nextMeetAt)}` : '', c.joinMode === 'open' ? 'open join' : 'organizer approval'].filter(Boolean).join(' · ')}</div>
                       <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.7rem', flexWrap: 'wrap' }}>
                         {c.myStatus === 'owner' ? (<>
-                          <button onClick={() => openClubManage(c)} className={s.pulseBtn}>requests{c.pendingCount ? ` (${c.pendingCount})` : ''}</button>
-                          <button onClick={() => openClubChat(c)} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>chat{c.unreadCount ? ` · ${c.unreadCount} new` : ''} →</button>
+                          <button onClick={() => openClubManage(c)} className={s.pulseBtn}>Requests{c.pendingCount ? ` (${c.pendingCount})` : ''}</button>
+                          <button onClick={() => openClubChat(c)} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>Club chat{c.unreadCount ? ` · ${c.unreadCount} new` : ''}</button>
                         </>) : c.myStatus === 'member' ? (<>
-                          <button onClick={() => openClubChat(c)} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>chat{c.unreadCount ? ` · ${c.unreadCount} new` : ''} →</button>
-                          <button onClick={async () => { await clubAct(c.id, 'leave'); await loadClubs(); }} className={s.pulseBtnGhost}>leave</button>
+                          <button onClick={() => openClubChat(c)} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem' }}>Club chat{c.unreadCount ? ` · ${c.unreadCount} new` : ''}</button>
+                          <button onClick={async () => { await clubAct(c.id, 'leave'); await loadClubs(); }} className={s.pulseBtnGhost}>Leave</button>
                         </>) : c.myStatus === 'pending' ? (
-                          <span className={s.pulseBtnGhost} style={{ opacity: 0.7 }}>requested</span>
+                          <span className={s.pulseBtnGhost} style={{ opacity: 0.7 }}>Requested</span>
                         ) : (
-                          <button onClick={async () => { await clubAct(c.id, 'join'); await loadClubs(); }} disabled={!termsOk} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem', opacity: termsOk ? 1 : 0.5 }}>{c.joinMode === 'open' ? 'join club' : 'request to join'}</button>
+                          <button onClick={async () => { await clubAct(c.id, 'join'); await loadClubs(); }} disabled={!termsOk} className={s.poppyBtn} style={{ fontSize: '0.9rem', padding: '0.35rem 0.85rem', opacity: termsOk ? 1 : 0.5 }}>{c.joinMode === 'open' ? 'Join club' : 'Request to join'}</button>
                         )}
                       </div>
                     </div>
@@ -2087,28 +2037,73 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 </div>
               )}
             </section>
+
+            <section className={s.compactPanel}>
+              <div className={s.compactHeader}>
+                <div>
+                  <h3 className={s.pulseH3}>Community links</h3>
+                </div>
+                <button onClick={() => setShowNewLink((v) => !v)} aria-expanded={showNewLink} className={s.compactSecondary}>{showNewLink ? 'Cancel' : 'Suggest a link'}</button>
+              </div>
+              {showNewLink && (
+                <div className={s.compactFields}>
+                  <input aria-label="Community name" value={newLink.title} onChange={(e) => setNewLink({ ...newLink, title: e.target.value })} maxLength={100} placeholder="Community name" className={s.inputStyle} />
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <select aria-label="Platform" value={newLink.kind} onChange={(e) => setNewLink({ ...newLink, kind: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}>{LINK_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</select>
+                    <select aria-label="Community interest" value={newLink.activityKey} onChange={(e) => setNewLink({ ...newLink, activityKey: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}>{FRIEND_ACTIVITIES.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}</select>
+                    <select aria-label="Community frequency" value={newLink.cadence} onChange={(e) => setNewLink({ ...newLink, cadence: e.target.value })} className={s.inputStyle} style={{ flex: 1 }}><option value="weekly">weekly</option><option value="biweekly">every 2 weeks</option><option value="monthly">monthly</option><option value="occasional">occasional</option><option value="ongoing">always on</option></select>
+                  </div>
+                  <input aria-label="Invite URL" value={newLink.url} onChange={(e) => setNewLink({ ...newLink, url: e.target.value })} maxLength={400} placeholder="Invite URL" className={s.inputStyle} />
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <input aria-label="Community area (optional)" value={newLink.area} onChange={(e) => setNewLink({ ...newLink, area: e.target.value })} maxLength={60} placeholder="area (optional)" className={s.inputStyle} style={{ flex: 1 }} />
+                    <input aria-label="Community audience" value={newLink.audience} onChange={(e) => setNewLink({ ...newLink, audience: e.target.value })} maxLength={100} placeholder="Who is it for?" className={s.inputStyle} style={{ flex: 1 }} />
+                  </div>
+                  <textarea aria-label="Community description" value={newLink.description} onChange={(e) => setNewLink({ ...newLink, description: e.target.value })} maxLength={240} placeholder="What happens in this community?" rows={2} className={s.inputStyle} style={{ resize: 'vertical', borderRadius: 12 }} />
+                  <button onClick={submitLink} disabled={clubBusy || !newLink.title.trim() || !newLink.url.trim()} className={s.poppyBtn} style={{ alignSelf: 'flex-start', opacity: newLink.title.trim() && newLink.url.trim() ? 1 : 0.5 }}>{clubBusy ? '…' : 'Submit for review'}</button>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.76rem', color: 'var(--h-text-faint)' }}>Links are reviewed before they appear.</span>
+                </div>
+              )}
+              {comLinks.length === 0 ? (
+                <div className={s.sideEmpty} role="status">{!linksLoaded ? "Loading community links…" : loadErrors.communities ? "Community links could not be loaded. Use retry above." : "No community links yet."}</div>
+              ) : (
+                <div style={{ display: 'grid', gap: '0.55rem' }}>
+                  {comLinks.map((l) => (
+                    <a key={l.id} className={s.communityLink} href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${l.title} (opens in a new tab)`} onClick={() => trackCommunityOpen(l.id)} style={{ border: '1px solid var(--h-border)', borderRadius: 14, background: 'var(--h-surface-2)', padding: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', color: 'var(--h-text)' }}>
+                      <span className={s.compactPlatform}>{capitalize(l.kind || 'External')}</span>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '1.18rem', lineHeight: 1 }}>{l.title}</div>
+                        {l.description && <div style={{ fontSize: '0.78rem', color: 'var(--h-text-dim)', marginTop: '0.1rem', lineHeight: 1.35 }}>{l.description}</div>}
+                        <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-faint)', marginTop: '0.2rem' }}>{[l.cadence !== 'ongoing' ? l.cadence : '', l.area, l.audience, l.last_verified_at ? 'checked recently' : ''].filter(Boolean).join(' · ')}</div>
+                      </div>
+                      <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP, flexShrink: 0 }}>Visit site <span aria-hidden="true">↗</span></span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </section>
+
           </div>
 
           {pulse && pulse.areas && pulse.areas.length > 0 && (
             <section className={s.card} style={{ padding: '1rem', marginTop: '1rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start', marginBottom: '0.9rem', flexWrap: 'wrap' }}>
                 <div>
-                  <div className={s.sideHd}>📍 where it&apos;s happening</div>
+                  <div className={s.sideHd}>Nearby</div>
                   <h3 className={s.pulseH3}>Plans by area</h3>
                 </div>
                 <span className={s.chip} style={{ background: 'var(--h-surface-2)' }}>{pulse.areas.length} areas active</span>
               </div>
               <div className={s.pulseAreasGrid}>
-                {[...pulse.areas].sort((a: any, b: any) => (b.members + (b.activities || 0)) - (a.members + (a.activities || 0))).slice(0, 9).map((z: any, i: number) => {
+                {[...pulse.areas].sort((a: any, b: any) => (b.members + (b.activities || 0)) - (a.members + (a.activities || 0))).slice(0, 9).map((z: any) => {
                   const zonePlans = acts.filter((a: any) => a.area === z.area && (a.kind || 'event') === 'event').slice(0, 2);
                   return (
                     <button key={z.area} onClick={() => { setAreaFilter(z.area); goView('scene'); }} title={`${z.members} around · ${z.activities || 0} happening — see it on the scene`} className={s.pulseAreaCard}>
                       <span className={s.pulseAreaTop}>
-                        <span className={s.pulseAreaName}>{i === 0 ? '🔥 ' : ''}{z.area}</span>
+                        <span className={s.pulseAreaName}>{z.area}</span>
                         <span className={s.pulseAreaCount}>{z.members ? `${z.members} people` : 'new'}{z.activities ? ` · ${z.activities} plans` : ''}</span>
                       </span>
                       <span className={s.pulseAreaHint}>{zonePlans.length > 0 ? zonePlans.map((p: any) => p.title).join(' · ') : 'No plans here yet. Create a plan.'}</span>
-                      <span className={s.pulseAreaCta}>open board →</span>
+                      <span className={s.pulseAreaCta}>See plans</span>
                     </button>
                   );
                 })}
