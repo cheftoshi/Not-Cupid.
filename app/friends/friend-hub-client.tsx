@@ -56,10 +56,10 @@ const CLUB_CATS = ['running', 'books', 'fitness', 'sports', 'food', 'coffee', 'm
 const LINK_KINDS = ['discord', 'whatsapp', 'groupme', 'telegram', 'slack', 'other'];
 const MAX_REWIPES = 3;
 const PACK_GAMES: { label: string; text: string }[] = [
-  { label: 'two truths', text: "Game: two truths and a lie. I'll start: " },
-  { label: 'plan vote', text: 'Plan vote: coffee walk, food, drinks, or something active?' },
-  { label: 'city recs', text: "City rec swap: drop one place you'd take someone new here." },
-  { label: 'weekend check', text: "Weekend check: who's around and what kind of plan feels easy?" },
+  { label: 'Two truths', text: "Game: two truths and a lie. I'll start: " },
+  { label: 'Plan vote', text: 'Plan vote: coffee walk, food, drinks, or something active?' },
+  { label: 'City recommendations', text: "City rec swap: drop one place you'd take someone new here." },
+  { label: 'Weekend check', text: "Weekend check: who's around and what kind of plan feels easy?" },
 ];
 const PACK_PROMPTS = [
   'What are you trying to do more of this month?',
@@ -1665,18 +1665,18 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
               <div className={s.chatHeaderText}>
                 <div className={s.chatTitle}>{m.name}</div>
                 <FriendReportButton reportedId={m.otherId} contextType="dm" contextId={m.otherId} onReported={() => setDmWith(null)} />
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>🔒 private message · just you two</div>
+                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>Private chat</div>
               </div>
               <button onClick={() => setDmWith(null)} aria-label="close private chat" className={s.chatClose}>✕</button>
             </header>
             <div className={s.chatMessages}>
               {dmMsgs.length === 0 && (
-                <div className={s.chatEmpty}>you&apos;re connected with {first} 🧡<br />say hi — this chat is just the two of you.</div>
+                <div className={s.chatEmpty}>Say hello to {first}. Only you two can see this chat.</div>
               )}
               {dmMsgs.map((msg: any) => (
                 <div key={msg.id} className={`${s.chatMessage} ${msg.isMe ? s.chatMessageMine : s.chatMessageTheirs}`}>
                   <div className={`${s.chatBubble} ${msg.failed ? s.chatBubbleFailed : msg.isMe ? s.chatBubbleMine : s.chatBubbleTheirs}`} style={{ opacity: msg.pending ? 0.6 : 1 }}>{msg.body}</div>
-                  {msg.pending && <span className={s.chatFailed}>sending…</span>}
+                  {msg.pending && <span className={s.chatFailed}>Sending…</span>}
                   {msg.failed && <button type="button" className={s.chatRetry} disabled={dmSending} onClick={() => void sendDm(msg)}>Not confirmed · retry</button>}
                 </div>
               ))}
@@ -1685,7 +1685,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             {dmError && <div className={s.chatError} role="alert">{dmError} <button type="button" className={s.chatRetry} onClick={() => void loadDm(m.otherId)}>Reload chat</button></div>}
             <form onSubmit={(event) => { event.preventDefault(); sendDm(); }} className={s.chatComposer}>
               <input value={dmText} onChange={(e) => { setDmText(e.target.value); drafts.current[`dm:${m.otherId}`] = e.target.value; }} onFocus={() => setTimeout(() => dmEndRef.current?.scrollIntoView({ block: 'end' }), 80)} placeholder={`message ${first}…`} className={s.chatInput} enterKeyHint="send" autoComplete="off" maxLength={2000} aria-label={`message ${first}`} />
-              <button type="submit" disabled={!dmText.trim() || dmSending} className={s.chatSend}>{dmSending ? 'sending…' : 'send'}</button>
+              <button type="submit" disabled={!dmText.trim() || dmSending} className={s.chatSend}>{dmSending ? 'Sending…' : 'Send'}</button>
             </form>
           </section>
         </div>, document.body
@@ -1696,20 +1696,19 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
         <div onClick={closeClubChat} className={s.chatOverlay}>
           <section onClick={(e) => e.stopPropagation()} className={s.chatSheet} role="dialog" aria-modal="true" aria-label={`${clubChat.name} club chat`}>
             <header className={s.chatHeader}>
-              <span style={{ fontSize: '1.4rem' }}>🤝</span>
               <div className={s.chatHeaderText}>
                 <div className={s.chatTitle}>{clubChat.name}</div>
-                <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: LINE_DEEP }}>club chat · members only</div>
+                <div className={s.chatContext}>Members only</div>
               </div>
               <button onClick={closeClubChat} aria-label="close club chat" className={s.chatClose}>✕</button>
             </header>
             <div className={s.chatMessages}>
-              {clubMsgs.length === 0 && <div className={s.chatEmpty}>say hi to the club 👋</div>}
+              {clubMsgs.length === 0 && <div className={s.chatEmpty}>Say hello to the club.</div>}
               {clubMsgs.map((msg: any) => (
                 <div key={msg.id} className={`${s.chatMessage} ${msg.isMe ? s.chatMessageMine : s.chatMessageTheirs}`}>
                   {!msg.isMe && <div style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: '0.04em', color: LINE_DEEP, margin: '0 0 0.1rem 0.5rem' }}>{(msg.name || 'someone').split(' ')[0]}</div>}
                   <div className={`${s.chatBubble} ${msg.failed ? s.chatBubbleFailed : msg.isMe ? s.chatBubbleMine : s.chatBubbleTheirs}`} style={{ opacity: msg.pending ? 0.6 : 1 }}>{msg.body}</div>
-                  {msg.pending && <span className={s.chatFailed}>sending…</span>}
+                  {msg.pending && <span className={s.chatFailed}>Sending…</span>}
                   {msg.failed && <button type="button" className={s.chatRetry} disabled={clubSending} onClick={() => void sendClubMsg(msg)}>Not confirmed · retry</button>}
                   {!msg.isMe && msg.senderId && <FriendReportButton reportedId={msg.senderId} contextType="club" contextId={clubChat.id} onReported={() => void loadClubChat(clubChat.id)} />}
                 </div>
@@ -1718,8 +1717,8 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
             </div>
             {clubError && <div className={s.chatError} role="alert">{clubError} <button type="button" className={s.chatRetry} onClick={() => void loadClubChat(clubChat.id)}>Reload chat</button></div>}
             <form onSubmit={(event) => { event.preventDefault(); sendClubMsg(); }} className={s.chatComposer}>
-              <input value={clubText} onChange={(e) => { setClubText(e.target.value); drafts.current[`club:${clubChat.id}`] = e.target.value; }} onFocus={() => setTimeout(() => clubEndRef.current?.scrollIntoView({ block: 'end' }), 80)} placeholder="message the club…" className={s.chatInput} enterKeyHint="send" autoComplete="off" maxLength={2000} aria-label={`message ${clubChat.name}`} />
-              <button type="submit" disabled={!clubText.trim() || clubSending} className={s.chatSend}>{clubSending ? '…' : 'send'}</button>
+              <input value={clubText} onChange={(e) => { setClubText(e.target.value); drafts.current[`club:${clubChat.id}`] = e.target.value; }} onFocus={() => setTimeout(() => clubEndRef.current?.scrollIntoView({ block: 'end' }), 80)} placeholder="Message the club…" className={s.chatInput} enterKeyHint="send" autoComplete="off" maxLength={2000} aria-label={`message ${clubChat.name}`} />
+              <button type="submit" disabled={!clubText.trim() || clubSending} className={s.chatSend}>{clubSending ? 'Sending…' : 'Send'}</button>
             </form>
           </section>
         </div>, document.body
@@ -1748,7 +1747,7 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                 ))}
               </div>
             )}
-            <button onClick={() => openClubChat(clubManage)} className={s.pulseBtnGhost} style={{ width: '100%', marginTop: '1rem', padding: '0.5rem' }}>💬 open the club chat →</button>
+            <button onClick={() => openClubChat(clubManage)} className={s.pulseBtnGhost} style={{ width: '100%', marginTop: '1rem', padding: '0.5rem' }}>Open club chat</button>
           </div>
         </div>
       )}
@@ -1974,17 +1973,17 @@ export default function FriendHubClient({ firstName, me, city, metro, homeCity, 
                             return (
                               <div key={mm.id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
                                 {sender?.photo_url ? <img src={sender.photo_url} alt="" style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, objectFit: 'cover' }} /> : <div style={{ width: 26, height: 26, borderRadius: '50%', border: `1px solid var(--h-border)`, background: 'var(--h-surface-3)' }} />}
-                                <div><span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
-                                  <div style={{ background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, borderRadius: 12, padding: '0.45rem 0.75rem', fontSize: '0.9rem', maxWidth: 520 }}>{mm.body}</div>
+                                <div style={{ minWidth: 0 }}><span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', color: 'var(--h-text-dim)' }}>{sender?.name?.split(' ')[0] || '—'}</span>
+                                  <div style={{ background: 'var(--h-surface-3)', border: `1px solid var(--h-border)`, borderRadius: 12, padding: '0.45rem 0.75rem', fontSize: '0.9rem', maxWidth: 520, overflowWrap: 'anywhere' }}>{mm.body}</div>
                                   {sender && !sender.isMe && <FriendReportButton reportedId={mm.sender_id} contextType="circle" contextId={chat.circleId} onReported={() => void loadChat(true)} />}
                                 </div>
                               </div>
                             );
                           })}
                         </div>
-                        <div style={{ display: 'flex', gap: '0.5rem', padding: '0.8rem 1.1rem', borderTop: `3px dashed rgba(36,29,18,0.25)` }}>
+                        <div style={{ display: 'flex', gap: '0.5rem', padding: '0.8rem 1.1rem', borderTop: '1px solid var(--h-border)' }}>
                           <input value={msg} onChange={(e) => setMsg(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && send()} placeholder="Message the group…" aria-label="Message the group" style={{ flex: 1, minWidth: 0, border: `1px solid var(--h-border)`, borderRadius: 999, padding: '0.55rem 1rem', fontSize: '16px' }} />
-                          <button onClick={send} disabled={crewSending || !msg.trim()} aria-label="Send to group" className={s.poppyBtn} style={{ minHeight: 44, fontSize: '1.1rem', padding: '0 1rem' }}>{crewSending ? '…' : '→'}</button>
+                          <button onClick={send} disabled={crewSending || !msg.trim()} aria-label="Send to group" className={s.chatSend}>{crewSending ? 'Sending…' : 'Send'}</button>
                         </div>
                       </>) : (
                         <div style={{ padding: '2rem 1.5rem', textAlign: 'center' }}>

@@ -389,3 +389,9 @@
 @media(max-width:780px) { .compactClubs { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:370px) { .compactPanel,.compactClubCard { padding:12px; } }
 .compactPrimary:disabled,.compactSecondary:disabled { cursor:not-allowed; opacity:.55; }
+
+.chatContext {
+  margin-top: 0.15rem;
+  color: var(--h-text-dim);
+  font: 400 0.875rem/1.4 var(--font-ui);
+}

@@ -70,6 +70,57 @@ test.describe('Friend workspace presentation and retained actions',()=>{
     }
   });
  }
+ test('Friend quiz stays legible and saves only on explicit submit at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  let submitted: unknown;
+  await page.route('**/api/friend/quiz', route => {
+   expect(route.request().method()).toBe('POST');
+   submitted = route.request().postDataJSON();
+   return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/friends/quiz?retake=1');
+  await page.getByRole('button', { name: 'Start quiz' }).click();
+  await page.getByRole('button', { name: 'A small crew' }).click();
+  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
+  const activity = page.getByRole('button', { name: 'Coffee & deep talks' });
+  await activity.click();
+  await expect(activity).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Next' }).click();
+  for (const option of ['Weekly', 'Small (3–5)', 'New to Boston']) {
+   await page.getByRole('button', { name: option, exact: true }).click();
+  }
+  const consent = page.getByText('Optional. This helps LGBTQ+ people and events find you.');
+  await expect(consent).toBeVisible();
+  expect(await consent.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('spinbutton', { name: 'Minimum age' }).fill('25');
+  await expect(page.getByRole('spinbutton', { name: 'Maximum age' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  expect(submitted).toBeUndefined();
+  await page.getByRole('button', { name: 'Find my crew' }).click();
+  await expect(page).toHaveURL(/\/friends$/);
+  expect(submitted).toEqual({
+   friend_vibes: { intent: 'a small crew', activities: ['coffee & deep talks'], cadence: 'weekly', group_size: 'small (3–5)', life_stage: 'new to boston' },
+   friend_seeking: [], is_lgbtq: null, friend_age_min: '25', friend_age_max: null,
+  });
+ });
+ test('Crew chat wraps a long message and keeps send and report controls at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  const member = '00000000-0000-4000-8000-000000000783';
+  const longText = 'long'.repeat(80);
+  await page.route('**/api/friend/messages*', route => {
+   expect(route.request().method()).toBe('GET');
+   return route.fulfill({ json: { circleId: 'test-crew', chatLive: true, members: [{ id: member, name: 'QA Host' }], messages: [{ id: 'test-message', body: longText, sender_id: member }] } });
+  });
+  await page.goto('/friends?view=crew');
+  await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+  await expect(page.getByText(longText)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send to group' })).toBeDisabled();
+  await expect(page.locator('#pack-chat-content').getByRole('button', { name: /report/i })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Message the group' }).fill('Test draft');
+  await expect(page.getByRole('button', { name: 'Send to group' })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+ });
  test('clubs remain distinct from external communities and club chat retains its draft',async({page})=>{
   await page.route(`**/api/friend/clubs/${clubId}/messages`,r=>r.fulfill({json:{messages:[]}}));
   await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
@@ -79,6 +130,8 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   await expect(page.getByRole('link',{name:/QA External Community/})).toHaveAttribute('target','_blank');
   await page.getByRole('button',{name:'Club chat',exact:true}).click();await expect(page).toHaveURL(new RegExp(`club=${clubId}`));
   const dialog=page.getByRole('dialog',{name:'QA Walking Club club chat'});
+  await expect(dialog.getByText('Members only')).toBeVisible();
+  await expect(dialog.getByRole('button',{name:'Send',exact:true})).toBeDisabled();
   await dialog.getByRole('textbox',{name:'message QA Walking Club'}).fill('Keep this club draft');
   await dialog.getByRole('button',{name:'close club chat'}).click();
   await page.getByRole('button',{name:'Club chat',exact:true}).click();
