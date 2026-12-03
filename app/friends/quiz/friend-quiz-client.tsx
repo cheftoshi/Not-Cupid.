@@ -4,21 +4,22 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FRIEND_QUESTIONS } from '@/lib/friend-quiz';
 import styles from '../../quiz/quiz.module.css';
+import friendStyles from './friend-quiz.module.css';
 
 // Friend quiz, re-skinned to match the Love-line quiz aesthetic (same layout,
 // type + chrome from quiz.module.css) with the friend palette: we flip the
 // quiz's accent CSS vars to orange on the wrapper so it reads as a sibling.
 const ORANGE_VARS: any = {
-  '--accent': '#8a6500',
-  '--accent-dim': 'rgba(244,197,66,0.12)',
-  '--accent-mid': 'rgba(244,197,66,0.4)',
-  '--gold': '#765600',
+  '--accent': '#d6392f',
+  '--accent-dim': 'rgba(38,22,28,0.12)',
+  '--accent-mid': 'rgba(38,22,28,0.4)',
+  '--gold': '#d6392f',
   '--gold-dim': 'rgba(210,83,15,0.14)',
   '--ink-muted': 'var(--h-text-dim)',
   '--ink-faint': 'var(--h-text-faint)',
   '--bg-card': 'var(--h-surface)',
   '--bg-subtle': 'var(--h-surface-3)',
-  '--bg-dark': '#064c48',
+  '--bg-dark': '#26161c',
   '--border': 'var(--h-border)',
   '--border-md': 'var(--h-border)',
   '--border-dark': 'var(--h-border)',
@@ -26,12 +27,24 @@ const ORANGE_VARS: any = {
 };
 
 const GENDERS = [
-  { v: 'm', label: 'men' },
-  { v: 'f', label: 'women' },
+  { v: 'm', label: 'Men' },
+  { v: 'f', label: 'Women' },
   { v: 'lgbtq', label: 'LGBTQ+' },
-  { v: 'nb', label: 'non-binary' },
-  { v: 'all', label: 'all of them' },
+  { v: 'nb', label: 'Non-binary' },
+  { v: 'all', label: 'Everyone' },
 ];
+
+const QUESTION_COPY: Record<(typeof FRIEND_QUESTIONS)[number]['key'], string> = {
+  intent: 'What kind of friends are you looking for?',
+  activities: 'What would you like to do together? Pick a few.',
+  cadence: 'How often would you like to hang out?',
+  group_size: 'What size group feels right?',
+  life_stage: 'Where are you in life right now?',
+};
+
+function optionLabel(option: string) {
+  return option.charAt(0).toUpperCase() + option.slice(1).replace('boston', 'Boston');
+}
 
 export default function FriendQuizClient({ destination, resumeLogin }: { destination: string; resumeLogin?: string }) {
   const router = useRouter();
@@ -51,7 +64,7 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
   const onAge = step === FRIEND_QUESTIONS.length + 1;
   const q = FRIEND_QUESTIONS[step];
   const stepNum = step + 1;
-  const dim = onGender ? 'who you vibe with' : onAge ? 'age range' : 'how you hang';
+  const dim = onGender ? 'Friend preferences' : onAge ? 'Age range' : 'How you hang';
 
   function pickSingle(key: string, opt: string) {
     setAnswers((a) => ({ ...a, [key]: opt }));
@@ -94,32 +107,23 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
     } catch (e: any) { setErr(e.message); setBusy(false); }
   }
 
-  const inputStyle: React.CSSProperties = {
-    flex: 1, padding: '0.85rem 1rem', borderRadius: '0.3rem',
-    border: '1.5px solid var(--h-border)', fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.95rem', background: 'var(--h-surface)', color: 'var(--h-text)',
-  };
-
   // ── chapter-style intro card (mirrors the love quiz) ──
   if (!started) {
     return (
       <div className={styles.screen} style={ORANGE_VARS}>
         <div className={styles.introWrap}>
           <div className={styles.introHero}>
-            <div className={styles.stickerRow}>
-              <span className={styles.sticker}>✦ friend line</span>
-              <span className={styles.stickerGold}>find your people</span>
-            </div>
+            <p className={friendStyles.label}>Friend Line</p>
             <h1 className={styles.introH1}>
-              let&apos;s find <em>your people.</em>
+              Find your people
             </h1>
             <p className={styles.introLede}>
-              we already know your personality — this part is about how you actually like to hang.<br />
-              <span className={styles.introLedeSub}>{total} quick ones. then we go.</span>
+              Tell us what you like to do and who you’d like to meet.<br />
+              <span className={styles.introLedeSub}>{total} quick questions.</span>
             </p>
           </div>
           <button className="btn-primary" onClick={() => setStarted(true)} style={{ width: '100%', justifyContent: 'center' }}>
-            start →
+            Start quiz
           </button>
         </div>
       </div>
@@ -130,7 +134,7 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
     <div className={styles.screen} style={ORANGE_VARS}>
       <div className={styles.quizWrap}>
         <div className={styles.quizTop}>
-          <div className={styles.quizLogo} style={{ color: '#765600' }}>Friend<span style={{ color: '#8a6500' }}>Line</span></div>
+          <div className={friendStyles.label}>Friend Line</div>
           <div className={styles.qMeta}>
             <span className={styles.qDim}>{dim}</span>
             <span className={styles.qCount}>{stepNum}/{total}</span>
@@ -144,23 +148,24 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
         {/* ── regular friend question ── */}
         {!onGender && !onAge && q && (
           <>
-            <p className={styles.qText}>{q.q}</p>
+            <h1 className={styles.qText}>{QUESTION_COPY[q.key]}</h1>
             {q.multi ? (
               <>
                 <div className={styles.qOptions}>
                   {q.opts.map((opt, i) => (
                     <button key={opt} type="button"
                       className={`${styles.qOpt} ${(answers.activities || []).includes(opt) ? styles.qOptSelected : ''}`}
-                      onClick={() => toggleActivity(opt)}>
-                      <span className={styles.qKey}>{String.fromCharCode(65 + i)}</span>
-                      <span className={styles.qOptText}>{opt}</span>
+                      aria-pressed={(answers.activities || []).includes(opt)} onClick={() => toggleActivity(opt)}>
+
+                      <span className={styles.qKey} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                      <span className={styles.qOptText}>{optionLabel(opt)}</span>
                     </button>
                   ))}
                 </div>
                 <div className={styles.qNav}>
-                  <button className={styles.qSkip} onClick={() => step > 0 && setStep((s) => s - 1)}>{step > 0 ? '← back' : ''}</button>
+                  <button className={styles.qSkip} onClick={() => step > 0 && setStep((s) => s - 1)}>Back</button>
                   <button className="btn-primary" disabled={(answers.activities || []).length === 0}
-                    onClick={() => setStep((s) => s + 1)}>next →</button>
+                    onClick={() => setStep((s) => s + 1)}>Next</button>
                 </div>
               </>
             ) : (
@@ -169,15 +174,15 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
                   {q.opts.map((opt, i) => (
                     <button key={opt} type="button"
                       className={`${styles.qOpt} ${answers[q.key] === opt ? styles.qOptSelected : ''}`}
-                      onClick={() => pickSingle(q.key, opt)}>
-                      <span className={styles.qKey}>{String.fromCharCode(65 + i)}</span>
-                      <span className={styles.qOptText}>{opt}</span>
+                      aria-pressed={answers[q.key] === opt} onClick={() => pickSingle(q.key, opt)}>
+                      <span className={styles.qKey} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                      <span className={styles.qOptText}>{optionLabel(opt)}</span>
                     </button>
                   ))}
                 </div>
                 {step > 0 && (
                   <div className={styles.qNav}>
-                    <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>← back</button>
+                    <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>Back</button>
                   </div>
                 )}
               </>
@@ -188,38 +193,38 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
         {/* ── who you're open to + LGBTQ self-ID ── */}
         {onGender && (
           <>
-            <p className={styles.qText}>who are you open to befriending?</p>
+            <h1 className={styles.qText}>Who would you like to meet?</h1>
             <div className={styles.qOptions}>
               {GENDERS.map((g, i) => (
                 <button key={g.v} type="button"
                   className={`${styles.qOpt} ${seeking.includes(g.v) ? styles.qOptSelected : ''}`}
-                  onClick={() => toggleGender(g.v)}>
-                  <span className={styles.qKey}>{String.fromCharCode(65 + i)}</span>
+                  aria-pressed={seeking.includes(g.v)} onClick={() => toggleGender(g.v)}>
+                  <span className={styles.qKey} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                   <span className={styles.qOptText}>{g.label}</span>
                 </button>
               ))}
             </div>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
-              pick any. leave all unchecked = open to everyone.
+            <p className={friendStyles.hint}>
+              Choose any, or leave blank if you’re open to everyone.
             </p>
 
-            <p className={styles.qText} style={{ fontSize: '1.1rem' }}>do you identify as LGBTQ+?</p>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 0.85rem' }}>
-              optional — so LGBTQ+ folks &amp; events can find you.
+            <h2 className={friendStyles.subquestion}>Do you identify as LGBTQ+?</h2>
+            <p className={friendStyles.hint}>
+              Optional. This helps LGBTQ+ people and events find you.
             </p>
             <div className={styles.qOptions}>
-              {([[true, 'yes'], [false, 'no']] as const).map(([v, label], i) => (
+              {([[true, 'Yes'], [false, 'No']] as const).map(([v, label], i) => (
                 <button key={label} type="button"
                   className={`${styles.qOpt} ${isLgbtq === v ? styles.qOptSelected : ''}`}
-                  onClick={() => setIsLgbtq((cur) => (cur === v ? null : v))}>
-                  <span className={styles.qKey}>{String.fromCharCode(65 + i)}</span>
+                  aria-pressed={isLgbtq === v} onClick={() => setIsLgbtq((cur) => (cur === v ? null : v))}>
+                  <span className={styles.qKey} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                   <span className={styles.qOptText}>{label}</span>
                 </button>
               ))}
             </div>
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>← back</button>
-              <button className="btn-primary" onClick={() => setStep((s) => s + 1)}>next →</button>
+              <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>Back</button>
+              <button className="btn-primary" onClick={() => setStep((s) => s + 1)}>Next</button>
             </div>
           </>
         )}
@@ -227,23 +232,23 @@ export default function FriendQuizClient({ destination, resumeLogin }: { destina
         {/* ── age range ── */}
         {onAge && (
           <>
-            <p className={styles.qText}>what age range of friends are you after?</p>
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', margin: '0 0 0.75rem' }}>
-              <input type="number" inputMode="numeric" min={18} max={100} placeholder="18"
-                value={ageMin} onChange={(e) => setAgeMin(e.target.value)} style={inputStyle} />
-              <span style={{ fontFamily: "'DM Sans', monospace", color: 'var(--h-text-faint)' }}>to</span>
-              <input type="number" inputMode="numeric" min={18} max={100} placeholder="99"
-                value={ageMax} onChange={(e) => setAgeMax(e.target.value)} style={inputStyle} />
+            <h1 className={styles.qText}>What age range works for you?</h1>
+            <div className={friendStyles.ageRange}>
+              <input type="number" inputMode="numeric" min={18} max={100} placeholder="18" aria-label="Minimum age"
+                value={ageMin} onChange={(e) => setAgeMin(e.target.value)} className={friendStyles.ageInput} />
+              <span style={{ fontFamily: "'Inter', system-ui, sans-serif", color: 'var(--h-text-faint)' }}>to</span>
+              <input type="number" inputMode="numeric" min={18} max={100} placeholder="99" aria-label="Maximum age"
+                value={ageMax} onChange={(e) => setAgeMax(e.target.value)} className={friendStyles.ageInput} />
             </div>
-            <p style={{ fontFamily: "'DM Sans', monospace", fontSize: '0.62rem', letterSpacing: '0.04em', color: 'var(--h-text-faint)', margin: '0 0 1.5rem' }}>
-              leave blank for no limit. friends near your vibe, your age.
+            <p className={friendStyles.hint}>
+              Leave the limits blank if you don’t have a preference.
             </p>
             {signInNeeded && resumeLogin && <a className="btn-ghost" href={resumeLogin}>Sign in again</a>}
             {err && <p style={{ color: 'var(--h-accent-2)', fontSize: '0.82rem', marginBottom: '1rem' }}>{err}</p>}
             <div className={styles.qNav}>
-              <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>← back</button>
+              <button className={styles.qSkip} onClick={() => setStep((s) => s - 1)}>Back</button>
               <button className="btn-primary" disabled={busy} onClick={submit}>
-                {busy ? 'finding…' : 'find my crew →'}
+                {busy ? 'Saving…' : 'Find my crew'}
               </button>
             </div>
           </>

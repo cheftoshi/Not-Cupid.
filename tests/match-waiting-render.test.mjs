@@ -26,19 +26,19 @@ test('outgoing pending chat shows waiting without a composer or AI openers, even
   const html=render({chat_expires_at:'2099-01-01'});
   assert.ok(html.includes('Waiting for Test to connect'));
   assert.ok(!html.includes('aria-label="Message Test"'));
-  assert.ok(!html.includes('ask the AI match coach'));
+  assert.ok(!html.includes('Ask the AI match coach'));
   assert.ok(html.includes('Interests &amp; everyday favorites'));
   assert.ok(html.includes('Local test biography'));
 });
 test('incoming request retains Yes/Pass, while mutual chat has a composer',()=>{
   const incoming=render({user_1_accepted:false,user_2_accepted:true});
-  assert.ok(incoming.includes('yes, connect with Test'));assert.ok(!incoming.includes('aria-label="Message Test"'));
+  assert.ok(incoming.includes('Yes, connect with Test'));assert.ok(!incoming.includes('aria-label="Message Test"'));
   const mutual=render({user_2_accepted:true,status:'both_accepted'});
   assert.ok(mutual.includes('aria-label="Message Test"'));assert.ok(mutual.includes('Start with hello.'));
 });
 test('closed chat stays read-only and does not pretend to wait for acceptance',()=>{
   const html=render({ended_at:'2026-01-01',status:'ended'});
-  assert.ok(html.includes('this conversation has ended'));
+  assert.ok(html.includes('This conversation has ended'));
   assert.ok(!html.includes('aria-label="Message Test"'));
   assert.ok(!html.includes('Waiting for Test to connect'));
 });

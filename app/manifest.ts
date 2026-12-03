@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/hub',
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui', 'browser'],
-    background_color: '#f7f5ee',
-    theme_color: '#064c48',
+    background_color: '#fffaf7',
+    theme_color: '#fffaf7',
     orientation: 'portrait',
     categories: ['social', 'lifestyle'],
     icons: [

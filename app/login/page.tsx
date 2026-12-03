@@ -87,7 +87,7 @@ function LoginInner() {
 
       setError('Could not confirm sign-in. Please try again.');
     } catch (err) {
-      setError('something went wrong');
+      setError('Something went wrong. Try again.');
     } finally {
       pending.current = null;
       setLoading(false);
@@ -107,12 +107,12 @@ function LoginInner() {
         <Wordmark size={1.2} href="/" />
 
         <h1 className={styles.title}>
-          {experimentNext ? <>join the <span className={styles.titleAccent}>experiment.</span></> : <>welcome <span className={styles.titleAccent}>back.</span></>}
+          {experimentNext ? <>Join the <span className={styles.titleAccent}>experiment.</span></> : <>Welcome <span className={styles.titleAccent}>back.</span></>}
         </h1>
         <p className={styles.subtitle}>
           {step === 'email'
-            ? experimentNext ? "enter your email — we'll bring you straight back here →" : "enter your email — we'll send a code →"
-            : 'check your email for the code →'}
+            ? experimentNext ? 'Enter your email and we’ll bring you straight back here.' : 'Enter your email and we’ll send you a code.'
+            : 'Check your email for the code.'}
         </p>
 
         {step === 'email' ? (
@@ -132,7 +132,7 @@ function LoginInner() {
               />
               {suggestion && (
                 <div className={styles.suggestion}>
-                  did you mean{' '}
+                  Did you mean{' '}
                   <button type="button" onClick={applySuggestion} className={styles.suggestionButton}>
                     {suggestion}
                   </button>
@@ -142,7 +142,7 @@ function LoginInner() {
             </div>
             {error && <div role="alert" className={styles.error}>{error}</div>}
             <button type="submit" disabled={loading || !email} className={styles.button}>
-              {loading ? 'sending...' : 'send code →'}
+              {loading ? 'Sending…' : 'Send code'}
             </button>
             <button type="button" disabled={loading || !email.trim()} className={styles.linkButton} onClick={() => { setStep('code'); setError(''); }}>Already have a code? Enter it</button>
           </form>
@@ -166,7 +166,7 @@ function LoginInner() {
             </div>
             {error && <div role="alert" className={styles.error}>{error}</div>}
             <button type="submit" disabled={loading || code.length !== 6} className={styles.button}>
-              {loading ? 'verifying...' : 'verify →'}
+              {loading ? 'Checking…' : 'Sign in'}
             </button>
             <button
               type="button"
@@ -178,7 +178,7 @@ function LoginInner() {
               }}
               className={styles.linkButton}
             >
-              ← use a different email
+              Use a different email
             </button>
           </form>
         )}
@@ -188,7 +188,7 @@ function LoginInner() {
         </div>
 
         <Link href={quizPathForNewAccount(nextPath)} className={styles.signupLink}>
-          new here? take the quiz to sign up →
+          New here? Take the quiz to sign up
         </Link>
       </div>
     </div>

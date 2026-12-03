@@ -146,15 +146,15 @@ export default async function DashboardPage({
     <main className={styles.page}>
       <div className={styles.container}>
         <div className={styles.head}>
-          <div className={styles.eyebrow}>the love line</div>
+          <div className={styles.eyebrow}>Love Line</div>
           <h1 className={styles.title}>Dating</h1>
           <p className={styles.subtitle}>
             {connections.length > 0
-              ? `${activeCards.length} ${activeCards.length === 1 ? 'connection' : 'connections'} going · ${LOVE_INCLUDED_PICKS} picks included in each roster · you set the pace`
+              ? `${activeCards.length} ${activeCards.length === 1 ? 'connection' : 'connections'} going. You set the pace.`
               : 'Choose who you’d like to meet.'}
           </p>
           <details className={styles.lovePolicyDetails}>
-            <summary>how Love Line works</summary>
+            <summary>How Love Line works</summary>
             <div className={styles.lovePolicyBar} aria-label="Love Line matching limits">
               <span><strong>{LOVE_INCLUDED_PICKS}</strong> included picks</span>
               <span><strong>{LOVE_ROSTER_OPTIONS}</strong> curated options</span>
@@ -176,16 +176,16 @@ export default async function DashboardPage({
                   )}
                 </div>
                 <div className={styles.loveProfileCopy}>
-                  <span>your love profile</span>
-                  <strong>{user.name || 'you'}</strong>
+                  <span>Your Love profile</span>
+                  <strong>{user.name || 'You'}</strong>
                   {user.archetype && <em>{user.archetype}</em>}
                 </div>
               </div>
 
               <div className={styles.loveMiniStats}>
-                <div><strong>{activeCards.length}</strong><span>live</span></div>
-                <div><strong>{yourMoveCount}</strong><span>your move</span></div>
-                <div><strong>{LOVE_INCLUDED_PICKS}</strong><span>included picks</span></div>
+                <div><strong>{activeCards.length}</strong><span>Live</span></div>
+                <div><strong>{yourMoveCount}</strong><span>Your move</span></div>
+                <div><strong>{LOVE_INCLUDED_PICKS}</strong><span>Included picks</span></div>
               </div>
 
               <div className={styles.loveProfileMeta}>
@@ -205,33 +205,33 @@ export default async function DashboardPage({
               </div>
 
               <div className={styles.loveLinks}>
-                <a href="/profile">edit profile</a>
-                <a href="/profile/preview">preview</a>
-                <a href="/quiz?line=love">retake love setup</a>
-                <a href="/quiz?retake=1">restart core quiz</a>
+                <a href="/profile">Edit profile</a>
+                <a href="/profile/preview">Preview</a>
+                <a href="/quiz?line=love">Retake Love setup</a>
+                <a href="/quiz?retake=1">Restart the core quiz</a>
               </div>
             </section>
 
             {!readiness.complete && (
               <section className={styles.loveCompletionCard}>
-                <div className={styles.panelKicker}>{readiness.coreReady ? 'your profile is live' : 'matching setup'}</div>
+                <div className={styles.panelKicker}>{readiness.coreReady ? 'Your profile is live' : 'Matching setup'}</div>
                 <h2>Complete your profile</h2>
                 <p>Add a photo and a few interests to complete your profile.</p>
                 <div>
                   {readiness.missing.map((item) => <span key={item.key}>+ {item.label}</span>)}
                 </div>
-                <a href="/profile?mode=edit&from=love-completion">finish these details →</a>
+                <a href="/profile?mode=edit&from=love-completion">Finish these details</a>
               </section>
             )}
 
             {safeHistoryMatches.length > 0 && (
               <section className={styles.loveHistoryPanel}>
                 <div>
-                  <div className={styles.panelKicker}>past conversations</div>
+                  <div className={styles.panelKicker}>Past conversations</div>
                   <p>Read your past conversations.</p>
                 </div>
                 <details className={styles.historyDetails}>
-                  <summary>look at past conversations</summary>
+                  <summary>Look at past conversations</summary>
                   <div className={styles.historyMiniList}>
                     {safeHistoryMatches.map((m: any) => {
                       const otherId = m.user_1_id === user.id ? m.user_2_id : m.user_1_id;

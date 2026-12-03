@@ -9,7 +9,7 @@ const OFFLINE_URL = '/offline.html';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll([OFFLINE_URL, '/icons/icon-192.png', '/fonts/SpaceGrotesk.woff2', '/fonts/DMSans.woff2']))
+    caches.open(STATIC_CACHE).then((cache) => cache.addAll([OFFLINE_URL, '/icons/icon-192.png', '/fonts/InstrumentSerif.woff2', '/fonts/Inter.woff2']))
   );
 });
 

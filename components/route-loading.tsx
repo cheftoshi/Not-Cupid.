@@ -8,11 +8,11 @@ export default function RouteLoading({ label = 'loading your NotCupid space' }: 
         display: 'grid',
         placeItems: 'center',
         padding: 'calc(2rem + env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom))',
-        background: 'var(--h-bg, #fffdf8)',
+        background: 'var(--h-bg, #ffffff)',
         color: 'var(--h-text, #16110d)',
       }}
     >
-      <p style={{ fontFamily: 'DM Sans, monospace', letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '.72rem' }}>
+      <p style={{ fontFamily: 'DM Sans, system-ui, sans-serif', letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '.72rem' }}>
         {label}…
       </p>
     </main>

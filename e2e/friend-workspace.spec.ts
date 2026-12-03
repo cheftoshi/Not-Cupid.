@@ -70,18 +70,93 @@ test.describe('Friend workspace presentation and retained actions',()=>{
     }
   });
  }
+ test('Friend quiz stays legible and saves only on explicit submit at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  let submitted: unknown;
+  await page.route('**/api/friend/quiz', route => {
+   expect(route.request().method()).toBe('POST');
+   submitted = route.request().postDataJSON();
+   return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/friends/quiz?retake=1');
+  await page.getByRole('button', { name: 'Start quiz' }).click();
+  await page.getByRole('button', { name: 'A small crew' }).click();
+  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
+  const activity = page.getByRole('button', { name: 'Coffee & deep talks' });
+  await activity.click();
+  await expect(activity).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Next' }).click();
+  for (const option of ['Weekly', 'Small (3–5)', 'New to Boston']) {
+   await page.getByRole('button', { name: option, exact: true }).click();
+  }
+  const consent = page.getByText('Optional. This helps LGBTQ+ people and events find you.');
+  await expect(consent).toBeVisible();
+  expect(await consent.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('spinbutton', { name: 'Minimum age' }).fill('25');
+  await expect(page.getByRole('spinbutton', { name: 'Maximum age' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  expect(submitted).toBeUndefined();
+  await page.getByRole('button', { name: 'Find my crew' }).click();
+  await expect(page).toHaveURL(/\/friends$/);
+  expect(submitted).toEqual({
+   friend_vibes: { intent: 'a small crew', activities: ['coffee & deep talks'], cadence: 'weekly', group_size: 'small (3–5)', life_stage: 'new to boston' },
+   friend_seeking: [], is_lgbtq: null, friend_age_min: '25', friend_age_max: null,
+  });
+ });
+ test('Crew chat wraps a long message and keeps send and report controls at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  const member = '00000000-0000-4000-8000-000000000783';
+  const longText = 'long'.repeat(80);
+  await page.route('**/api/friend/messages*', route => {
+   expect(route.request().method()).toBe('GET');
+   return route.fulfill({ json: { circleId: 'test-crew', chatLive: true, members: [{ id: member, name: 'QA Host' }], messages: [{ id: 'test-message', body: longText, sender_id: member }] } });
+  });
+  await page.goto('/friends?view=crew');
+  await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+  await expect(page.getByText(longText)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send to group' })).toBeDisabled();
+  await expect(page.locator('#pack-chat-content').getByRole('button', { name: /report/i })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Message the group' }).fill('Test draft');
+  await expect(page.getByRole('button', { name: 'Send to group' })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+ });
  test('clubs remain distinct from external communities and club chat retains its draft',async({page})=>{
   await page.route(`**/api/friend/clubs/${clubId}/messages`,r=>r.fulfill({json:{messages:[]}}));
   await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
-  await expect(page.getByRole('navigation',{name:'Friendship sections'}).getByRole('button',{name:/clubs & communities/})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByText('Clubs meet and chat here. Community links take you to an external group.')).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'Friendship sections'}).getByRole('button',{name:'Clubs'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('heading',{name:'Local clubs'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Community links'})).toBeVisible();
   await expect(page.getByRole('link',{name:/QA External Community/})).toHaveAttribute('target','_blank');
-  await page.getByRole('button',{name:'chat →',exact:true}).click();await expect(page).toHaveURL(new RegExp(`club=${clubId}`));
+  await page.getByRole('button',{name:'Club chat',exact:true}).click();await expect(page).toHaveURL(new RegExp(`club=${clubId}`));
   const dialog=page.getByRole('dialog',{name:'QA Walking Club club chat'});
+  await expect(dialog.getByText('Members only')).toBeVisible();
+  await expect(dialog.getByRole('button',{name:'Send',exact:true})).toBeDisabled();
   await dialog.getByRole('textbox',{name:'message QA Walking Club'}).fill('Keep this club draft');
   await dialog.getByRole('button',{name:'close club chat'}).click();
-  await page.getByRole('button',{name:'chat →',exact:true}).click();
+  await page.getByRole('button',{name:'Club chat',exact:true}).click();
   await expect(dialog.getByRole('textbox',{name:'message QA Walking Club'})).toHaveValue('Keep this club draft');
+ });
+ test('clubs stay readable at 320px with labeled creation controls and no implicit write', async ({page})=>{
+  await page.setViewportSize({width:320,height:760});
+  let writes=0;
+  await page.route('**/api/friend/clubs', r=>{
+   if(r.request().method()==='GET') return r.fulfill({json:{clubs:[club]}});
+   writes++;
+   return r.fulfill({status:503,json:{error:'Synthetic test blocks writes'}});
+  });
+  await page.goto('/friends?view=pulse');
+  await page.getByRole('button',{name:'I agree — let me in →'}).click();
+  await page.getByRole('button',{name:'Start a club'}).press('Enter');
+  await expect(page.getByRole('button',{name:'Create club'})).toBeDisabled();
+  await page.getByRole('textbox',{name:'Club name',exact:true}).fill('QA Book Club');
+  await expect(page.getByRole('combobox',{name:'Club joining preference'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Create club'})).toBeEnabled();
+  await page.getByRole('button',{name:'Suggest a link'}).press('Enter');
+  await expect(page.getByRole('textbox',{name:'Invite URL',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Report QA Walking Club'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  expect(writes).toBe(0);
  });
  test('failed club and community loads never look like empty inventory',async({page})=>{
   let failed=true;
@@ -89,10 +164,10 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   await page.route('**/api/friend/community-links',r=>r.fulfill({status:failed?503:200,json:{links:[]}}));
   await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
   await expect(page.getByText('Clubs could not be loaded. Use retry above.')).toBeVisible();
-  await expect(page.getByText('No clubs in your city yet. Start one around something you enjoy.')).toHaveCount(0);
+  await expect(page.getByText('No clubs in your city yet.')).toHaveCount(0);
   failed=false;await page.getByRole('button',{name:'retry',exact:true}).click();
   await expect(page.getByText('QA Walking Club',{exact:true})).toBeVisible();
-  await expect(page.getByText('No community links yet. Submit an external group for review.')).toBeVisible();
+  await expect(page.getByText('No community links yet.')).toBeVisible();
  });
  test('people controls preserve explicit connection gates and profile tools stay secondary',async({page})=>{
   await page.route('**/api/friend/roster',r=>r.fulfill({json:{matches:[{otherId:'00000000-0000-4000-8000-000000000772',name:'QA Incoming',theyAccepted:true,iAccepted:false,connected:false}],sealedCount:0}}));
@@ -100,16 +175,16 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   await expect(page.getByText('QA wants to connect',{exact:true})).toBeVisible();
   const tools=page.locator('details').filter({has:page.getByText('Your Friend profile & preferences',{exact:true})});
   await expect(tools).not.toHaveAttribute('open','');await tools.locator('summary').click();
-  await expect(page.getByRole('link',{name:'retake quiz',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Retake quiz',exact:true})).toBeVisible();
   await page.getByRole('button',{name:/QA wants to connect/}).click();
   await expect(page.getByRole('button',{name:/connect/}).first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  });
  test('Friend profile retains unsaved text when an explicit save fails',async({page})=>{
   let saves=0;await page.route('**/api/profile',r=>{if(r.request().method()==='PUT'){saves++;return r.fulfill({status:503,json:{error:'QA save unavailable'}});}return r.continue();});
-  await page.goto('/friends/profile');const bio=page.getByPlaceholder("who are you when you're not working? what's your ideal weekend?");
+  await page.goto('/friends/profile');const bio=page.getByLabel("About you", { exact:true });
   await bio.fill('Keep my Friend profile draft');expect(saves).toBe(0);
-  await page.getByRole('button',{name:'save my card →'}).click();
+  await page.getByRole('button',{name:'Save my card'}).click();
   await expect(page.getByText('QA save unavailable',{exact:true})).toBeVisible();await expect(bio).toHaveValue('Keep my Friend profile draft');expect(saves).toBe(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  });
@@ -125,9 +200,9 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   await page.route('**/api/friend/pack',r=>{if(r.request().method()==='POST'){opens++;return r.fulfill({json:{ok:true}});}return r.fulfill({json:{sealed:[{otherId:'qa-pack-person',name:'QA Person',age:30,sharedActivities:['Coffee'],score:75}],openedCount:0}});});
   await page.goto('/friends/pack');const pack=page.getByRole('button',{name:'Open your friendship pack'});await pack.focus();
   expect(await pack.evaluate(e=>getComputedStyle(e).animationName)).toBe('none');await pack.press('Enter');
-  await expect(page.getByRole('heading',{name:'meet your people'})).toBeVisible();expect(opens).toBe(1);
-  await expect(page.getByRole('button',{name:'🤝 connect'})).toBeDisabled();
-  await page.getByRole('checkbox').click();await expect(page.getByRole('button',{name:'🤝 connect'})).toBeEnabled();
+  await expect(page.getByRole('heading',{name:'Meet your people'})).toBeVisible();expect(opens).toBe(1);
+  await expect(page.getByRole('button',{name:'Connect'})).toBeDisabled();
+  await page.getByRole('checkbox').click();await expect(page.getByRole('button',{name:'Connect'})).toBeEnabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  });
 });
