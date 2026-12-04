@@ -58,11 +58,11 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
       {/* HERO */}
       <div className={styles.dashHero}>
         <div className={styles.dashHeroLeft}>
-          <div className={styles.dashGreet}>hi <em>{firstName.toLowerCase()}.</em></div>
-          <div className={styles.dashEyebrow}>your profile · {profileDateLabel}</div>
+          <div className={styles.dashGreet}>Hi <em>{firstName}.</em></div>
+          <div className={styles.dashEyebrow}>Your profile · {profileDateLabel}</div>
           {user.archetype && (
             <div className={styles.dashArchetype}>
-              <span className={styles.dashArchetypeKick}>you are the</span>
+              <span className={styles.dashArchetypeKick}>You are the</span>
               <span className={styles.dashArchetypeName}>{user.archetype}</span>
               {archetypeMeta?.tag && <span className={styles.dashArchetypeTag}>{archetypeMeta.tag}</span>}
               {archetypeMeta?.desc && <span className={styles.dashArchetypeDesc}>{archetypeMeta.desc}</span>}
@@ -75,7 +75,7 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
               <img src={user.photo_url} alt="" className={styles.dashPhoto} />
             ) : (
               <button type="button" onClick={onEdit} className={styles.dashPhotoEmpty} aria-label="Add a photo">
-                <span>add a photo →</span>
+                <span>Add a photo</span>
               </button>
             )}
           </div>
@@ -84,8 +84,8 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
 
       {needsQuiz && (
         <div className={styles.dashBanner}>
-          <span><em>finish the quiz</em> to unlock matching</span>
-          <Link href="/quiz?retake=1" className={styles.dashBannerBtn}>take the quiz</Link>
+          <span><em>Finish the quiz</em> to unlock matching</span>
+          <Link href="/quiz?retake=1" className={styles.dashBannerBtn}>Take the quiz</Link>
         </div>
       )}
 
@@ -94,29 +94,26 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
       {/* QUICK STATS GRID */}
       <div className={styles.dashStats}>
         <Link href="/dashboard" className={styles.dashStatCard}>
-          <div className={styles.dashStatIcon}>💘</div>
-          <div className={styles.dashStatLabel}>your matches</div>
+          <div className={styles.dashStatLabel}>Your matches</div>
           {stats !== null ? (
             <div className={styles.dashStatNum}>
               {stats.live > 0
                 ? <><strong>{stats.live}</strong> active chat{stats.live > 1 ? 's' : ''}</>
                 : stats.matched > 0
-                  ? <><strong>{stats.matched}</strong> new match — say hi →</>
+                  ? <><strong>{stats.matched}</strong> new match. Say hi.</>
                   : stats.pending > 0
                     ? <><strong>{stats.pending}</strong> waiting on you</>
-                    : <>Browse people →</>}
+                    : <>Browse people</>}
             </div>
-          ) : <div className={styles.dashStatHint}>view →</div>}
+          ) : <div className={styles.dashStatHint}>View</div>}
         </Link>
         <Link href="/profile/preview" className={styles.dashStatCard}>
-          <div className={styles.dashStatIcon}>👁</div>
-          <div className={styles.dashStatLabel}>preview</div>
-          <div className={styles.dashStatHint}>what others see →</div>
+          <div className={styles.dashStatLabel}>Preview</div>
+          <div className={styles.dashStatHint}>What others see</div>
         </Link>
         <button type="button" onClick={onEdit} className={`${styles.dashStatCard} ${styles.dashStatCardCta}`}>
-          <div className={styles.dashStatIcon}>✎</div>
-          <div className={styles.dashStatLabel}>edit profile</div>
-          <div className={styles.dashStatHint}>update →</div>
+          <div className={styles.dashStatLabel}>Edit profile</div>
+          <div className={styles.dashStatHint}>Update</div>
         </button>
       </div>
 
@@ -133,7 +130,7 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
       {/* BIO PULLQUOTE */}
       {user.bio ? (
         <div className={styles.dashBioCard}>
-          <div className={styles.dashSectionLabel}>about you</div>
+          <div className={styles.dashSectionLabel}>About you</div>
           <p className={styles.dashBio}>
             <span className={styles.dashBioQuote}>“</span>
             {user.bio}
@@ -142,32 +139,32 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
         </div>
       ) : (
         <div className={styles.dashEmpty} onClick={onEdit}>
-          <div className={styles.dashSectionLabel}>about you</div>
-          <p className={styles.dashEmptyText}>no bio yet — <em>click to add one</em></p>
+          <div className={styles.dashSectionLabel}>About you</div>
+          <p className={styles.dashEmptyText}>No bio yet. <em>Click to add one.</em></p>
         </div>
       )}
 
       {/* BASICS STRIP */}
       <div className={styles.dashBasics}>
-        <div className={styles.dashSectionLabel}>the basics</div>
+        <div className={styles.dashSectionLabel}>The basics</div>
         <div className={styles.dashBasicsGrid}>
-          {user.age && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>age</span><span className={styles.dashBasicV}>{user.age}</span></div>}
-          {user.height_cm && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>height</span><span className={styles.dashBasicV}>{heightFt}'{heightIn}"</span></div>}
-          {user.zip && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>zip</span><span className={styles.dashBasicV}>{user.zip}</span></div>}
-          {user.gender && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>identity</span><span className={styles.dashBasicV}>{genderLabel}</span></div>}
-          {user.seeking && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>seeking</span><span className={styles.dashBasicV}>{seekingLabel}</span></div>}
-          {user.relationship_style && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>style</span><span className={styles.dashBasicV}>{relationshipStyleLabel(user.relationship_style)}</span></div>}
-          <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>availability</span><span className={styles.dashBasicV}>{user.love_availability === 'actively_looking' ? 'actively looking' : 'open to meeting'}</span></div>
-          {user.sun_sign && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>sign</span><span className={styles.dashBasicV}>{signLabel(user.sun_sign)}</span></div>}
-          {user.occupation && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>work</span><span className={styles.dashBasicV}>{user.occupation}</span></div>}
-          {user.education && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>school</span><span className={styles.dashBasicV}>{user.education}</span></div>}
+          {user.age && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Age</span><span className={styles.dashBasicV}>{user.age}</span></div>}
+          {user.height_cm && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Height</span><span className={styles.dashBasicV}>{heightFt}'{heightIn}"</span></div>}
+          {user.zip && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>ZIP</span><span className={styles.dashBasicV}>{user.zip}</span></div>}
+          {user.gender && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Identity</span><span className={styles.dashBasicV}>{genderLabel}</span></div>}
+          {user.seeking && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Seeking</span><span className={styles.dashBasicV}>{seekingLabel}</span></div>}
+          {user.relationship_style && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Style</span><span className={styles.dashBasicV}>{relationshipStyleLabel(user.relationship_style)}</span></div>}
+          <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Availability</span><span className={styles.dashBasicV}>{user.love_availability === 'actively_looking' ? 'Actively looking' : 'Open to meeting'}</span></div>
+          {user.sun_sign && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Sign</span><span className={styles.dashBasicV}>{signLabel(user.sun_sign)}</span></div>}
+          {user.occupation && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>Work</span><span className={styles.dashBasicV}>{user.occupation}</span></div>}
+          {user.education && <div className={styles.dashBasicItem}><span className={styles.dashBasicK}>School</span><span className={styles.dashBasicV}>{user.education}</span></div>}
         </div>
       </div>
 
       {/* QUIZ VIBES (lifestyle compat dimensions) */}
       {user.vibes && typeof user.vibes === 'object' && Object.keys(user.vibes).length > 0 && (
         <div className={styles.dashVibes}>
-          <div className={styles.dashSectionLabel}>your rhythm</div>
+          <div className={styles.dashSectionLabel}>Your rhythm</div>
           <div className={styles.dashTagList}>
             {(Object.keys(VIBE_HEADS) as VibeKey[]).map((k) => {
               const score = user.vibes[k];
@@ -179,15 +176,15 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
                   className={styles.dashTag}
                   style={{ background: 'rgba(240,82,75,0.13)', color: 'var(--h-accent)', borderColor: 'rgba(240,82,75,0.35)' }}
                 >
-                  <span style={{ opacity: 0.55, marginRight: '0.4rem', fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '0.14em' }}>{VIBE_HEADS[k]}</span>
+                  <span style={{ opacity: 0.55, marginRight: '0.4rem', fontSize: '0.8125rem', textTransform: 'uppercase' }}>{VIBE_HEADS[k]}</span>
                   {label}
                 </span>
               );
             })}
           </div>
           {Object.keys(user.vibes).length < 6 && (
-            <p style={{fontFamily:"Georgia,ui-serif,serif",fontStyle:"italic",fontSize:".82rem",color:"#26161c",marginTop:".75rem"}}>
-              <a href="/quiz?retake=1" style={{color:"var(--h-accent)",textDecoration:"underline",textUnderlineOffset:"3px"}}>finish the vibes section →</a>
+            <p style={{fontFamily:"var(--font-ui)",fontSize:".875rem",color:"#26161c",marginTop:".75rem"}}>
+              <a href="/quiz?retake=1" style={{color:"var(--h-accent)",textDecoration:"underline",textUnderlineOffset:"3px"}}>Finish the vibes section</a>
             </p>
           )}
         </div>
@@ -195,7 +192,7 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
 
       {!user.vibes && (
         <div className={styles.dashEmpty} onClick={() => (window.location.href = '/quiz?retake=1')}>
-          <div className={styles.dashSectionLabel}>your rhythm</div>
+          <div className={styles.dashSectionLabel}>Your rhythm</div>
           <p className={styles.dashEmptyText}>
             Complete your six profile questions.
           </p>
@@ -205,7 +202,7 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
       {/* HEXACO PERSONALITY BARS */}
       {hexaco.length > 0 && (
         <div className={styles.dashVibes}>
-          <div className={styles.dashSectionLabel}>your personality</div>
+          <div className={styles.dashSectionLabel}>Your personality</div>
           <div className={styles.hexacoList}>
             {hexaco.map((d) => {
               const pct = personalityPercent(d.score);
@@ -227,18 +224,18 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
           actually drive matching; users never saw them before). */}
       {(displayedAttachmentStyle || (user.values_profile && typeof user.values_profile === 'object')) && (
         <div className={styles.dashVibes}>
-          <div className={styles.dashSectionLabel}>how you connect</div>
+          <div className={styles.dashSectionLabel}>How you connect</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.6rem' }}>
             {displayedAttachmentStyle && (
-              <span style={{ background: 'rgba(240,82,75,0.1)', color: 'var(--blue)', border: '1px solid rgba(240,82,75,0.3)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.66rem', letterSpacing: '0.05em', fontWeight: 700 }}>
-                {displayedAttachmentStyle === 'secure' ? '🌿 secure attachment' : displayedAttachmentStyle === 'anxious' ? '🌀 anxious attachment' : displayedAttachmentStyle === 'avoidant' ? '🏝 avoidant attachment' : '🌗 fearful-avoidant'}
+              <span style={{ background: 'rgba(240,82,75,0.1)', color: 'var(--blue)', border: '1px solid rgba(240,82,75,0.3)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem', fontWeight: 700 }}>
+                {displayedAttachmentStyle === 'secure' ? 'Secure attachment' : displayedAttachmentStyle === 'anxious' ? 'Anxious attachment' : displayedAttachmentStyle === 'avoidant' ? 'Avoidant attachment' : 'Fearful-avoidant attachment'}
               </span>
             )}
             {typeof user.attach_anxiety === 'number' && (
-              <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem' }}>anxiety {user.attach_anxiety}/100</span>
+              <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem' }}>anxiety {user.attach_anxiety}/100</span>
             )}
             {typeof user.attach_avoidance === 'number' && (
-              <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.62rem' }}>avoidance {user.attach_avoidance}/100</span>
+              <span style={{ background: 'var(--h-surface-2)', color: 'var(--h-text-dim)', border: '1px solid var(--h-border)', borderRadius: 999, padding: '0.4rem 0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem' }}>avoidance {user.attach_avoidance}/100</span>
             )}
           </div>
           {user.values_profile && typeof user.values_profile === 'object' && (
@@ -247,13 +244,13 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
                 .filter(([k, v]) => k !== 'partner' && (typeof v === 'number' || typeof v === 'string'))
                 .slice(0, 6)
                 .map(([k, v]) => (
-                  <span key={k} style={{ background: 'rgba(240,82,75,0.08)', color: 'var(--h-accent-2, #d6392f)', border: '1px solid rgba(240,82,75,0.28)', borderRadius: 999, padding: '0.35rem 0.8rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.04em' }}>
+                  <span key={k} style={{ background: 'rgba(240,82,75,0.08)', color: 'var(--h-accent-2, #d6392f)', border: '1px solid rgba(240,82,75,0.28)', borderRadius: 999, padding: '0.35rem 0.8rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.8125rem' }}>
                     {k}{typeof v === 'number' ? ` · ${v}` : ''}
                   </span>
                 ))}
             </div>
           )}
-          <p style={{ margin: '0.6rem 0 0', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.78rem', color: 'var(--h-text-dim)' }}>
+          <p style={{ margin: '0.6rem 0 0', fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.8125rem', color: 'var(--h-text-dim)' }}>
             attachment + values carry the most weight in your matches — more than personality traits.
           </p>
         </div>
@@ -262,10 +259,10 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
       {/* INTEREST TAGS (music / food / hobbies) */}
       {tags.some(t => t.items.length > 0) && (
         <div className={styles.dashVibes}>
-          <div className={styles.dashSectionLabel}>your vibes</div>
+          <div className={styles.dashSectionLabel}>Your vibes</div>
           {tags.map(t => t.items.length > 0 && (
             <div key={t.label} className={styles.dashTagRow}>
-              <div className={styles.dashTagHead}>{t.label.toLowerCase()}</div>
+              <div className={styles.dashTagHead}>{t.label}</div>
               <div className={styles.dashTagList}>
                 {t.items.map((item, i) => (
                   <span
@@ -288,17 +285,17 @@ export default function ProfileDashboard({ user, profileDateLabel, onEdit, onLog
 
       {/* MATCH PREFERENCES */}
       <div className={styles.dashPrefs}>
-        <div className={styles.dashSectionLabel}>match preferences</div>
+        <div className={styles.dashSectionLabel}>Match preferences</div>
         <div className={styles.dashPrefRow}>
-          <span>age range</span>
-          <span className={styles.dashPrefVal}>{user.age_min || '—'} → {user.age_max || '—'}</span>
+          <span>Age range</span>
+          <span className={styles.dashPrefVal}>{user.age_min || '—'} to {user.age_max || '—'}</span>
         </div>
       </div>
 
       {/* ACCOUNT FOOTER */}
       <div className={styles.dashFooter}>
-        <button type="button" onClick={onEdit} className={styles.dashEditBtn}>edit profile</button>
-        <button type="button" onClick={onLogout} className={styles.dashLogout}>log out</button>
+        <button type="button" onClick={onEdit} className={styles.dashEditBtn}>Edit profile</button>
+        <button type="button" onClick={onLogout} className={styles.dashLogout}>Log out</button>
       </div>
     </div>
   );

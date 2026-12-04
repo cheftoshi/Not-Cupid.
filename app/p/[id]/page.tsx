@@ -24,12 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
-const CAT_EMOJI: Record<string, string> = {
-  fitness: '💪', gym: '🏋️', running: '🏃', tennis: '🎾', pickleball: '🏓', sports: '⚽', outdoors: '🥾',
-  food: '🍜', coffee: '☕', drinks: '🍸', movies: '🎬', concerts: '🎫', music: '🎵', arts: '🎨',
-  books: '📚', games: '🎲', chill: '🛋️', hang: '🧡',
-};
-
 export default async function PublicPlanPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const plan = await loadPlan(id);
@@ -41,20 +35,19 @@ export default async function PublicPlanPage({ params }: { params: Promise<{ id:
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', background: 'radial-gradient(900px 480px at 12% -5%, rgba(240,82,75,0.09), transparent 55%), radial-gradient(760px 420px at 96% 8%, rgba(240,82,75,0.06), transparent 52%), var(--h-bg)', color: 'var(--h-text)' }}>
       <div style={{ maxWidth: 480, width: '100%' }}>
-        <div style={{ textAlign: 'center', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#c4302a', marginBottom: '1rem' }}>🧡 a plan on the friend line</div>
+        <div style={{ textAlign: 'center', fontFamily: 'var(--font-ui)', fontSize: '0.875rem', fontWeight: 600, color: '#c4302a', marginBottom: '1rem' }}>A plan on the Friend Line</div>
         <div style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)', borderRadius: 20, padding: '1.8rem 1.6rem', boxShadow: 'var(--shadow-lg)', textAlign: 'center' }}>
-          <div style={{ fontSize: '2.2rem', marginBottom: '0.5rem' }}>{CAT_EMOJI[plan.category] || '🧡'}</div>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(1.6rem, 6vw, 2.2rem)', lineHeight: 1.1, margin: '0 0 0.8rem' }}>{plan.title}</h1>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.66rem', letterSpacing: '0.05em', color: 'var(--h-text-dim)', marginBottom: '1.2rem' }}>
-            {when && <span>🗓 {when}</span>}
-            {plan.area && <span>📍 {plan.area}</span>}
-            <span>👥 {plan.hostFirst} is organizing</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', fontFamily: 'var(--font-ui)', fontSize: '0.9375rem', color: 'var(--h-text-dim)', marginBottom: '1.2rem' }}>
+            {when && <span>{when}</span>}
+            {plan.area && <span>{plan.area}</span>}
+            <span>{plan.hostFirst} is organizing</span>
           </div>
-          <p style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'normal', fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--h-text-dim)', margin: '0 0 1.4rem' }}>
-            NotCupid is a connection experiment — real plans with real people, no swiping. Join to RSVP and see who&apos;s going.
+          <p style={{ fontFamily: 'var(--font-ui)', fontStyle: 'normal', fontSize: '0.9375rem', lineHeight: 1.55, color: 'var(--h-text-dim)', margin: '0 0 1.4rem' }}>
+            NotCupid is a connection experiment: real plans with real people, no swiping. Join to RSVP and see who&apos;s going.
           </p>
-          <a href={friendPlanDestination(selection)} className="btn-primary" style={{ display: 'inline-block', textDecoration: 'none' }}>join this plan →</a>
-          <div style={{ marginTop: '0.9rem', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.52rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--h-text-faint)' }}>free to join · notcupid.com</div>
+          <a href={friendPlanDestination(selection)} className="btn-primary" style={{ display: 'inline-block', textDecoration: 'none' }}>Join this plan</a>
+          <div style={{ marginTop: '0.9rem', fontFamily: 'var(--font-ui)', fontSize: '0.8125rem', color: 'var(--h-text-dim)' }}>Free to join · notcupid.com</div>
         </div>
       </div>
     </div>
