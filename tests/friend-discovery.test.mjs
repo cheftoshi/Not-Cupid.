@@ -49,6 +49,6 @@ test('Friend home surfaces unreviewed people and asks for push in action context
   const client = readFileSync(new URL('../app/friends/friend-hub-client.tsx', import.meta.url), 'utf8');
   assert.match(client, /unreviewedFriendChoices/);
   assert.match(client, /friendConnectionCallout/);
-  assert.match(client, /someone chose you/);
+  assert.match(client, /someone chose you/i);
   assert.match(client, /promptForPush\(\)/);
 });

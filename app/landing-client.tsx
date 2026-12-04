@@ -2,7 +2,7 @@ import Link from 'next/link'
 import PublicHeader from '@/components/public-header'
 import styles from './page.module.css'
 
-export default function LandingClient() {
+export default function LandingClient({ activity = null }: { activity?: string | null }) {
   return <main className={styles.land}>
     <PublicHeader />
     <section className={styles.landHero}>
@@ -11,6 +11,7 @@ export default function LandingClient() {
         <p className={styles.landLede}>Dating and friendship in your city, matched on personality. No swiping.</p>
         <Link prefetch={false} href="/quiz" className={styles.landAuthPrimary}>Start connecting</Link>
         <div className={styles.lineLabels}><span>Free quiz</span><span>You choose who you meet</span></div>
+        {activity && <p className={styles.liveCount}>{activity}</p>}
       </div>
       <aside className={styles.preview} aria-label="Illustrative product previews">
         <article className={styles.typeCard}>

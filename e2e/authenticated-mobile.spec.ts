@@ -281,11 +281,11 @@ test.describe('authenticated test-realm mobile path', () => {
     });
     await page.goto(`/friends?dm=${otherId}`);
     // Exercise the synthetic account's local first-visit gate before the chat.
-    await page.getByRole('button', { name: 'I agree — let me in →' }).click();
-    const dialog = page.getByRole('dialog', { name: 'private chat with QA' });
-    const input = dialog.getByRole('textbox', { name: 'message QA', exact: true });
+    await page.getByRole('button', { name: 'I agree, let me in' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Private chat with QA' });
+    const input = dialog.getByRole('textbox', { name: 'Message QA', exact: true });
     await input.fill('Test hello');
-    await dialog.getByRole('button', { name: 'send', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Send', exact: true }).click();
     await expect(dialog.getByRole('button', { name: 'Not confirmed · retry' })).toBeVisible();
     // A successful background poll may already remove the transient reload button.
     // Wait for the next read itself, then verify the unconfirmed message survives it.
@@ -298,7 +298,7 @@ test.describe('authenticated test-realm mobile path', () => {
     await expect(dialog.getByRole('button', { name: 'Not confirmed · retry' })).toHaveCount(0);
     await expect(dialog.getByText('Test hello', { exact: true })).toHaveCount(1);
     await input.fill('Keep my draft');
-    await dialog.getByRole('button', { name: 'close private chat' }).click();
+    await dialog.getByRole('button', { name: 'Close private chat' }).click();
     // No real user receives any of the test messages above.
   });
 
@@ -328,8 +328,8 @@ test.describe('authenticated test-realm mobile path', () => {
       } });
     });
     await page.goto(`/friends?dm=${otherId}`);
-    await page.getByRole('button', { name: 'I agree — let me in →' }).click();
-    const dialog = page.getByRole('dialog', { name: 'private chat with QA' });
+    await page.getByRole('button', { name: 'I agree, let me in' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Private chat with QA' });
     await expect(dialog).toBeVisible();
     replyReady = true;
     await expect(dialog.getByText('Reply through polling', { exact: true })).toBeVisible({ timeout: 12_000 });
@@ -356,23 +356,23 @@ test.describe('authenticated test-realm mobile path', () => {
     });
     // An explicit plan deep link retains the legacy participant-chat surface.
     await page.goto(`/friends?view=scene&plan=${id}`);
-    await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+    await page.getByRole('button', { name: 'I agree, let me in' }).click();
     const card = page.locator(`#scene-plan-${id}`);
-    await card.getByRole('button', { name: /save/ }).click();
-    await expect(card.getByPlaceholder('message the plan…')).toHaveCount(0);
-    await card.getByRole('button', { name: /i’m interested/ }).click();
+    await card.getByRole('button', { name: /save/i }).click();
+    await expect(card.getByPlaceholder('Message the plan…')).toHaveCount(0);
+    await card.getByRole('button', { name: /i’m interested/i }).click();
     // A resumed selected plan keeps opening chat explicit after confirmed interest.
-    await card.getByRole('button', { name: /open plan chat/ }).click();
+    await card.getByRole('button', { name: /open plan chat/i }).click();
     await expect(card.getByRole('alert')).toBeVisible();
-    await expect(card.getByText('no messages yet — ask the organizer anything.')).toHaveCount(0);
+    await expect(card.getByText('No messages yet. Ask the organizer anything.')).toHaveCount(0);
     recovered = true;
     await card.getByRole('button', { name: 'Retry conversation' }).click();
-    await expect(card.getByText('no messages yet — ask the organizer anything.')).toBeVisible();
+    await expect(card.getByText('No messages yet. Ask the organizer anything.')).toBeVisible();
     await card.getByRole('button', { name: 'Add a conversation starter' }).click();
-    const input = card.getByPlaceholder('message the plan…');
+    const input = card.getByPlaceholder('Message the plan…');
     await expect(input).toHaveValue('Hi! Is this plan still happening, and where should we meet?');
     expect(sends).toBe(0);
-    await card.getByRole('button', { name: 'send', exact: true }).click();
+    await card.getByRole('button', { name: 'Send', exact: true }).click();
     await expect(input).toHaveValue('Hi! Is this plan still happening, and where should we meet?');
     expect(sends).toBe(1);
   });

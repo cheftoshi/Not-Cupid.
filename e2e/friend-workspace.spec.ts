@@ -27,7 +27,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   await page.route(`**/api/friend/activities/${id}/comments`, route => { chatReads++; return route.fulfill({ json: { comments: [] } }); });
   await page.route(`**/api/friend/activities/${id}/rsvp`, route => { writes++; return route.fulfill({ status: 503, json: {} }); });
   await page.goto('/friends?view=scene&plan=' + id);
-  await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+  await page.getByRole('button', { name: 'I agree, let me in' }).click();
   await page.getByRole('button', { name: 'Retry linked plan' }).click();
   await expect(page.getByRole('region', { name: 'Linked plan' }).getByText(plan.title)).toBeVisible();
   expect(calls).toBe(2);
@@ -55,7 +55,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
       return route.fulfill({ json: { comments: [{ id: 'qa-comment', body: 'QA reply', name: 'QA Host' }] } });
     });
     await page.goto('/friends?view=scene&plan=' + id + (scenario === 'digest' ? '&from=daily-activity-drop' : ''));
-    await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+    await page.getByRole('button', { name: 'I agree, let me in' }).click();
     if (scenario === 'authorized') {
       const item = page.getByRole('region', { name: 'Linked post' });
       await expect(item.getByText(post.title)).toBeVisible();
@@ -113,7 +113,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
    return route.fulfill({ json: { circleId: 'test-crew', chatLive: true, members: [{ id: member, name: 'QA Host' }], messages: [{ id: 'test-message', body: longText, sender_id: member }] } });
   });
   await page.goto('/friends?view=crew');
-  await page.getByRole('button', { name: 'I agree — let me in →' }).click();
+  await page.getByRole('button', { name: 'I agree, let me in' }).click();
   await expect(page.getByText(longText)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Send to group' })).toBeDisabled();
   await expect(page.locator('#pack-chat-content').getByRole('button', { name: /report/i })).toBeVisible();
@@ -123,7 +123,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
  });
  test('clubs remain distinct from external communities and club chat retains its draft',async({page})=>{
   await page.route(`**/api/friend/clubs/${clubId}/messages`,r=>r.fulfill({json:{messages:[]}}));
-  await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
+  await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree, let me in'}).click();
   await expect(page.getByRole('navigation',{name:'Friendship sections'}).getByRole('button',{name:'Clubs'})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByRole('heading',{name:'Local clubs'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Community links'})).toBeVisible();
@@ -132,10 +132,10 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   const dialog=page.getByRole('dialog',{name:'QA Walking Club club chat'});
   await expect(dialog.getByText('Members only')).toBeVisible();
   await expect(dialog.getByRole('button',{name:'Send',exact:true})).toBeDisabled();
-  await dialog.getByRole('textbox',{name:'message QA Walking Club'}).fill('Keep this club draft');
-  await dialog.getByRole('button',{name:'close club chat'}).click();
+  await dialog.getByRole('textbox',{name:'Message QA Walking Club'}).fill('Keep this club draft');
+  await dialog.getByRole('button',{name:'Close club chat'}).click();
   await page.getByRole('button',{name:'Club chat',exact:true}).click();
-  await expect(dialog.getByRole('textbox',{name:'message QA Walking Club'})).toHaveValue('Keep this club draft');
+  await expect(dialog.getByRole('textbox',{name:'Message QA Walking Club'})).toHaveValue('Keep this club draft');
  });
  test('clubs stay readable at 320px with labeled creation controls and no implicit write', async ({page})=>{
   await page.setViewportSize({width:320,height:760});
@@ -146,7 +146,7 @@ test.describe('Friend workspace presentation and retained actions',()=>{
    return r.fulfill({status:503,json:{error:'Synthetic test blocks writes'}});
   });
   await page.goto('/friends?view=pulse');
-  await page.getByRole('button',{name:'I agree — let me in →'}).click();
+  await page.getByRole('button',{name:'I agree, let me in'}).click();
   await page.getByRole('button',{name:'Start a club'}).press('Enter');
   await expect(page.getByRole('button',{name:'Create club'})).toBeDisabled();
   await page.getByRole('textbox',{name:'Club name',exact:true}).fill('QA Book Club');
@@ -162,22 +162,22 @@ test.describe('Friend workspace presentation and retained actions',()=>{
   let failed=true;
   await page.route('**/api/friend/clubs',r=>r.fulfill({status:failed?503:200,json:{clubs:[club]}}));
   await page.route('**/api/friend/community-links',r=>r.fulfill({status:failed?503:200,json:{links:[]}}));
-  await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree — let me in →'}).click();
+  await page.goto('/friends?view=pulse');await page.getByRole('button',{name:'I agree, let me in'}).click();
   await expect(page.getByText('Clubs could not be loaded. Use retry above.')).toBeVisible();
   await expect(page.getByText('No clubs in your city yet.')).toHaveCount(0);
-  failed=false;await page.getByRole('button',{name:'retry',exact:true}).click();
+  failed=false;await page.getByRole('button',{name:'Retry',exact:true}).click();
   await expect(page.getByText('QA Walking Club',{exact:true})).toBeVisible();
   await expect(page.getByText('No community links yet.')).toBeVisible();
  });
  test('people controls preserve explicit connection gates and profile tools stay secondary',async({page})=>{
   await page.route('**/api/friend/roster',r=>r.fulfill({json:{matches:[{otherId:'00000000-0000-4000-8000-000000000772',name:'QA Incoming',theyAccepted:true,iAccepted:false,connected:false}],sealedCount:0}}));
-  await page.goto('/friends?view=crew');await page.getByRole('button',{name:'I agree — let me in →'}).click();
+  await page.goto('/friends?view=crew');await page.getByRole('button',{name:'I agree, let me in'}).click();
   await expect(page.getByText('QA wants to connect',{exact:true})).toBeVisible();
   const tools=page.locator('details').filter({has:page.getByText('Your Friend profile & preferences',{exact:true})});
   await expect(tools).not.toHaveAttribute('open','');await tools.locator('summary').click();
   await expect(page.getByRole('link',{name:'Retake quiz',exact:true})).toBeVisible();
   await page.getByRole('button',{name:/QA wants to connect/}).click();
-  await expect(page.getByRole('button',{name:/connect/}).first()).toBeVisible();
+  await expect(page.getByRole('button',{name:/connect/i}).first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  });
  test('Friend profile retains unsaved text when an explicit save fails',async({page})=>{
