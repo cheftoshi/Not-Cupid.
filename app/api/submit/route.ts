@@ -148,8 +148,10 @@ export async function POST(req: NextRequest) {
     // records who brought them (users.referred_by); anything else is ignored.
     if (typeof ref === 'string' && /^[a-z0-9]{4,12}$/.test(ref)) {
       const { data: inviter } = await supabaseAdmin
-        .from('users').select('id').eq('invite_code', ref).maybeSingle()
-      if (inviter?.id) insertRow.referred_by = inviter.id
+        .from('users').select('id, deleted_at, is_test, is_blocked').eq('invite_code', ref).maybeSingle()
+      if (inviter?.id && !inviter.deleted_at && !inviter.is_test && !inviter.is_blocked) {
+        insertRow.referred_by = inviter.id
+      }
     }
 
     let { data, error } = await supabaseAdmin
@@ -191,22 +193,25 @@ if (error) {
     // synthetic payment ids). Best-effort: never blocks signup.
     if (insertRow.referred_by && data?.id) {
       try {
-        await supabaseAdmin.from('friend_match_rounds').upsert(
+        const { error: rewardError } = await supabaseAdmin.from('friend_match_rounds').upsert(
           [
             { user_id: insertRow.referred_by, stripe_payment_id: `ref-${data.id}` },
             { user_id: data.id, stripe_payment_id: `refwelcome-${data.id}` },
           ],
           { onConflict: 'stripe_payment_id', ignoreDuplicates: true }
         )
-        const first = (cleanName || 'someone').split(' ')[0]
-        await sendPushToUser(insertRow.referred_by, {
-          title: 'your invite worked 🧡',
-          body: `${first} just joined — you both got a free friend pack.`,
-          url: '/friends/pack',
-          tag: 'ref-reward',
-        }).catch(() => {})
-      } catch (e) {
-        console.error('Submit: referral reward failed (signup unaffected):', e)
+        if (rewardError) {
+          console.error('Submit: referral reward not saved (signup unaffected):', rewardError.code)
+        } else {
+          await sendPushToUser(insertRow.referred_by, {
+            title: 'your invite worked 🧡',
+            body: 'A friend just joined. You both got a free friend pack.',
+            url: '/friends/pack',
+            tag: 'ref-reward',
+          }).catch(() => {})
+        }
+      } catch {
+        console.error('Submit: referral reward request failed (signup unaffected)')
       }
     }
 

@@ -19,10 +19,10 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
 
   const { data: inviter } = await supabaseAdmin
     .from('users')
-    .select('name, photo_url, zip, is_test, deleted_at')
+    .select('name, photo_url, zip, is_test, is_blocked, deleted_at')
     .eq('invite_code', code)
     .maybeSingle();
-  if (!inviter || inviter.deleted_at || inviter.is_test === true) redirect('/');
+  if (!inviter || inviter.deleted_at || inviter.is_test === true || inviter.is_blocked === true) redirect('/');
 
   const first = (inviter.name || 'A friend').split(' ')[0];
   const m = metroOf(inviter.zip);

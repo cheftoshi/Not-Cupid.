@@ -12,6 +12,7 @@ import { SkeletonStyles, Skeleton, SkeletonCard, SkeletonRow } from '@/component
 import { DROP, untilNextDrop } from '@/lib/weekly-drop';
 import { FRIEND_ACTIVITIES } from '@/lib/friend-taxonomy';
 import FriendDiscoveryCard from './friend-discovery-card';
+import FriendInvite from './friend-invite';
 import { useChatRealtime } from '@/lib/use-chat-realtime';
 import { reconcileMessages } from '@/lib/chat-recovery';
 import { fetchWithTimeout, fetchJsonWithTimeout } from '@/lib/fetch-helpers';
@@ -213,20 +214,6 @@ function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, crew, sealed
       ? { label: 'Up next', title: 'Say hi to your pack', meta: 'One message is enough to start.', cta: 'Open pack', action: onCrew }
       : { label: 'Up next', title: `Start something in ${cityName}`, meta: 'Coffee, a walk or food is plenty.', cta: 'Post a plan', action: onStart };
 
-  const invite = async () => {
-    try {
-      const r = await fetch('/api/invite');
-      const d = await r.json();
-      if (!r.ok || !d.url) { toast(d.error || 'Couldn’t make your link. Try again.', 'error'); return; }
-      if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Join me on NotCupid', text: 'I’m on NotCupid. Meet people, not profiles.', url: d.url });
-      } else {
-        await navigator.clipboard.writeText(d.url);
-        toast('Invite link copied', 'success');
-      }
-    } catch { /* share sheet closed */ }
-  };
-
   return (
     <div className={h.home}>
       <header className={h.greeting}>
@@ -337,10 +324,7 @@ function HomeFeed({ me, firstName, acts, people, myEvents, hasCrew, crew, sealed
         )}
       </section>
 
-      <section className={h.invite} aria-labelledby="fh-invite">
-        <div><h2 id="fh-invite">Bring a friend</h2><p>You both get a free pack when they join.</p></div>
-        <button onClick={invite} className={h.secondary}>Share invite</button>
-      </section>
+      <FriendInvite />
     </div>
   );
 }

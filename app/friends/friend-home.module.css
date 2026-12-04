@@ -74,3 +74,9 @@
 .crewBadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--brand-teal);color:#fff;font-size: 0.8125rem;font-weight:700}
 .crewPrimary:focus-visible,.crewSecondary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:560px){.crew{padding:20px}.crewActions>*{flex:1}}
+
+.invite{flex-wrap:wrap}
+.inviteControls{display:flex;flex-wrap:wrap;gap:8px}
+.inviteStatus{flex:0 0 100%;color:var(--h-text-dim);font-size:.875rem}
+.inviteStatus:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inviteLink{flex:1 1 100%;min-width:0;padding:10px;color:var(--h-text);background:var(--h-surface);border:1px solid var(--h-border);border-radius:8px;font-size:1rem}
