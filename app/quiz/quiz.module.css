@@ -75,11 +75,9 @@
 .intentEyebrow {
   color: var(--blue);
   font-family: 'Inter', monospace;
-  font-size: 0.54rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
+  }
 .intentCopy strong {
   font-family: 'Inter', Georgia, ui-serif, serif;
   font-size: 1.16rem;
@@ -88,17 +86,15 @@
 .intentCopy > span:not(.intentEyebrow) {
   color: var(--h-text-dim);
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   line-height: 1.42;
 }
 .intentCopy em {
   color: var(--h-text-faint);
   font-family: 'Inter', monospace;
-  font-size: 0.52rem;
+  font-size: 0.8125rem;
   font-style: normal;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
+  }
 .intentCheck {
   display: grid;
   width: 26px;
@@ -108,7 +104,7 @@
   background: var(--h-surface-2);
   color: var(--h-text-dim);
   font-family: 'Inter', monospace;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 .intentCardSelected .intentCheck { background: var(--blue); color: #fff; }
 
@@ -139,10 +135,8 @@
   color: var(--blue);
   padding: 0.3rem 0.7rem;
   font-family: 'Inter', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+  font-size: 0.8125rem;
+  }
 .changePath {
   margin-top: 0.75rem;
   border: 0;
@@ -151,10 +145,8 @@
   cursor: pointer;
   padding: 0;
   font-family: 'Inter', monospace;
-  font-size: 0.56rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
+  font-size: 0.8125rem;
+  }
 .changePath:hover { color: var(--blue); }
 
 .friendFirstNote {
@@ -170,7 +162,7 @@
   font-family: 'Inter', Georgia, ui-serif, serif;
   font-size: 0.95rem;
 }
-.friendFirstNote span { color: var(--h-text-dim); font-size: 0.78rem; line-height: 1.45; }
+.friendFirstNote span { color: var(--h-text-dim); font-size: 0.8125rem; line-height: 1.45; }
 
 .stickerRow {
   display: flex;
@@ -180,21 +172,17 @@
 
 .sticker {
   font-family: 'Inter', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   background: var(--ink);
   color: var(--bg);
   padding: 0.3rem 0.75rem;
   border-radius: 0.2rem;
-  text-decoration: line-through;
+
 }
 
 .stickerGold {
   font-family: 'Inter', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   background: var(--gold);
   color: var(--ink);
   padding: 0.3rem 0.75rem;
@@ -226,8 +214,7 @@
   display: block;
   margin-top: 0.4rem;
   font-family: 'Inter', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
   color: var(--accent);
 }
 
@@ -240,9 +227,7 @@
 }
 .rulesTitle {
   font-family: 'Inter', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
   margin-bottom: 1rem;
 }
@@ -255,7 +240,7 @@
 .rule:last-child { border-bottom: none; padding-bottom: 0; }
 .ruleDot {
   font-family: 'Inter', monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--accent);
   flex-shrink: 0;
   margin-top: 0.05rem;
@@ -284,9 +269,7 @@
 
 .label {
   font-family: 'Inter', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
 }
 
@@ -310,7 +293,7 @@
 .ageRangeWrap { display: flex; align-items: center; gap: 0.6rem; }
 .ageSep {
   font-family: 'Inter', monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--h-text-faint);
   flex-shrink: 0;
 }
@@ -319,21 +302,21 @@
 .zipWrap .input { padding-right: 9rem; }
 .zipOk {
   position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%);
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.08em; color: var(--green);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--green);
 }
 .zipBad {
   position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%);
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.08em; color: var(--accent);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--accent);
 }
 .fieldError {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.06em; color: var(--accent); margin-top: 0.2rem;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--accent); margin-top: 0.2rem;
 }
 .formNote {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.08em; color: var(--h-text-faint);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--h-text-faint);
   text-align: center; margin-top: 0.75rem;
 }
 
@@ -352,8 +335,8 @@
 .verifySub { font-size: 0.88rem; color: var(--h-text-dim); line-height: 1.65; }
 .verifySub strong { color: var(--h-text); font-weight: 700; }
 .verifyNote {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.08em; color: var(--h-text-faint);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--h-text-faint);
 }
 
 .otpRow { display: flex; gap: 0.6rem; justify-content: center; }
@@ -376,14 +359,13 @@
 .otpBox:focus { border-color: var(--h-text); transform: scale(1.05); }
 .otpBoxError { border-color: #d94f3d !important; background: rgba(217, 79, 61, 0.07); color: #c0392b; }
 .otpError {
-  font-family: 'Inter', monospace; font-size: 0.68rem;
-  letter-spacing: 0.08em; color: var(--accent);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--accent);
 }
 
 .resendRow {
   display: flex; align-items: center; gap: 0.6rem;
-  font-family: 'Inter', monospace; font-size: 0.62rem; letter-spacing: 0.08em;
-}
+  font-family: 'Inter', monospace; font-size: 0.8125rem; }
 .resendTimer { color: var(--h-text-faint); }
 .resendDot { color: var(--h-text-faint); }
 .resendBtn {
@@ -409,14 +391,13 @@
 .quizLogo span { color: #c4302a; }
 .qMeta { display: flex; align-items: center; gap: 0.75rem; }
 .qDim {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   background: var(--accent-dim); color: var(--accent);
   padding: 0.25rem 0.6rem; border-radius: 0.2rem;
 }
 .qCount {
-  font-family: 'Inter', monospace; font-size: 0.62rem;
-  letter-spacing: 0.1em; color: var(--h-text-dim);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--h-text-dim);
 }
 
 .progressBar {
@@ -448,15 +429,14 @@
 .qOpt:hover { border-color: var(--h-text); color: var(--h-text); background: var(--h-surface-2); }
 .qOptSelected { border-color: var(--accent) !important; color: var(--h-text) !important; background: var(--accent-dim) !important; }
 .qKey {
-  font-family: 'Inter', monospace; font-size: 0.58rem;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   border: 1px solid currentColor; padding: 0.12rem 0.36rem;
   border-radius: 0.15rem; opacity: 0.5; flex-shrink: 0; margin-top: 0.14rem;
 }
 .qOptText { line-height: 1.5; }
 .qNav { display: flex; justify-content: space-between; align-items: center; }
 .qSkip {
-  font-family: 'Inter', monospace; font-size: 0.62rem;
-  letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   color: var(--h-text-faint); background: none; border: none;
   cursor: pointer; transition: color 0.15s; padding: 0;
 }
@@ -479,15 +459,14 @@
 }
 .loadingBar { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.7s ease; }
 .loadingStatus {
-  font-family: 'Inter', monospace; font-size: 0.62rem;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--h-text-dim);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--h-text-dim);
 }
 
 .resultWrap { max-width: 560px; width: 100%; padding-bottom: 3rem; }
 .resultHero { margin-bottom: 1.75rem; }
 .resultEyebrow {
-  font-family: 'Inter', monospace; font-size: 0.62rem;
-  letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   color: var(--h-text-dim); margin-bottom: 0.75rem;
 }
 .resultH1 {
@@ -498,8 +477,8 @@
 }
 .resultH1 em { font-style: italic; font-weight: 400; color: var(--accent); display: block; }
 .resultTag {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--gold);
   margin-top: 0.75rem; background: var(--gold-dim);
   display: inline-block; padding: 0.25rem 0.6rem; border-radius: 0.2rem;
 }
@@ -517,23 +496,22 @@
   display: flex; justify-content: space-between;
   align-items: center; margin-bottom: 1.4rem;
 }
-.profileTitle { font-size: 0.8rem; font-weight: 700; color: var(--h-text); text-transform: uppercase; letter-spacing: 0.06em; }
+.profileTitle { font-size: 0.8125rem; font-weight: 700; color: var(--h-text); }
 .profileLock {
-  font-family: 'Inter', monospace; font-size: 0.58rem;
-  letter-spacing: 0.08em; color: var(--h-text-dim); text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
+  color: var(--h-text-dim);
 }
 .dimRows { display: flex; flex-direction: column; gap: 1rem; }
 .dimRow { display: flex; align-items: center; gap: 0.9rem; }
 .blurred { filter: blur(5px); pointer-events: none; user-select: none; }
 .dimName {
-  font-family: 'Inter', monospace; font-size: 0.58rem;
-  letter-spacing: 0.07em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   color: var(--h-text-dim); width: 120px; flex-shrink: 0;
 }
 .dimBarBg { flex: 1; height: 3px; background: var(--h-surface-2); border-radius: 2px; overflow: hidden; }
 .dimBarFill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 1s ease; }
 .dimScore {
-  font-family: 'Inter', monospace; font-size: 0.6rem;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   color: var(--h-text-dim); width: 30px; text-align: right; flex-shrink: 0;
 }
 
@@ -542,8 +520,7 @@
   border-radius: 0.35rem; padding: 1.4rem; margin-bottom: 1.1rem;
 }
 .matchBadge {
-  font-family: 'Inter', monospace; font-size: 0.58rem;
-  letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: 'Inter', monospace; font-size: 0.8125rem;
   color: var(--green); margin-bottom: 0.5rem;
 }
 .matchTitle { font-size: 1rem; font-weight: 700; color: var(--h-text); margin-bottom: 0.4rem; }
@@ -559,7 +536,7 @@
   font-family: 'Inter', serif; font-size: 2rem;
   font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.3rem;
 }
-.unlockLabel { font-size: 0.8rem; color: var(--h-text-dim); line-height: 1.55; }
+.unlockLabel { font-size: 0.8125rem; color: var(--h-text-dim); line-height: 1.55; }
 
 /* ============================== mobile ============================== */
 @media (max-width: 768px) {
@@ -567,20 +544,20 @@
 
   .introHero { margin-bottom: 1.75rem; }
   .stickerRow { gap: .45rem; margin-bottom: 1rem; flex-wrap: wrap; }
-  .sticker, .stickerGold { font-size: .58rem; padding: .25rem .55rem; }
+  .sticker, .stickerGold { font-size: .8125rem; padding: .25rem .6rem; }
   .introH1 { font-size: clamp(2.5rem, 13vw, 3.8rem); margin-bottom: 1rem; }
   .introLede { font-size: .9rem; line-height: 1.6; }
-  .introLedeSub { font-size: .68rem; }
+  .introLedeSub { font-size: 0.8125rem; }
 
   .intentCard { grid-template-columns: 42px minmax(0, 1fr) 24px; gap: .7rem; min-height: 108px; padding: .85rem; border-radius: 18px; }
   .intentIcon { width: 40px; height: 40px; }
   .intentCopy strong { font-size: 1.05rem; }
-  .intentCopy > span:not(.intentEyebrow) { font-size: .76rem; }
+  .intentCopy > span:not(.intentEyebrow) { font-size: 0.8125rem; }
   .detailsHeader { margin-bottom: 1.2rem; }
 
   .rulesBlock { padding: 1rem 1.1rem; margin-bottom: 1.5rem; }
   .rule { padding: .5rem 0; gap: .65rem; }
-  .ruleText { font-size: .78rem; line-height: 1.5; }
+  .ruleText { font-size: 0.8125rem; line-height: 1.5; }
 
   .formTitle { font-size: 1.2rem; margin-bottom: 1rem; }
   .fieldGrid { grid-template-columns: 1fr; gap: .85rem; }
@@ -596,8 +573,8 @@
 
   .quizTop { margin-bottom: 1.25rem; }
   .quizLogo { font-size: 1rem; }
-  .qDim { font-size: .55rem; padding: .2rem .5rem; }
-  .qCount { font-size: .58rem; }
+  .qDim { font-size: 0.8125rem; padding: .2rem .5rem; }
+  .qCount { font-size: 0.8125rem; }
   .progressBar { margin-bottom: 1.75rem; }
   .qText { font-size: 1.15rem; line-height: 1.3; margin-bottom: 1.5rem; }
   .qOptions { gap: .5rem; margin-bottom: 1.75rem; }
@@ -612,7 +589,7 @@
   .resultDescCard { padding: 1.25rem; }
   .resultDesc { font-size: .85rem; line-height: 1.65; }
   .profileCard { padding: 1.25rem; }
-  .dimName { width: 90px; font-size: .54rem; }
+  .dimName { width: 90px; font-size: 0.8125rem; }
   .unlockCard { flex-direction: column; align-items: flex-start; gap: .85rem; padding: 1.1rem 1.25rem; }
   .unlockPrice { font-size: 1.75rem; }
 }
@@ -638,3 +615,11 @@
 /* December 2026: no icon column on path cards; sentence-case labels, no tracked caps. */
 .intentCard,.intentCard{grid-template-columns:minmax(0,1fr) 24px!important}
 .intentEyebrow,.sticker,.stickerGold,.label,.qDim,.resultEyebrow,.profileTitle,.profileLock,.matchBadge,.pathPill,.resendBtn,.resendTimer,.qSkip,.formNote,.verifyNote{text-transform:none!important;letter-spacing:0!important}
+
+/* December 2026 round two: calm first screen. The selection mark is a plain
+   radio dot, the "next" line is ordinary text, and the disabled button reads
+   as waiting rather than broken. */
+.intentCopy em{font-family:var(--font-ui)!important;font-size:13px!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important;color:var(--h-text-dim)!important}
+.intentCheck{width:22px!important;height:22px!important;border:2px solid var(--h-border);background:var(--h-surface)!important;box-sizing:border-box}
+.intentCardSelected .intentCheck{border:6px solid #d6392f;background:#fff!important}
+.intentWrap :global(.btn-primary):disabled{background:var(--h-surface-2);color:var(--h-text-dim);border-color:var(--h-border);opacity:1;cursor:default;box-shadow:none}

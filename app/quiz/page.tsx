@@ -17,7 +17,7 @@ import { readStoredAcquisition } from '@/lib/acquisition'
 import { loadQuizProfile } from '@/lib/quiz-profile-loader'
 import styles from './quiz.module.css'
 
-type Screen = 'intro' | 'details' | 'verify' | 'save-error' | 'quiz-intro' | 'quiz' | 'vibes-intro' | 'vibes' | 'rapid-intro' | 'rapid' | 'love-preferences' | 'partner-intro' | 'partner' | 'attach-intro' | 'attach' | 'values-intro' | 'values' | 'loading' | 'result' | 'love-done'
+type Screen = 'intro' | 'details' | 'verify' | 'save-error' | 'quiz-intro' | 'quiz' | 'vibes-intro' | 'vibes' | 'rapid-intro' | 'rapid' | 'love-preferences' | 'partner-intro' | 'partner' | 'attach-intro' | 'attach' | 'values-intro' | 'values' | 'loading' | 'reveal' | 'result' | 'love-done'
 
 interface FormData {
   name: string; age: string; gender: string; seek: string
@@ -300,6 +300,10 @@ function QuizInner() {
   const formValid = form.name.trim() && parseInt(form.age) >= 18 && form.gender && lovePreferenceValid &&
     emailValid && zipStatus === 'valid'
   const otpComplete = otp.every(d => d !== '')
+  const coreAnswersComplete = !!archetype &&
+    answers.length === QUESTIONS.length &&
+    vibeAnswers.length === VIBE_QUESTIONS.length &&
+    rapidAnswers.length === RAPID_FIRE.length
 
   function continueFromIntent() {
     if (!intent) return
@@ -314,7 +318,10 @@ function QuizInner() {
         ageMax: '99',
       }))
     }
-    setScreen('details')
+    // Quiz first: new people answer and see their type before giving an email.
+    // If they already finished the questions (and came back to change path),
+    // go straight to saving.
+    setScreen(coreAnswersComplete ? 'details' : 'quiz-intro')
   }
 
   function handleZip(z: string) {
@@ -387,12 +394,7 @@ function QuizInner() {
         // This avoids re-running the quiz and hitting a duplicate-email
         // 409 at /api/submit.
         if (data.needsQuiz) {
-          if (
-            coreSaveError && archetype &&
-            answers.length === QUESTIONS.length &&
-            vibeAnswers.length === VIBE_QUESTIONS.length &&
-            rapidAnswers.length === RAPID_FIRE.length
-          ) {
+          if (archetype && coreAnswersComplete) {
             setCoreSaveError(false)
             setScreen('loading')
             void submitCore(scores, archetype, vibeAnswers, rapidAnswers)
@@ -643,10 +645,16 @@ function QuizInner() {
     setRapidAnswers(newAnswers)
     setRapidSelected(null)
     if (currentRapidQ + 1 >= RAPID_FIRE.length) {
+      if (!isRetake) {
+        // New signup: no account yet. Show the type, then ask for details and
+        // email to save it. verifyOtp submits these answers.
+        setScreen('reveal')
+        return
+      }
       setScreen('loading')
       submitCore(scores, archetype!, vibeAnswers, newAnswers)
     } else { setCurrentRapidQ(q => q + 1) }
-  }, [rapidAnswers, currentRapidQ, submitCore, scores, archetype, vibeAnswers])
+  }, [rapidAnswers, currentRapidQ, submitCore, scores, archetype, vibeAnswers, isRetake])
   function skipRapid() { advanceRapid(-1) }
 
   useEffect(() => {
@@ -721,10 +729,6 @@ function QuizInner() {
         <div className={styles.screen}>
           <div className={styles.intentWrap}>
             <div className={styles.introHero}>
-              <div className={styles.stickerRow}>
-                <span className={styles.sticker}>No swiping</span>
-                <span className={styles.stickerGold}>Choose your path</span>
-              </div>
               <h1 className={styles.introH1}>
                 What are you<br />here to <em>find?</em>
               </h1>
@@ -752,7 +756,7 @@ function QuizInner() {
                       <span>{option.body}</span>
                       <em>{option.next}</em>
                     </span>
-                    <span className={styles.intentCheck}>{selected ? '✓' : '→'}</span>
+                    <span className={styles.intentCheck} aria-hidden="true" />
                   </button>
                 )
               })}
@@ -777,7 +781,7 @@ function QuizInner() {
               </div>
               <h1 className={styles.detailsTitle}>About you</h1>
               <p className={styles.detailsLede}>
-                Next: verify your email, then answer your profile questions.
+                {coreAnswersComplete ? 'Verify your email to save your type and profile.' : 'Next: verify your email, then answer your profile questions.'}
                 {friendOnly
                   ? ' Dating preferences stay out of your Friend-first signup.'
                   : ' Love preferences help us avoid showing you people outside your range.'}
@@ -1091,7 +1095,7 @@ function QuizInner() {
                 {currentQ + 1 === QUESTIONS.length ? 'Finish' : 'Next'}
               </button>
             </div>
-            <button type="button" className="btn-ghost" onClick={saveCoreDraft}>Save core answers for later</button>
+            {form.email && <button type="button" className="btn-ghost" onClick={saveCoreDraft}>Save core answers for later</button>}
             <p role="status" className={styles.draftStatus}>{draftStatus}</p>
           </div>
         </div>
@@ -1301,6 +1305,26 @@ function QuizInner() {
             <div className={styles.qNav}>
               <button className={styles.qSkip} onClick={skipRapid}>No preference</button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {screen === 'reveal' && archetype && (
+        <div className={styles.screen}>
+          <div className={styles.resultWrap}>
+            <div className={styles.resultHero}>
+              <p className={styles.resultEyebrow}>Your personality snapshot</p>
+              <h1 className={styles.resultH1}>You are<br /><em>{archetype.name}.</em></h1>
+              <p className={styles.resultTag}>{archetype.tag}</p>
+            </div>
+            <div className={styles.resultDescCard}>
+              <p className={styles.resultDesc}>{archetype.desc}</p>
+            </div>
+            <p className={styles.formNote}>Add a few details and verify your email to keep your type and get matched. Nothing is saved until you do.</p>
+            <button className="btn-primary" onClick={() => setScreen('details')}
+              style={{width:'100%',justifyContent:'center',marginTop:'1rem'}}>
+              Save my type
+            </button>
           </div>
         </div>
       )}
