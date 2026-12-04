@@ -183,6 +183,6 @@ test('profile hydration uses one Eastern date label across the server and Androi
   assert.match(page, /timeZone: 'America\/New_York'/);
   assert.match(page, /profileDateLabel=\{profileDateLabel\}/);
   assert.match(shell, /profileDateLabel=\{profileDateLabel\}/);
-  assert.match(dashboard, /your profile · \{profileDateLabel\}/);
+  assert.match(dashboard, /your profile · \{profileDateLabel\}/i);
   assert.doesNotMatch(dashboard, /new Date\(\)\.toLocaleDateString/);
 });

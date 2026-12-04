@@ -359,15 +359,7 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
   await page.goto('/quiz');
   await page.getByRole('radio', {name:/I want more people around me/}).click();
   await page.getByRole('button', {name:'Continue with Friend Line'}).click();
-  await page.getByLabel('First name', {exact:true}).fill('QA');
-  await page.getByLabel('Age', {exact:true}).fill('30');
-  await page.getByLabel('How do you describe yourself?').selectOption('nb');
-  await page.getByLabel('ZIP code').fill('02116');
-  await page.getByLabel('Email', {exact:true}).fill('story@example.test');
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button', {name:'Verify my email'}).click();
-  for (let i=1;i<=6;i++) await page.getByLabel(`Verification code digit ${i}`).fill('1');
-  await page.getByRole('button', {name:'Confirm code'}).click();
+  // Quiz first: answers and the type come before any account details.
   await page.getByRole('button', {name:'Start',exact:true}).click();
   await page.locator('[data-core-answer]').first().click();
   await expect(page.getByText('2/12', {exact:true})).toBeVisible();
@@ -377,6 +369,18 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
   for (let i=0;i<6;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
   await page.getByRole('button', {name:'Let’s go',exact:true}).click();
   for (let i=0;i<8;i++) await page.getByRole('button', {name:'No preference',exact:true}).click();
+  await expect(page.getByRole('heading', {name:/The Honest Eccentric/})).toBeVisible();
+  expect(submitted).toBeUndefined();
+  await page.getByRole('button', {name:'Save my type',exact:true}).click();
+  await page.getByLabel('First name', {exact:true}).fill('QA');
+  await page.getByLabel('Age', {exact:true}).fill('30');
+  await page.getByLabel('How do you describe yourself?').selectOption('nb');
+  await page.getByLabel('ZIP code').fill('02116');
+  await page.getByLabel('Email', {exact:true}).fill('story@example.test');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', {name:'Verify my email'}).click();
+  for (let i=1;i<=6;i++) await page.getByLabel(`Verification code digit ${i}`).fill('1');
+  await page.getByRole('button', {name:'Confirm code'}).click();
   await expect(page.getByRole('button', {name:'Save story image'})).toBeVisible();
   expect(submitted).toMatchObject({archetype:'The Honest Eccentric',score_honesty:4,score_emotionality:4,score_extraversion:4,score_agreeableness:4,score_conscientiousness:4,score_openness:4});
   const downloadPromise = page.waitForEvent('download');

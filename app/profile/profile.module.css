@@ -38,8 +38,7 @@
 .navBrand {
   font-weight: 800;
   font-size: 1.125rem;
-  letter-spacing: 0.05em;
-}
+  }
 
 .navLinks {
   display: flex;
@@ -48,9 +47,7 @@
 }
 
 .navLink {
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
   text-decoration: none;
   transition: color 0.15s;
@@ -79,8 +76,7 @@
   text-transform: lowercase;
   color: var(--h-text-dim);
   margin: 0 0 3.5rem;
-  letter-spacing: 0.02em;
-}
+  }
 
 .quizBanner {
   background: var(--h-surface);
@@ -109,9 +105,7 @@
   padding: 0.625rem 1.25rem;
   border-radius: 999px;
   text-decoration: none;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -163,9 +157,7 @@
 
 .qualityEyebrow {
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
   margin-bottom: 0.45rem;
 }
@@ -188,10 +180,8 @@
   background: var(--h-surface-2);
   color: var(--h-text-dim);
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+  font-size: 0.8125rem;
+  }
 
 .qualityList {
   display: flex;
@@ -209,7 +199,7 @@
   padding: 0.42rem 0.7rem;
   background: color-mix(in srgb, var(--h-surface) 84%, var(--blue-pale));
   color: var(--h-text-dim);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .qualityItemDone {
@@ -228,9 +218,7 @@
 }
 
 .sectionLabel {
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
   margin-bottom: 1.5rem;
   font-weight: 600;
@@ -273,7 +261,7 @@
 
 .photoPlaceholder {
   color: var(--h-text-faint);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-style: italic;
 }
 
@@ -284,9 +272,7 @@
   background: #d6392f;
   color: #fff;
   padding: 0.75rem 1.5rem;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
   font-weight: 600;
   border-radius: 999px;
   transition: all 0.15s;
@@ -300,10 +286,9 @@
 .galleryBlock { margin-top: 1.25rem; }
 .galleryHead { margin-bottom: 0.6rem; }
 .galleryTitle {
-  font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.2em;
-  color: var(--h-text-dim); font-weight: 600;
+  font-size: 0.8125rem; color: var(--h-text-dim); font-weight: 600;
 }
-.galleryHint { color: var(--h-text-faint); text-transform: none; letter-spacing: 0.02em; font-weight: 400; font-style: italic; }
+.galleryHint { color: var(--h-text-faint); text-transform: none; font-weight: 400; font-style: italic; }
 .galleryGrid { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .galleryItem {
   position: relative; width: 92px; height: 92px; border-radius: 12px;
@@ -329,8 +314,7 @@
 .galleryAdd {
   width: 92px; height: 92px; border-radius: 12px; border: 1.5px dashed var(--h-border);
   background: var(--h-surface); color: var(--blue); cursor: pointer; display: flex;
-  align-items: center; justify-content: center; font-size: 0.7rem;
-  text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+  align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 600;
 }
 .galleryAdd:hover { border-color: var(--blue); background: var(--h-surface-2); }
 
@@ -391,11 +375,9 @@
 .relaunchBanner span {
   color: var(--blue);
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.56rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
+  }
 
 .relaunchBanner strong {
   color: var(--h-text);
@@ -409,7 +391,7 @@
   max-width: 68ch;
   margin: 0;
   color: var(--h-text-dim);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 
@@ -421,17 +403,13 @@
   color: var(--h-text-dim);
   padding: 0.35rem 0.6rem;
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.52rem;
+  font-size: 0.8125rem;
   font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+  }
 
 .label {
   display: block;
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  font-size: 0.8125rem;
   margin-bottom: 0.5rem;
   color: var(--h-text-dim);
   font-weight: 600;
@@ -475,7 +453,7 @@
 
 .checkbox input { accent-color: var(--blue); width: 16px; height: 16px; }
 
-.charCount { font-size: 0.6875rem; color: var(--h-text-faint); text-align: right; margin-top: 0.4rem; letter-spacing: 0.05em; }
+.charCount { font-size: 0.8125rem; color: var(--h-text-faint); text-align: right; margin-top: 0.4rem; }
 
 .promptBlock {
   margin: 0 0 1.75rem;
@@ -492,7 +470,7 @@
   gap: 1rem;
   margin-bottom: 0.85rem;
   color: var(--h-text-faint);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
 }
 
 .promptHead .label { margin-bottom: 0.25rem; }
@@ -513,7 +491,7 @@
   align-items: center;
   justify-content: space-between;
   color: var(--h-text-faint);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
 }
 
 .promptActions button,
@@ -531,10 +509,8 @@
 .promptAdd {
   margin-top: 0.85rem;
   color: var(--blue);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   text-decoration: none;
 }
 
@@ -547,9 +523,7 @@
 }
 
 .personalityLabel {
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
+  font-size: 0.8125rem;
   opacity: 0.5;
   margin-bottom: 0.5rem;
   font-weight: 600;
@@ -580,9 +554,7 @@
   color: #fff;
   border: none;
   padding: 0.9rem 2rem;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
   font-weight: 600;
   border-radius: 999px;
   cursor: pointer;
@@ -603,9 +575,7 @@
 .accountSection { border-top: 1px solid var(--h-border); padding-top: 2rem; margin-top: 3rem; }
 
 .accountTitle {
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
   margin-bottom: 1.25rem;
   font-weight: 600;
@@ -648,9 +618,7 @@
 .dashHeroLeft { display: flex; flex-direction: column; gap: 1rem; }
 .dashEyebrow {
   font-family: 'Inter', monospace, ui-monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
 }
 .dashGreet {
@@ -694,9 +662,7 @@
 }
 .dashArchetypeKick {
   font-family: 'Inter', monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   opacity: 0.55;
 }
 .dashArchetypeName {
@@ -706,9 +672,7 @@
 }
 .dashArchetypeTag {
   font-family: 'Inter', monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
   margin-top: 0.4rem;
 }
@@ -754,9 +718,7 @@
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
   font-family: 'Inter', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
   cursor: pointer;
   background: transparent;
@@ -789,9 +751,7 @@
   border-radius: 999px;
   text-decoration: none;
   font-family: 'Inter', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -835,17 +795,13 @@
 }
 .dashStatHint {
   font-family: 'Inter', monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   opacity: 0.55;
 }
 
 .dashSectionLabel {
   font-family: 'Inter', monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
   margin-bottom: 1rem;
   display: flex;
@@ -923,9 +879,7 @@
 .dashBasicItem:last-child { border-right: none; }
 .dashBasicK {
   font-family: 'Inter', monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
 }
 .dashBasicV {
@@ -951,9 +905,7 @@
 .hexacoLabel {
   flex: 0 0 8.5rem;
   font-family: 'Inter', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
 }
 .hexacoTrack {
@@ -973,20 +925,18 @@
   flex: 0 0 1.8rem;
   text-align: right;
   font-family: 'Inter', monospace;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   color: var(--blue);
   font-weight: 600;
 }
 @media (max-width: 520px) {
-  .hexacoLabel { flex-basis: 6.5rem; font-size: 0.52rem; }
+  .hexacoLabel { flex-basis: 6.5rem; font-size: 0.8125rem; }
 }
 
 .dashTagRow { display: flex; flex-direction: column; gap: 0.6rem; }
 .dashTagHead {
   font-family: 'Inter', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
 }
 .dashTagList { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -994,10 +944,9 @@
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-family: 'Inter', monospace;
-  letter-spacing: 0.02em;
-}
+  }
 
 .dashPrefs {
   background: var(--h-surface);
@@ -1012,7 +961,7 @@
   padding: 0.5rem 0;
   border-bottom: 1px solid rgba(38,22,28,0.1);
   font-family: 'Inter', monospace;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   color: var(--h-text-dim);
 }
 .dashPrefRow:last-child { border-bottom: none; padding-bottom: 0; }
@@ -1037,9 +986,7 @@
   padding: 0.9rem 1.75rem;
   border-radius: 999px;
   font-family: 'Inter', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
@@ -1118,7 +1065,7 @@
     border-radius: 999px;
     background: var(--h-surface);
     padding: 0.48rem 0.7rem;
-    font-size: 0.56rem;
+    font-size: 0.8125rem;
   }
   .editTop {
     margin-bottom: 1rem;
@@ -1181,9 +1128,7 @@
 }
 .editEyebrow {
   font-family: 'Inter', monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--blue);
   margin-bottom: 0.4rem;
 }
@@ -1207,9 +1152,7 @@
   padding: 0.6rem 1rem;
   border-radius: 999px;
   font-family: 'Inter', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -1219,7 +1162,6 @@
   font-family: 'Inter', ui-serif, serif;
   font-style: italic;
   text-transform: none;
-  letter-spacing: 0.02em;
   color: var(--h-text-faint);
   font-weight: 400;
 }
@@ -1243,9 +1185,7 @@
   padding: 0.9rem 1.5rem;
   border-radius: 999px;
   font-family: 'Inter', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -1277,8 +1217,7 @@
   gap: 0.35rem;
   padding: 0.35rem 0.75rem;
   font-family: 'Inter', monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
+  font-size: 0.8125rem;
   border-radius: 999px;
   border: 1px solid;
   white-space: nowrap;
@@ -1316,10 +1255,8 @@
   color: var(--h-accent);
   padding: 0.35rem 0.65rem;
   font-family: 'Inter', monospace;
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -1333,14 +1270,12 @@
   top: 50%;
   transform: translateY(-50%);
   font-family: 'Inter', ui-monospace, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--h-text-faint);
   pointer-events: none;
 }
 
-.page{background:var(--h-bg);font-family:var(--font-ui)}.title{font-family:var(--font-display);font-style:normal;font-weight:650;letter-spacing:-.05em;line-height:1.08;font-size:clamp(2.4rem,6vw,3.5rem)}.navLinks{gap:12px;flex-wrap:wrap}.navLink{font-family:var(--font-ui);letter-spacing:0;text-transform:none;font-size:.8rem;min-height:44px;display:inline-flex;align-items:center}.subtitle{text-transform:none;line-height:1.6}
+.page{background:var(--h-bg);font-family:var(--font-ui)}.title{font-family:var(--font-display);font-style:normal;font-weight:650;letter-spacing:-.05em;line-height:1.08;font-size:clamp(2.4rem,6vw,3.5rem)}.navLinks{gap:12px;flex-wrap:wrap}.navLink{font-family:var(--font-ui);letter-spacing:0;text-transform:none;font-size: 0.8125rem;min-height:44px;display:inline-flex;align-items:center}.subtitle{text-transform:none;line-height:1.6}
 
 .settingsOverview{margin:32px 0;padding:24px;border:1px solid var(--h-border);border-radius:18px;background:var(--h-surface)}.settingsOverview h2{font:600 28px var(--font-display);letter-spacing:-.04em}.settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.settingsGrid article{padding:18px;background:var(--h-surface-2);border-radius:12px}.settingsGrid h3{font:600 18px var(--font-display);margin:0 0 10px}.settingsGrid p{font-size:14px;line-height:1.6;color:var(--h-text-dim)}.settingsGrid a{display:block;min-height:44px;align-content:center;color:var(--h-text);font-size:14px;text-underline-offset:4px}.settingsJump{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.settingsJump a{padding:12px;border:1px solid var(--h-border);border-radius:10px;color:var(--h-text);font-size:14px}.section,.accountSection{scroll-margin-top:calc(var(--app-top-nav-height) + 24px)}@media(max-width:600px){.settingsGrid{grid-template-columns:1fr}.settingsOverview{padding:18px}}
 
