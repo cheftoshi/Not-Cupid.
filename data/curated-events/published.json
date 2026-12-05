@@ -162,13 +162,13 @@
     "facts": {
       "id": "hongkong-night-20261205",
       "city": "boston",
-      "title": "Hong Kong Night: crafts, games and community market (register)",
+      "title": "Hong Kong Night: crafts, games and community market (free; no registration required)",
       "venue": "The Foundry, 101 Rogers St, Cambridge",
       "startsAt": "2026-12-05T18:30:00-05:00",
       "category": "arts",
-      "sourceUrl": "https://www.eventbrite.com/e/hong-kong-night-tickets-2004692228420",
-      "sourceLabel": "New England Hong Kong Festival / Eventbrite",
-      "sourceCheckedAt": "2026-12-04T13:46:33.153800+00:00",
+      "sourceUrl": "https://www.newenglandhkfest.com/",
+      "sourceLabel": "New England Hong Kong Festival",
+      "sourceCheckedAt": "2026-12-05T13:23:56.427Z",
       "price": {
         "min": 0,
         "max": 0,
@@ -178,9 +178,9 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "7d3b4dedb02c455acfdde83fb21100c1725a757d3652f767c351ada943ac314e",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
+    "reviewedAt": "2026-12-05T13:23:56.427Z",
+    "reviewDigest": "3ab8ed6cbe8232ec1587b91c9cbb68265d19e4e2581fa3e28dd0102f9a63ffe0",
+    "publishedAt": "2026-12-05T13:23:56.427Z",
     "expiresAt": "2026-12-05T23:30:00.000Z"
   },
   {
