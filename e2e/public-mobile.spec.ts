@@ -220,6 +220,26 @@ test('login remains usable with the software keyboard viewport', async ({ page }
   await expect(page.getByRole('button', { name: /send code/i })).toBeInViewport();
 });
 
+test('public footer exposes Law Enforcement with keyboard focus and no horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const law = footer.getByRole('link', { name: 'Law Enforcement', exact: true });
+  await expect(law).toBeVisible();
+  await expect(law).toHaveAttribute('href', '/law-enforcement');
+  await expect(footer.getByRole('link', { name: 'Terms', exact: true })).toHaveAttribute('href', '/terms');
+  await expect(footer.getByRole('link', { name: 'Safety', exact: true })).toHaveAttribute('href', '/safety');
+  await page.keyboard.press('Tab');
+  await law.focus();
+  await expect(law).toBeFocused();
+  await expect(law).toHaveCSS('outline-style', 'solid');
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewportWidth + 1);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/law-enforcement$/);
+  await expect(page.getByRole('heading', { name: 'Law Enforcement Requests' })).toBeVisible();
+});
+
 test('public trust surfaces have no serious automated accessibility violations', async ({ page }) => {
   await page.goto('/privacy');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

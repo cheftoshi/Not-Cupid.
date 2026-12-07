@@ -53,6 +53,6 @@
     "@capacitor/cli": {
       "tar": "8.0.5"
     },
-    "cross-spawn": "7.1.0"
+    "cross-spawn": "7.1.1"
   }
 }
