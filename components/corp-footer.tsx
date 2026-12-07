@@ -48,6 +48,7 @@ export default function CorpFooter() {
           { label: 'Safety', href: '/safety' },
           { label: 'Privacy', href: '/privacy' },
           { label: 'Terms', href: '/terms' },
+          { label: 'Law Enforcement', href: '/law-enforcement' },
           { label: 'Contact', href: 'mailto:match@notcupid.com' },
         ].map((l) => (
           <a
