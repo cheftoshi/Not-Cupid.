@@ -1,27 +1,6 @@
 [
   {
     "facts": {
-      "id": "open-newbury-20261206",
-      "city": "boston",
-      "title": "Open Newbury Holiday Stroll (weather-dependent; purchases separate)",
-      "startsAt": "2026-12-06T10:00:00-05:00",
-      "category": "outdoors",
-      "venue": "Newbury Street, Berkeley Street to Massachusetts Avenue, Boston",
-      "sourceUrl": "https://www.boston.gov/departments/transportation/open-newbury-street",
-      "sourceLabel": "City of Boston Transportation",
-      "sourceCheckedAt": "2026-12-06T13:50:15.020514+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "81a22bf29a58bf1ef11ec4d11a2657cc4c2993b5ce84a519606d96058d65a8f0",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-06T15:00:00.000Z"
-  },
-  {
-    "facts": {
       "id": "cambridge-knit-20261208",
       "city": "boston",
       "title": "Sit 'n' Knit: bring your fiber project",
@@ -30,7 +9,7 @@
       "category": "arts",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/2026/12/08/sitnknitmain",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-06T13:50:14.215376+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.060585+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -40,9 +19,9 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "5aee09c845197ef8d0a029be1b1d7f68920a1fb4d6bf722e014b138848359971",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "a63ed13174780ac6c73645ac57ad8daedfe8bbbaa42157de57821eebab3640f8",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
     "expiresAt": "2026-12-08T19:30:00.000Z"
   },
   {
@@ -55,7 +34,7 @@
       "category": "community",
       "sourceUrl": "https://thayerpubliclibrary.libcal.com/event/16896698",
       "sourceLabel": "Thayer Public Library",
-      "sourceCheckedAt": "2026-12-06T13:50:14.243897+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.178301+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -65,10 +44,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "d716570f416f5049e93445e0585a3d242238882831806758f678a877e8111923",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:50:14.243Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "cea6e31e507b5e95dee8172d778456746742325b802ff9a7595e02d0eda90c0b",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:22.178Z"
   },
   {
     "facts": {
@@ -80,15 +59,15 @@
       "category": "community",
       "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a08befff56bd86e00b027d3",
       "sourceLabel": "Boston Public Library",
-      "sourceCheckedAt": "2026-12-06T13:50:15.266548+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.982257+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "2d080cc2ac96eb2d13816b7c7099a986151e5efc804bd771bf26d999b78f36e8",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "016d6917023093a6270a5a6a668ab37d926230f34f81fe8ccb796a1c02766799",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
     "expiresAt": "2026-12-07T18:30:00.000Z"
   },
   {
@@ -101,7 +80,7 @@
       "category": "music",
       "sourceUrl": "https://www.wgbh.org/events/gbh-jazz-night-with-john-baboian-trio",
       "sourceLabel": "GBH",
-      "sourceCheckedAt": "2026-12-06T13:50:15.175579+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.879086+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -111,10 +90,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "cfa5c00d3358d9f775562f5e7a0478c5f17b77c349a09e1a4d60ad9d5b72cec4",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:50:15.175Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "42aae79688af944c941d1b93b2399eb1fb210247d3456d5ee021e7b0e0ef3867",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:22.879Z"
   },
   {
     "facts": {
@@ -126,16 +105,16 @@
       "category": "arts",
       "sourceUrl": "https://www.bazaar.culturalsurvival.org/boston",
       "sourceLabel": "Cultural Survival",
-      "sourceCheckedAt": "2026-12-06T13:50:15.516719+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.015814+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "1414a18058063c64fe828dfc992c55a81085ac518c1eccee7e7fe7a2f5b7e0d8",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:50:15.516Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "bf0eebd1de09e14bac4ccd8226919dc5e5177f2740a9c01c5ba84d8e3cd304ee",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.015Z"
   },
   {
     "facts": {
@@ -147,7 +126,7 @@
       "category": "arts",
       "sourceUrl": "https://somervilleartscouncil.org/events/lantern-workshop-2/",
       "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-06T13:51:16.507135+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.465131+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -157,10 +136,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "5c9386a00a6f0986710775dfd631d362bcfcb55b94b7084045534074587506f3",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:51:16.507Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "821fec802cb781a28f7b2da317646f48ebe625b1491d769e5c263a23833b9ee0",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.465Z"
   },
   {
     "facts": {
@@ -172,16 +151,16 @@
       "category": "community",
       "sourceUrl": "https://bostonshogi.com/",
       "sourceLabel": "Boston Shogi Association",
-      "sourceCheckedAt": "2026-12-06T13:51:16.507135+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.403210+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "e04340123845bf5199dabb5fc90a22e3850120e1e93b10f9481e3e01290cc20e",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:51:16.507Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "98d05f9dafb1d49746d91f3e365b589082ff2a2264d271cc6ac5a7d03498579d",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.403Z"
   },
   {
     "facts": {
@@ -193,16 +172,16 @@
       "category": "community",
       "sourceUrl": "https://www.meetup.com/unplugged-boston/events/316556870/",
       "sourceLabel": "Unplugged Gaming Boston / Meetup",
-      "sourceCheckedAt": "2026-12-06T13:51:16.507135+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.568394+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "bfbcfb1f9a4e35e6767c03f6b4a1a1b3f806095fa3c2ddc0b07f35bdeac266d0",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
-    "expiresAt": "2026-12-09T13:51:16.507Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "37e9cc6e54d5b879a3535b189c0d8f0c1fca9e56c5f785a3101ef91f97da0a3a",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.568Z"
   },
   {
     "facts": {
@@ -214,7 +193,7 @@
       "category": "arts",
       "sourceUrl": "https://somervilleartscouncil.org/events/arts-gathering/",
       "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-06T13:51:16.507135+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.659611+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -224,9 +203,9 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-06T13:51:16.778Z",
-    "reviewDigest": "9e79b8ff6ea2fc531b25586f5089e978cf790b781f533b2b421b1024eac55030",
-    "publishedAt": "2026-12-06T13:51:16.778Z",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "b3ad98fc673fe62486856f82afdb84a44416ad91add5afe65c719869267f1562",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
     "expiresAt": "2026-12-08T23:00:00.000Z"
   }
 ]
