@@ -1,232 +1,6 @@
 [
   {
     "facts": {
-      "id": "bpm-tour-20261204",
-      "city": "boston",
-      "title": "Boston Public Market tour (free; limited capacity)",
-      "venue": "Info Desk by main entrance, Boston Public Market, 100 Hanover St",
-      "startsAt": "2026-12-04T11:00:00-05:00",
-      "category": "food",
-      "sourceUrl": "https://bostonpublicmarket.org/bpm-events/boston-public-market-tour/2026-12-04/",
-      "sourceLabel": "Boston Public Market",
-      "sourceCheckedAt": "2026-12-04T13:46:30.988638+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "442c81083b4a3816c7a012fe00ffc5e6add7736e58c7082c1d3b85cf25f232ad",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-04T16:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "fenway-walk-20261204",
-      "city": "boston",
-      "title": "Fenway community walk (check organizer weather updates)",
-      "venue": "Fenway Community Center, 1282 Boylston St #123, Boston (Jersey St entrance)",
-      "startsAt": "2026-12-04T12:00:00-05:00",
-      "category": "outdoors",
-      "sourceUrl": "https://fenwaycommunitycenter.org/calendar/community-walk/2026-12-04/",
-      "sourceLabel": "Fenway Community Center",
-      "sourceCheckedAt": "2026-12-04T13:46:32.887350+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "c473de714eab61338b9671146d94a3fc4cb1984489325c93d10378eaf09ca9e7",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-04T17:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "fenway-bingo-20261204",
-      "city": "boston",
-      "title": "Community Bingo (all ages)",
-      "venue": "Fenway Community Center, 1282 Boylston St #123, Boston (Jersey St entrance)",
-      "startsAt": "2026-12-04T12:30:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://fenwaycommunitycenter.org/calendar/bingo-16/2026-12-04/",
-      "sourceLabel": "Fenway Community Center",
-      "sourceCheckedAt": "2026-12-04T13:46:33.164650+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "a8694d3216274f98cd64c3be874427ecc07b29700e7f418deb084964f226a410",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-04T17:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "bpm-trivia-20261204",
-      "city": "boston",
-      "title": "Holiday Movie Trivia (first-come seating; purchases separate)",
-      "venue": "The HUB, Boston Public Market, 100 Hanover St, Boston",
-      "startsAt": "2026-12-04T18:00:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://www.eventbrite.com/e/holiday-movie-trivia-at-boston-public-market-tickets-2003739058463",
-      "sourceLabel": "Boston Public Market / Eventbrite",
-      "sourceCheckedAt": "2026-12-04T13:46:31.590007+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "4365c64b375ea45d450bc919cb1f3ef597555e9dd5e98b9af476e9e76fa24fcd",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-04T23:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "siren-laboum-20261204",
-      "city": "boston",
-      "title": "Siren x LaBoum: queer dance night (21+, $5 door)",
-      "venue": "Jeanie Johnston Pub, 144 South St, Jamaica Plain",
-      "startsAt": "2026-12-04T21:00:00-05:00",
-      "category": "music",
-      "sourceUrl": "https://partiful.com/e/8Glun2PCKbYVblQuOdsO",
-      "sourceLabel": "Siren / Partiful",
-      "sourceCheckedAt": "2026-12-04T13:46:32.056296+00:00",
-      "price": {
-        "min": 5,
-        "max": 5,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "77fb27939c78b463683cc7fec13e1e367ae1b9e22fffc977e67b8edb66528a04",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-05T02:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "somerville-winter-market-20261205",
-      "city": "boston",
-      "title": "Somerville Winter Farmers Market (purchases separate)",
-      "startsAt": "2026-12-05T09:30:00-05:00",
-      "category": "food",
-      "venue": "Arts at the Armory, 191 Highland Avenue, Somerville",
-      "sourceUrl": "https://www.somwintermarket.org/faqs",
-      "sourceLabel": "Somerville Winter Farmers Market",
-      "sourceCheckedAt": "2026-12-04T13:46:32.260685+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "fd1088677cd204503d8bed180b473370199d157af5c61d92373779aae9c5d112",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-05T14:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "roslindale-chess-20261205",
-      "city": "boston",
-      "title": "Chess Club: learn and play (all ages)",
-      "venue": "Roslindale Branch Library, 4246 Washington St, Boston",
-      "startsAt": "2026-12-05T10:00:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a207db24407827f8aa26709",
-      "sourceLabel": "Boston Public Library",
-      "sourceCheckedAt": "2026-12-04T13:46:32.858333+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "71106d76205911be372106fcf86d5a9a781377a649ce3774672389a5d8ebd670",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-05T15:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "hongkong-night-20261205",
-      "city": "boston",
-      "title": "Hong Kong Night: crafts, games and community market (register)",
-      "venue": "The Foundry, 101 Rogers St, Cambridge",
-      "startsAt": "2026-12-05T18:30:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://www.eventbrite.com/e/hong-kong-night-tickets-2004692228420",
-      "sourceLabel": "New England Hong Kong Festival / Eventbrite",
-      "sourceCheckedAt": "2026-12-04T13:46:33.153800+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "7d3b4dedb02c455acfdde83fb21100c1725a757d3652f767c351ada943ac314e",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-05T23:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "novo-connections-20261205",
-      "city": "boston",
-      "title": "Making Connections at Novo (Meetup check-in; food separate)",
-      "venue": "Novo Marketplace, 122 Brighton Ave, Allston",
-      "startsAt": "2026-12-05T19:00:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://www.meetup.com/boston-random-acts-of-connection/events/316641224/",
-      "sourceLabel": "Boston Random Acts of Connection / Meetup",
-      "sourceCheckedAt": "2026-12-04T13:46:33.246936+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "8b610226482c6d2007e6b1278f33f130f344bfe831bcf96eea588ce2a4d3c598",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-06T00:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "open-newbury-20261206",
-      "city": "boston",
-      "title": "Open Newbury Holiday Stroll (weather-dependent; purchases separate)",
-      "startsAt": "2026-12-06T10:00:00-05:00",
-      "category": "outdoors",
-      "venue": "Newbury Street, Berkeley Street to Massachusetts Avenue, Boston",
-      "sourceUrl": "https://www.boston.gov/departments/transportation/open-newbury-street",
-      "sourceLabel": "City of Boston Transportation",
-      "sourceCheckedAt": "2026-12-04T13:46:33.873221+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "dd3768e369bccad4a6fc597cda7e11f6210b52f0dd5b1c18be42f96ad9490292",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-06T15:00:00.000Z"
-  },
-  {
-    "facts": {
       "id": "cambridge-knit-20261208",
       "city": "boston",
       "title": "Sit 'n' Knit: bring your fiber project",
@@ -235,7 +9,7 @@
       "category": "arts",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/2026/12/08/sitnknitmain",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-04T13:46:33.396933+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.060585+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -245,10 +19,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "46d2a5066839b1d051fbda761c81c496fd8da145c8e83c0b11b805433ba81a2d",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-07T13:46:33.396Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "a63ed13174780ac6c73645ac57ad8daedfe8bbbaa42157de57821eebab3640f8",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-08T19:30:00.000Z"
   },
   {
     "facts": {
@@ -260,7 +34,7 @@
       "category": "community",
       "sourceUrl": "https://thayerpubliclibrary.libcal.com/event/16896698",
       "sourceLabel": "Thayer Public Library",
-      "sourceCheckedAt": "2026-12-04T13:46:33.610774+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.178301+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -270,35 +44,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "6a3a033f64c6beacb8426ad3181f79c172e845186abceb5adbbee399982745ae",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-07T13:46:33.610Z"
-  },
-  {
-    "facts": {
-      "id": "somerville-lantern-20261206",
-      "city": "boston",
-      "title": "Beginner lantern-making workshop (free; organizer RSVP)",
-      "venue": "The Loov, 72 Joy Street, Somerville",
-      "startsAt": "2026-12-06T13:00:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://somervilleartscouncil.org/events/lantern-workshop-1/",
-      "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-04T13:47:18.929941+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "8d68131dbff05cb0dd4fe8d8a1cae8ede029990255a487418ed43dcc6752d010",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-06T18:00:00.000Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "cea6e31e507b5e95dee8172d778456746742325b802ff9a7595e02d0eda90c0b",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:22.178Z"
   },
   {
     "facts": {
@@ -310,16 +59,16 @@
       "category": "community",
       "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a08befff56bd86e00b027d3",
       "sourceLabel": "Boston Public Library",
-      "sourceCheckedAt": "2026-12-04T13:47:18.929941+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.982257+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "7f7543b2c50bd6579091831e1544ccd90bc70a5bcb0d7c7ea2a64c7618ef8d14",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-07T13:47:18.929Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "016d6917023093a6270a5a6a668ab37d926230f34f81fe8ccb796a1c02766799",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-07T18:30:00.000Z"
   },
   {
     "facts": {
@@ -331,7 +80,7 @@
       "category": "music",
       "sourceUrl": "https://www.wgbh.org/events/gbh-jazz-night-with-john-baboian-trio",
       "sourceLabel": "GBH",
-      "sourceCheckedAt": "2026-12-04T13:47:18.929941+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:22.879086+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -341,10 +90,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "e7b4720747794937cc5740b91e4108e364f51026fe2a4552501eb9af6a6924a5",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-07T13:47:18.929Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "42aae79688af944c941d1b93b2399eb1fb210247d3456d5ee021e7b0e0ef3867",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:22.879Z"
   },
   {
     "facts": {
@@ -356,15 +105,107 @@
       "category": "arts",
       "sourceUrl": "https://www.bazaar.culturalsurvival.org/boston",
       "sourceLabel": "Cultural Survival",
-      "sourceCheckedAt": "2026-12-04T13:47:18.929941+00:00",
+      "sourceCheckedAt": "2026-12-07T01:42:23.015814+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-04T13:47:34.000Z",
-    "reviewDigest": "1c1dfd038962d4c8cc5772cffcc75b186522be1313295ff1b6e3a04c63ba35b6",
-    "publishedAt": "2026-12-04T13:47:34.000Z",
-    "expiresAt": "2026-12-07T13:47:18.929Z"
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "bf0eebd1de09e14bac4ccd8226919dc5e5177f2740a9c01c5ba84d8e3cd304ee",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.015Z"
+  },
+  {
+    "facts": {
+      "id": "somerville-lantern-20261213",
+      "city": "boston",
+      "title": "Beginner lantern workshop (free; RSVP with organizer)",
+      "venue": "Connexion Church, 149 Broadway, Somerville",
+      "startsAt": "2026-12-13T16:00:00-05:00",
+      "category": "arts",
+      "sourceUrl": "https://somervilleartscouncil.org/events/lantern-workshop-2/",
+      "sourceLabel": "Somerville Arts Council",
+      "sourceCheckedAt": "2026-12-07T01:42:23.465131+00:00",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "821fec802cb781a28f7b2da317646f48ebe625b1491d769e5c263a23833b9ee0",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.465Z"
+  },
+  {
+    "facts": {
+      "id": "boston-shogi-20261213",
+      "city": "boston",
+      "title": "Japanese chess meetup (all skill levels; cafe purchases separate)",
+      "venue": "Panera Bread, Porter Square, Cambridge",
+      "startsAt": "2026-12-13T12:00:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://bostonshogi.com/",
+      "sourceLabel": "Boston Shogi Association",
+      "sourceCheckedAt": "2026-12-07T01:42:23.403210+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "98d05f9dafb1d49746d91f3e365b589082ff2a2264d271cc6ac5a7d03498579d",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.403Z"
+  },
+  {
+    "facts": {
+      "id": "canalside-games-20261215",
+      "city": "boston",
+      "title": "CanalSide board-game night (arrivals welcome throughout; food separate)",
+      "venue": "CanalSide Food + Drink, 100 CambridgeSide Place, Cambridge",
+      "startsAt": "2026-12-15T17:30:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://www.meetup.com/unplugged-boston/events/316556870/",
+      "sourceLabel": "Unplugged Gaming Boston / Meetup",
+      "sourceCheckedAt": "2026-12-07T01:42:23.568394+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "37e9cc6e54d5b879a3535b189c0d8f0c1fca9e56c5f785a3101ef91f97da0a3a",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-10T01:42:23.568Z"
+  },
+  {
+    "facts": {
+      "id": "somerville-arts-20261208",
+      "city": "boston",
+      "title": "Arts community gathering (free; RSVP strongly encouraged)",
+      "venue": "Warehouse XI, 11 Sanborn Ct, Somerville",
+      "startsAt": "2026-12-08T18:00:00-05:00",
+      "category": "arts",
+      "sourceUrl": "https://somervilleartscouncil.org/events/arts-gathering/",
+      "sourceLabel": "Somerville Arts Council",
+      "sourceCheckedAt": "2026-12-07T01:42:23.659611+00:00",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-07T01:44:25.906Z",
+    "reviewDigest": "b3ad98fc673fe62486856f82afdb84a44416ad91add5afe65c719869267f1562",
+    "publishedAt": "2026-12-07T01:44:25.906Z",
+    "expiresAt": "2026-12-08T23:00:00.000Z"
   }
 ]
