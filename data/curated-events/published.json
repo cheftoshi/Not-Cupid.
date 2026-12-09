@@ -1,31 +1,6 @@
 [
   {
     "facts": {
-      "id": "cambridge-knit-20261208",
-      "city": "boston",
-      "title": "Sit 'n' Knit: bring your fiber project",
-      "venue": "Cambridge Main Library, 449 Broadway",
-      "startsAt": "2026-12-08T14:30:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/2026/12/08/sitnknitmain",
-      "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-07T01:42:22.060585+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "a63ed13174780ac6c73645ac57ad8daedfe8bbbaa42157de57821eebab3640f8",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-08T19:30:00.000Z"
-  },
-  {
-    "facts": {
       "id": "thayer-boardgames-20261212",
       "city": "boston",
       "title": "Board game day at Thayer (free; adults and teens, 13+)",
@@ -34,7 +9,7 @@
       "category": "community",
       "sourceUrl": "https://thayerpubliclibrary.libcal.com/event/16896698",
       "sourceLabel": "Thayer Public Library",
-      "sourceCheckedAt": "2026-12-07T01:42:22.178301+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:55.881141+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -44,31 +19,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "cea6e31e507b5e95dee8172d778456746742325b802ff9a7595e02d0eda90c0b",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:22.178Z"
-  },
-  {
-    "facts": {
-      "id": "northend-chess-20261207",
-      "city": "boston",
-      "title": "Adult chess and beginner instruction at North End Library",
-      "venue": "North End Branch Library, 25 Parmenter St, Boston",
-      "startsAt": "2026-12-07T13:30:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a08befff56bd86e00b027d3",
-      "sourceLabel": "Boston Public Library",
-      "sourceCheckedAt": "2026-12-07T01:42:22.982257+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "016d6917023093a6270a5a6a668ab37d926230f34f81fe8ccb796a1c02766799",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-07T18:30:00.000Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "5160f4362f61727d1ac15dd269e18dd2c08df24b946064b21fdf35a4e54eec39",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:55.881Z"
   },
   {
     "facts": {
@@ -80,7 +34,7 @@
       "category": "music",
       "sourceUrl": "https://www.wgbh.org/events/gbh-jazz-night-with-john-baboian-trio",
       "sourceLabel": "GBH",
-      "sourceCheckedAt": "2026-12-07T01:42:22.879086+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:55.952771+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -90,10 +44,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "42aae79688af944c941d1b93b2399eb1fb210247d3456d5ee021e7b0e0ef3867",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:22.879Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "a12f98c2dc508f5ed3761c752400ed607e772ea2f4537385c2f3de751bc07aaa",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-10T22:30:00.000Z"
   },
   {
     "facts": {
@@ -105,16 +59,16 @@
       "category": "arts",
       "sourceUrl": "https://www.bazaar.culturalsurvival.org/boston",
       "sourceLabel": "Cultural Survival",
-      "sourceCheckedAt": "2026-12-07T01:42:23.015814+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:55.929933+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "bf0eebd1de09e14bac4ccd8226919dc5e5177f2740a9c01c5ba84d8e3cd304ee",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:23.015Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "eea3ad4543f1b92ce9d951008d3e46b7c3cf49c7d03551d7bdf15507e3695a34",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:55.929Z"
   },
   {
     "facts": {
@@ -126,7 +80,7 @@
       "category": "arts",
       "sourceUrl": "https://somervilleartscouncil.org/events/lantern-workshop-2/",
       "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-07T01:42:23.465131+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:56.193384+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -136,10 +90,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "821fec802cb781a28f7b2da317646f48ebe625b1491d769e5c263a23833b9ee0",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:23.465Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "779510df899aa1ccc322a771a94f453b6b8e86f7007744735178f4067795965d",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:56.193Z"
   },
   {
     "facts": {
@@ -151,16 +105,16 @@
       "category": "community",
       "sourceUrl": "https://bostonshogi.com/",
       "sourceLabel": "Boston Shogi Association",
-      "sourceCheckedAt": "2026-12-07T01:42:23.403210+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:56.209251+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "98d05f9dafb1d49746d91f3e365b589082ff2a2264d271cc6ac5a7d03498579d",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:23.403Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "274bc6897bdc59b7b5cf3a83f2b6dcfcbf84d02498d729c99befb69cfa1bb585",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:56.209Z"
   },
   {
     "facts": {
@@ -172,28 +126,49 @@
       "category": "community",
       "sourceUrl": "https://www.meetup.com/unplugged-boston/events/316556870/",
       "sourceLabel": "Unplugged Gaming Boston / Meetup",
-      "sourceCheckedAt": "2026-12-07T01:42:23.568394+00:00",
+      "sourceCheckedAt": "2026-12-09T13:42:56.365672+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "37e9cc6e54d5b879a3535b189c0d8f0c1fca9e56c5f785a3101ef91f97da0a3a",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-10T01:42:23.568Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "dd9ddde252fd814dbf1547d49120134732566bbdb8ce7f8fb62353001176d2f8",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:56.365Z"
   },
   {
     "facts": {
-      "id": "somerville-arts-20261208",
+      "id": "massgo-20261212",
       "city": "boston",
-      "title": "Arts community gathering (free; RSVP strongly encouraged)",
-      "venue": "Warehouse XI, 11 Sanborn Ct, Somerville",
-      "startsAt": "2026-12-08T18:00:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://somervilleartscouncil.org/events/arts-gathering/",
-      "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-07T01:42:23.659611+00:00",
+      "title": "Go meetup for beginners and experienced players",
+      "venue": "Cambridge Main Library, 449 Broadway, ground floor seating near the stairs",
+      "startsAt": "2026-12-12T13:00:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://www.meetup.com/massgo/events/tzwmmtyjcqbqb/",
+      "sourceLabel": "Massachusetts Go Association / Meetup",
+      "sourceCheckedAt": "2026-12-09T13:43:16.603658+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "217ff39dc6afaf7418aea00d5fb1927bc07d7b821aa9359539534707d8428c3e",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:43:16.603Z"
+  },
+  {
+    "facts": {
+      "id": "breakrock-trivia-20261216",
+      "city": "boston",
+      "title": "Team trivia at Break Rock (free to play; no signup; drinks separate)",
+      "venue": "Break Rock Brewing, 534 Victory Road, Quincy",
+      "startsAt": "2026-12-16T19:00:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://breakrockbrewing.com/event/weekly-free-trivia-every-wednesday-2/2026-12-16/",
+      "sourceLabel": "Break Rock Brewing",
+      "sourceCheckedAt": "2026-12-09T13:42:57.597323+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -203,9 +178,93 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-07T01:44:25.906Z",
-    "reviewDigest": "b3ad98fc673fe62486856f82afdb84a44416ad91add5afe65c719869267f1562",
-    "publishedAt": "2026-12-07T01:44:25.906Z",
-    "expiresAt": "2026-12-08T23:00:00.000Z"
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "9102d5ba2a6f9e967b17aa905e42d17878f05d79ac913080f9b97ca726167d2d",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:57.597Z"
+  },
+  {
+    "facts": {
+      "id": "cambridge-puzzle-20261217",
+      "city": "boston",
+      "title": "Jigsaw puzzles and conversation at the Main Library",
+      "venue": "Cambridge Main Library, Richard C. Rossi Room, 449 Broadway",
+      "startsAt": "2026-12-17T14:30:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=27f48f1b6da9496290259ec7bf055a24",
+      "sourceLabel": "Cambridge Public Library",
+      "sourceCheckedAt": "2026-12-09T13:42:57.180958+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "ec28c98c770b8c75b8e6a383fb65e48be59fba7c69b018375b348e1f9af9ec57",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:57.180Z"
+  },
+  {
+    "facts": {
+      "id": "boudreau-games-20261218",
+      "city": "boston",
+      "title": "Coffee and tabletop games for adults at Boudreau",
+      "venue": "Boudreau Branch Library, 245 Concord Ave, Cambridge",
+      "startsAt": "2026-12-18T11:00:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=bd98e0182db54597b00b4b9792c2088b",
+      "sourceLabel": "Cambridge Public Library",
+      "sourceCheckedAt": "2026-12-09T13:42:57.427678+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "92ab876d334d0df75e6bd8f2f07a3cdd3ffdcb46db46a3559857e38868cc1f05",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:57.427Z"
+  },
+  {
+    "facts": {
+      "id": "millforge-paint-20261219",
+      "city": "boston",
+      "title": "Miniature painting meetup ($20 nonmember drop-in listed; materials may cost extra)",
+      "venue": "Mill Forge Makerspace, 61 Endicott St, Building 46, Norwood",
+      "startsAt": "2026-12-19T13:00:00-05:00",
+      "category": "arts",
+      "sourceUrl": "https://millforge.org/event/miniature-model-painting-workshop-december-2026/",
+      "sourceLabel": "Mill Forge Makerspace",
+      "sourceCheckedAt": "2026-12-09T13:42:58.010039+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "306ada2f6e8c0ab86dec90fcc746f954a8cb0fcead85538255eb0e7607760a70",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:58.010Z"
+  },
+  {
+    "facts": {
+      "id": "breadbakers-20261220",
+      "city": "boston",
+      "title": "Bread bakers morning meetup (RSVP requested; bringing bread optional)",
+      "venue": "Elmendorf Baking Supplies & Cafe, 594 Cambridge St, Cambridge",
+      "startsAt": "2026-12-20T09:00:00-05:00",
+      "category": "food",
+      "sourceUrl": "https://www.meetup.com/boston-bread-bakers/events/317643429/",
+      "sourceLabel": "Boston Bread Bakers / Meetup",
+      "sourceCheckedAt": "2026-12-09T13:42:56.888997+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-09T13:43:43.899Z",
+    "reviewDigest": "2f90f527351cda3a04858912e2be33ada3d91df6153c05bfb26727d9f21b5455",
+    "publishedAt": "2026-12-09T13:43:43.899Z",
+    "expiresAt": "2026-12-12T13:42:56.888Z"
   }
 ]
