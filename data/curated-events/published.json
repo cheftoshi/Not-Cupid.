@@ -9,7 +9,7 @@
       "category": "community",
       "sourceUrl": "https://thayerpubliclibrary.libcal.com/event/16896698",
       "sourceLabel": "Thayer Public Library",
-      "sourceCheckedAt": "2026-12-09T13:42:55.881141+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.007502+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -19,35 +19,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "5160f4362f61727d1ac15dd269e18dd2c08df24b946064b21fdf35a4e54eec39",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:55.881Z"
-  },
-  {
-    "facts": {
-      "id": "gbh-jazz-20261210",
-      "city": "boston",
-      "title": "John Baboian Trio jazz (free; registration encouraged, seating limited)",
-      "venue": "GBH Studio / Newsfeed Cafe, Boston Public Library, 700 Boylston St, Boston",
-      "startsAt": "2026-12-10T17:30:00-05:00",
-      "category": "music",
-      "sourceUrl": "https://www.wgbh.org/events/gbh-jazz-night-with-john-baboian-trio",
-      "sourceLabel": "GBH",
-      "sourceCheckedAt": "2026-12-09T13:42:55.952771+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "a12f98c2dc508f5ed3761c752400ed607e772ea2f4537385c2f3de751bc07aaa",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-10T22:30:00.000Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "439e2e5ecfcde0bc4ee4ba1fee7c6f84f39ff8cc63e900d3290ff0a405bd6b69",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-12T15:00:00.000Z"
   },
   {
     "facts": {
@@ -59,41 +34,16 @@
       "category": "arts",
       "sourceUrl": "https://www.bazaar.culturalsurvival.org/boston",
       "sourceLabel": "Cultural Survival",
-      "sourceCheckedAt": "2026-12-09T13:42:55.929933+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.124873+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "eea3ad4543f1b92ce9d951008d3e46b7c3cf49c7d03551d7bdf15507e3695a34",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:55.929Z"
-  },
-  {
-    "facts": {
-      "id": "somerville-lantern-20261213",
-      "city": "boston",
-      "title": "Beginner lantern workshop (free; RSVP with organizer)",
-      "venue": "Connexion Church, 149 Broadway, Somerville",
-      "startsAt": "2026-12-13T16:00:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://somervilleartscouncil.org/events/lantern-workshop-2/",
-      "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-09T13:42:56.193384+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "779510df899aa1ccc322a771a94f453b6b8e86f7007744735178f4067795965d",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:56.193Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "8427e86f62ad057840459592dc98795fa91678166a2a9482dd9205b294b36296",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-12T15:00:00.000Z"
   },
   {
     "facts": {
@@ -105,16 +55,16 @@
       "category": "community",
       "sourceUrl": "https://bostonshogi.com/",
       "sourceLabel": "Boston Shogi Association",
-      "sourceCheckedAt": "2026-12-09T13:42:56.209251+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.294394+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "274bc6897bdc59b7b5cf3a83f2b6dcfcbf84d02498d729c99befb69cfa1bb585",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:56.209Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "ff143171be1fa4416ea5b69c7e6be871fc0b155a0971759c76007bbbf71d1231",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-13T17:00:00.000Z"
   },
   {
     "facts": {
@@ -126,16 +76,16 @@
       "category": "community",
       "sourceUrl": "https://www.meetup.com/unplugged-boston/events/316556870/",
       "sourceLabel": "Unplugged Gaming Boston / Meetup",
-      "sourceCheckedAt": "2026-12-09T13:42:56.365672+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.188279+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "dd9ddde252fd814dbf1547d49120134732566bbdb8ce7f8fb62353001176d2f8",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:56.365Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "4848887c4852644a8d8f3fa83d5f69a98b46a991bb22e09532d0395998a51ce2",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:13.188Z"
   },
   {
     "facts": {
@@ -147,16 +97,16 @@
       "category": "community",
       "sourceUrl": "https://www.meetup.com/massgo/events/tzwmmtyjcqbqb/",
       "sourceLabel": "Massachusetts Go Association / Meetup",
-      "sourceCheckedAt": "2026-12-09T13:43:16.603658+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.710635+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "217ff39dc6afaf7418aea00d5fb1927bc07d7b821aa9359539534707d8428c3e",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:43:16.603Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "556dd63a593cb2475b60534ad4b54f5ae9ff6786e2e1ca2a647c438b01d7cfee",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-12T18:00:00.000Z"
   },
   {
     "facts": {
@@ -168,7 +118,7 @@
       "category": "community",
       "sourceUrl": "https://breakrockbrewing.com/event/weekly-free-trivia-every-wednesday-2/2026-12-16/",
       "sourceLabel": "Break Rock Brewing",
-      "sourceCheckedAt": "2026-12-09T13:42:57.597323+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.564272+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -178,10 +128,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "9102d5ba2a6f9e967b17aa905e42d17878f05d79ac913080f9b97ca726167d2d",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:57.597Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "ce5aca86771f843b274dc5dafadca466b0a79c3931c47b08099305fdd41c5300",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:13.564Z"
   },
   {
     "facts": {
@@ -193,16 +143,16 @@
       "category": "community",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=27f48f1b6da9496290259ec7bf055a24",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-09T13:42:57.180958+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.673978+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "ec28c98c770b8c75b8e6a383fb65e48be59fba7c69b018375b348e1f9af9ec57",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:57.180Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "ffdd0ab1dbc1c5e5fc5519d0a3ecf1b65d55b4fbc119e56386bf7aed588d490a",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:13.673Z"
   },
   {
     "facts": {
@@ -214,16 +164,16 @@
       "category": "community",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=bd98e0182db54597b00b4b9792c2088b",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-09T13:42:57.427678+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:13.794440+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "92ab876d334d0df75e6bd8f2f07a3cdd3ffdcb46db46a3559857e38868cc1f05",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:57.427Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "ac79fdc7434a0a1dad787657a8b97adbfabe3e5a04d304e9cbfeaef5757e021b",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:13.794Z"
   },
   {
     "facts": {
@@ -235,16 +185,16 @@
       "category": "arts",
       "sourceUrl": "https://millforge.org/event/miniature-model-painting-workshop-december-2026/",
       "sourceLabel": "Mill Forge Makerspace",
-      "sourceCheckedAt": "2026-12-09T13:42:58.010039+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:14.197818+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "306ada2f6e8c0ab86dec90fcc746f954a8cb0fcead85538255eb0e7607760a70",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:58.010Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "87cc9e3998af5e4b476d110a54a27e3a7a9dbb46e5baa0870a7630333a8776ac",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:14.197Z"
   },
   {
     "facts": {
@@ -256,15 +206,99 @@
       "category": "food",
       "sourceUrl": "https://www.meetup.com/boston-bread-bakers/events/317643429/",
       "sourceLabel": "Boston Bread Bakers / Meetup",
-      "sourceCheckedAt": "2026-12-09T13:42:56.888997+00:00",
+      "sourceCheckedAt": "2026-12-11T13:40:14.100664+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-09T13:43:43.899Z",
-    "reviewDigest": "2f90f527351cda3a04858912e2be33ada3d91df6153c05bfb26727d9f21b5455",
-    "publishedAt": "2026-12-09T13:43:43.899Z",
-    "expiresAt": "2026-12-12T13:42:56.888Z"
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "d918812ca1770ea6db5e4da1da083db39f0a20514afcb9f17674515616e3dd8f",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:14.100Z"
+  },
+  {
+    "facts": {
+      "id": "northend-chess-20261214",
+      "city": "boston",
+      "title": "Adult chess: games and instruction for all experience levels",
+      "venue": "North End Branch Library, 25 Parmenter St, Boston",
+      "startsAt": "2026-12-14T13:30:00-05:00",
+      "category": "community",
+      "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a08befff56bd86e00b027d4",
+      "sourceLabel": "Boston Public Library",
+      "sourceCheckedAt": "2026-12-11T13:40:26.555873+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "bcaea47809dafad5e5d60cdfee65ded473835163c21dcd1c5fed2fa7d752ed26",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:26.555Z"
+  },
+  {
+    "facts": {
+      "id": "roundhead-vinyl-20261217",
+      "city": "boston",
+      "title": "Ritmo y Cerveza: a vinyl listening night (food and drinks separate)",
+      "venue": "Roundhead Brewing, 1 Westinghouse Plaza, Suite i107, Hyde Park",
+      "startsAt": "2026-12-17T18:00:00-05:00",
+      "category": "music",
+      "sourceUrl": "https://roundheadbrewing.com/event/ritmo-y-cerveza-rhythm-and-brews/2026-12-17/",
+      "sourceLabel": "Roundhead Brewing Company",
+      "sourceCheckedAt": "2026-12-11T13:40:14.304146+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "085fb26a4a24570d6cbc9031de8aacc825cfdc295613da5b6b5708b136c98e62",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:14.304Z"
+  },
+  {
+    "facts": {
+      "id": "somerville-parade-20261217",
+      "city": "boston",
+      "title": "Community lantern parade (arrive before 6; check organizer weather updates)",
+      "venue": "Community Path at Cedar Street, Somerville; route ends at Statue Park",
+      "startsAt": "2026-12-17T18:00:00-05:00",
+      "category": "outdoors",
+      "sourceUrl": "https://somervilleartscouncil.org/events/lantern-parade/",
+      "sourceLabel": "Somerville Arts Council",
+      "sourceCheckedAt": "2026-12-11T13:40:14.350186+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "17c2e8c245a9a8f62cf50f65ae27ca8444d2bd6f3a3a4a11e1149ebe1cca706e",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:14.350Z"
+  },
+  {
+    "facts": {
+      "id": "somerville-market-20261219",
+      "city": "boston",
+      "title": "Winter farmers market at the Armory (purchases separate)",
+      "venue": "Arts at the Armory, 191 Highland Avenue, Somerville",
+      "startsAt": "2026-12-19T09:30:00-05:00",
+      "category": "food",
+      "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
+      "sourceLabel": "Arts at the Armory",
+      "sourceCheckedAt": "2026-12-11T13:40:15.105325+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-11T13:40:55.291Z",
+    "reviewDigest": "28e028863903aaa5daa4616424c8a6496adb67ef72e74e66d6aed489965c8c24",
+    "publishedAt": "2026-12-11T13:40:55.291Z",
+    "expiresAt": "2026-12-14T13:40:15.105Z"
   }
 ]
