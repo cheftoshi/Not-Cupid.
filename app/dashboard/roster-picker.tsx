@@ -103,6 +103,37 @@ export default function RosterPicker({
   const [paywallCandidate, setPaywallCandidate] = useState<Candidate | null>(null);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const resumedCheckout = useRef(false);
+  // Desktop mice only scroll vertically, and the rail hides its scrollbar on
+  // touch screens, so Firefox/Edge/Chrome users on a mouse had no way to move
+  // sideways. Explicit previous/next buttons work everywhere.
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [railEdges, setRailEdges] = useState({ prev: false, next: false });
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!horizontal || !rail) return;
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      setRailEdges({ prev: rail.scrollLeft > 4, next: max - rail.scrollLeft > 4 });
+    };
+    update();
+    rail.addEventListener('scroll', update, { passive: true });
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(rail);
+    window.addEventListener('resize', update);
+    return () => {
+      rail.removeEventListener('scroll', update);
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [horizontal, roster]);
+  function scrollRail(direction: 1 | -1) {
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.querySelector<HTMLElement>('[data-card]');
+    const step = card ? card.getBoundingClientRect().width + 16 : rail.clientWidth * 0.8;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollBy({ left: direction * step, behavior: reduce ? 'auto' : 'smooth' });
+  }
   useEffect(() => {
     trackLoveEvent('love_dashboard_open');
     void load();
@@ -478,12 +509,15 @@ export default function RosterPicker({
         @keyframes ncPickedIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
       `}</style>
       {/* slim header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.9rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.9rem' }}>
         <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-dim)' }}>
           {roster.length} options · {pro ? 'Extra picks included with Pro' : `${includedRemaining} of ${includedPicks} included picks left`} · Profiles are free
         </span>
-        {horizontal && roster.length > 0 && (
-          <span style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '0.75rem', letterSpacing: 0, color: 'var(--h-text-faint)' }}>Scroll</span>
+        {horizontal && roster.length > 0 && (railEdges.prev || railEdges.next) && (
+          <span className={styles.loveRosterNav}>
+            <button type="button" onClick={() => scrollRail(-1)} disabled={!railEdges.prev} aria-label="Show previous people">‹</button>
+            <button type="button" onClick={() => scrollRail(1)} disabled={!railEdges.next} aria-label="Show more people">›</button>
+          </span>
         )}
       </div>
 
@@ -519,7 +553,10 @@ export default function RosterPicker({
 
       {/* compatible people — a horizontal row (dashboard) or a responsive grid */}
       <div
+        ref={horizontal ? railRef : undefined}
         className={horizontal ? styles.loveRosterRail : styles.loveRosterGrid}
+        role={horizontal ? 'region' : undefined}
+        tabIndex={horizontal ? 0 : undefined}
         aria-label="Curated Love Line options"
         data-love-roster={horizontal ? 'carousel' : 'grid'}
       >
