@@ -1,27 +1,6 @@
 [
   {
     "facts": {
-      "id": "boston-shogi-20261213",
-      "city": "boston",
-      "title": "Japanese chess meetup (all skill levels; cafe purchases separate)",
-      "venue": "Panera Bread, Porter Square, Cambridge",
-      "startsAt": "2026-12-13T12:00:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://bostonshogi.com/",
-      "sourceLabel": "Boston Shogi Association",
-      "sourceCheckedAt": "2026-12-13T13:13:32.153213+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "78e9c9a52a015321e9add29247ceedff655d72f70aaf5f4a8408a9d57b1e57e2",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-13T17:00:00.000Z"
-  },
-  {
-    "facts": {
       "id": "canalside-games-20261215",
       "city": "boston",
       "title": "CanalSide board-game night (arrivals welcome throughout; food separate)",
@@ -30,15 +9,15 @@
       "category": "community",
       "sourceUrl": "https://www.meetup.com/unplugged-boston/events/316556870/",
       "sourceLabel": "Unplugged Gaming Boston / Meetup",
-      "sourceCheckedAt": "2026-12-13T13:13:32.042602+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:52.940129+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "837334946ad92ee84dd2334187afdac3594d8d948bae36164ac5c377f8ce8e9a",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "813d9457d062f15af9ec8dc62527c8b7e64994f842e92fed0f8afa808c3f7dbe",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
     "expiresAt": "2026-12-15T22:30:00.000Z"
   },
   {
@@ -51,7 +30,7 @@
       "category": "community",
       "sourceUrl": "https://breakrockbrewing.com/event/weekly-free-trivia-every-wednesday-2/2026-12-16/",
       "sourceLabel": "Break Rock Brewing",
-      "sourceCheckedAt": "2026-12-13T13:13:33.154601+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.019584+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -61,10 +40,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "7bdd9d043e37afe2edf30addb5618e5c2ce58787747c054cd315c1bf4fc6a980",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:33.154Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "dfb9f562a7cba57d429366a1b9d09b1762c37d782820adafb917bd853f17a428",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T00:00:00.000Z"
   },
   {
     "facts": {
@@ -76,16 +55,16 @@
       "category": "community",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=27f48f1b6da9496290259ec7bf055a24",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-13T13:13:32.451200+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.540083+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "65d2b2f345b1899a4e2334b8de5dabbb2f4e18c23c440693b79c11d6f5463934",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:32.451Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "290957d6e5db74099e02fcadcd2410d48c7c24e62154de692e5904a47d7a359f",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T19:30:00.000Z"
   },
   {
     "facts": {
@@ -97,16 +76,16 @@
       "category": "community",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=bd98e0182db54597b00b4b9792c2088b",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-13T13:13:32.454783+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.471873+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "d5f32dd0629770425324435e554b2055e79d9f2e9bdf92ba481fb015fce59bd0",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:32.454Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "ebb86f212364d0ca33b475262ae6a46feffbe6d74cd5c183a7eb5e8243ccd816",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-18T13:12:53.471Z"
   },
   {
     "facts": {
@@ -118,16 +97,16 @@
       "category": "arts",
       "sourceUrl": "https://millforge.org/event/miniature-model-painting-workshop-december-2026/",
       "sourceLabel": "Mill Forge Makerspace",
-      "sourceCheckedAt": "2026-12-13T13:13:32.933008+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.501747+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "55ea73c7c8bc5e2689ba7d1d95c25a25099a71ce77d2d7d5adf422275fe03f11",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:32.933Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "deba7c45976429b2292489e0fc81233ecff8da40d613b1a2c9cb8f1b0d4f67eb",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-18T13:12:53.501Z"
   },
   {
     "facts": {
@@ -139,37 +118,16 @@
       "category": "food",
       "sourceUrl": "https://www.meetup.com/boston-bread-bakers/events/qtsrwtyjcqbbc/",
       "sourceLabel": "Boston Bread Bakers / Meetup",
-      "sourceCheckedAt": "2026-12-13T13:13:32.859717+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.871570+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "afbc72e11a3c229ffdb653a877fdc8f3fffd3e5e1360ce07403fb7b5f991f233",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:32.859Z"
-  },
-  {
-    "facts": {
-      "id": "northend-chess-20261214",
-      "city": "boston",
-      "title": "Adult chess: games and instruction for all experience levels",
-      "venue": "North End Branch Library, 25 Parmenter St, Boston",
-      "startsAt": "2026-12-14T13:30:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6a08befff56bd86e00b027d4",
-      "sourceLabel": "Boston Public Library",
-      "sourceCheckedAt": "2026-12-13T13:13:33.620841+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "c4a581dac1b0250bae3d5c38b513362c81c45d7173a583242223f04688753f6d",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-14T18:30:00.000Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "c8d4a4ef85b41999f971e9a70d5b05b78fc768611ff72f6c019c704cbd7104f0",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-18T13:12:53.871Z"
   },
   {
     "facts": {
@@ -181,16 +139,16 @@
       "category": "music",
       "sourceUrl": "https://roundheadbrewing.com/event/ritmo-y-cerveza-rhythm-and-brews/2026-12-17/",
       "sourceLabel": "Roundhead Brewing Company",
-      "sourceCheckedAt": "2026-12-13T13:13:33.436649+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.944912+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "b8ede267e4c3f86e5de9a00e1f108b9d38ed23e13d9a6878893a3976b0d57d43",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:33.436Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "04377cf79388e8f744e7feed17feee6b37d6069064b62f704f90643d1a7feb2a",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T23:00:00.000Z"
   },
   {
     "facts": {
@@ -202,16 +160,16 @@
       "category": "outdoors",
       "sourceUrl": "https://somervilleartscouncil.org/events/lantern-parade/",
       "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-13T13:13:33.474619+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:53.887151+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "baff58ae8e8d0393c700d4dda3b1a39c8f0b7dceb4d2f6c92f2d47e527cf843b",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:33.474Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "5ab7512d656f574e9238ba897344d48d80548c79d7b53406392fc7c8d064424c",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T23:00:00.000Z"
   },
   {
     "facts": {
@@ -223,16 +181,16 @@
       "category": "food",
       "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
       "sourceLabel": "Arts at the Armory",
-      "sourceCheckedAt": "2026-12-13T13:14:23.229687+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:54.749747+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "72ace1a2e7bce14f82a528e908ca163a956459736bafc9bd09ff7883df903720",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:14:23.229Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "a5fdefbefdec60fbfd1c05f233be07cd58c1b1f2cec726c81ce052d4c1c844ec",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-18T13:12:54.749Z"
   },
   {
     "facts": {
@@ -244,15 +202,61 @@
       "category": "food",
       "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=c823e281fc594d4d985b49441eed9b46",
       "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-13T13:13:33.678542+00:00",
+      "sourceCheckedAt": "2026-12-15T13:12:54.109789+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-13T13:14:45.113Z",
-    "reviewDigest": "b3e0b699c061993a2991c9ba0d17075d57720899549d991c9c795b0ef245faa6",
-    "publishedAt": "2026-12-13T13:14:45.113Z",
-    "expiresAt": "2026-12-16T13:13:33.678Z"
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "dbab28ba8daa3493378308a20a4f127a3aeb8c94001c0bb31e10337a3f254c6d",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T23:30:00.000Z"
+  },
+  {
+    "facts": {
+      "id": "collins-tea-20261217",
+      "title": "Winter tea and crafts at Collins (drop in; no registration)",
+      "venue": "Collins Branch Library, 64 Aberdeen Avenue, Cambridge",
+      "startsAt": "2026-12-17T14:00:00-05:00",
+      "category": "community",
+      "sourceLabel": "City of Cambridge / Collins Branch Library",
+      "price": null,
+      "city": "boston",
+      "sourceUrl": "https://www.cambridgema.gov/citycalendar/view?guid=090c0c9bb975422e90a992fd36e74c1a",
+      "sourceCheckedAt": "2026-12-15T13:12:54.172187+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "0efc1bff8ee7c7849a77b7353842b957ffd59d17468ac33442703c1d90f21851",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-17T19:00:00.000Z"
+  },
+  {
+    "facts": {
+      "id": "harvard-fair-20261218",
+      "title": "Harvard Square Holiday Fair (free entry; purchases separate)",
+      "venue": "Galeria lower level, JFK Street at Winthrop Street, Cambridge",
+      "startsAt": "2026-12-18T12:00:00-05:00",
+      "category": "arts",
+      "sourceLabel": "Harvard Square Holiday Fair",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "city": "boston",
+      "sourceUrl": "https://www.harvardsquareholidayfair.com/",
+      "sourceCheckedAt": "2026-12-15T13:12:54.668025+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-15T13:15:09.024Z",
+    "reviewDigest": "dd732f9b95af94d82dc0d557db7d242bad1531591bd095a0b37d0222c9b9a8ae",
+    "publishedAt": "2026-12-15T13:15:09.024Z",
+    "expiresAt": "2026-12-18T13:12:54.668Z"
   }
 ]
