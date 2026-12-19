@@ -1,48 +1,6 @@
 [
   {
     "facts": {
-      "id": "cambridge-puzzle-20261217",
-      "city": "boston",
-      "title": "Jigsaw puzzles and conversation at the Main Library",
-      "venue": "Cambridge Main Library, Richard C. Rossi Room, 449 Broadway",
-      "startsAt": "2026-12-17T14:30:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=27f48f1b6da9496290259ec7bf055a24",
-      "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-17T13:58:39.527063+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "cc62310a361c90d0c93c8ebe72dba62e8c4bcf7e6ffdb3a8bb57bc8c2a6477d0",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-17T19:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "boudreau-games-20261218",
-      "city": "boston",
-      "title": "Coffee and tabletop games for adults at Boudreau",
-      "venue": "Boudreau Branch Library, 245 Concord Ave, Cambridge",
-      "startsAt": "2026-12-18T11:00:00-05:00",
-      "category": "community",
-      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=bd98e0182db54597b00b4b9792c2088b",
-      "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-17T13:58:39.529089+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "86941bffdb02e884a19f133879ae630b18712157e40855100f77c782d6169cd7",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-18T16:00:00.000Z"
-  },
-  {
-    "facts": {
       "id": "millforge-paint-20261219",
       "city": "boston",
       "title": "Miniature painting meetup ($20 nonmember drop-in listed; materials may cost extra)",
@@ -51,15 +9,15 @@
       "category": "arts",
       "sourceUrl": "https://millforge.org/event/miniature-model-painting-workshop-december-2026/",
       "sourceLabel": "Mill Forge Makerspace",
-      "sourceCheckedAt": "2026-12-17T13:58:39.750145+00:00",
+      "sourceCheckedAt": "2026-12-19T13:23:09.290969+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "33819b7d03b29ea2e5205ae6a60e23f95e9c41633434990fdc65d4dea55640a2",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "fbc12a129dc8f5772b2c198034ef65630b11bd974c7016f3c478f03fea2a066e",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
     "expiresAt": "2026-12-19T18:00:00.000Z"
   },
   {
@@ -72,58 +30,16 @@
       "category": "food",
       "sourceUrl": "https://www.meetup.com/boston-bread-bakers/events/qtsrwtyjcqbbc/",
       "sourceLabel": "Boston Bread Bakers / Meetup",
-      "sourceCheckedAt": "2026-12-17T13:58:39.984749+00:00",
+      "sourceCheckedAt": "2026-12-19T13:23:09.786249+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "fd290f33ff699fc24936c0c27bed7e2267cb1c0f405c109b78e93bdbecc80010",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-20T13:58:39.984Z"
-  },
-  {
-    "facts": {
-      "id": "roundhead-vinyl-20261217",
-      "city": "boston",
-      "title": "Ritmo y Cerveza: a vinyl listening night (food and drinks separate)",
-      "venue": "Roundhead Brewing, 1 Westinghouse Plaza, Suite i107, Hyde Park",
-      "startsAt": "2026-12-17T18:00:00-05:00",
-      "category": "music",
-      "sourceUrl": "https://roundheadbrewing.com/event/ritmo-y-cerveza-rhythm-and-brews/2026-12-17/",
-      "sourceLabel": "Roundhead Brewing Company",
-      "sourceCheckedAt": "2026-12-17T13:58:40.960206+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "d32f336b5b35338ae773635e31eca8d0993b300570584b6a22ef73999a7c5ac1",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-17T23:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "somerville-parade-20261217",
-      "city": "boston",
-      "title": "Community lantern parade (arrive before 6; check organizer weather updates)",
-      "venue": "Community Path at Cedar Street, Somerville; route ends at Statue Park",
-      "startsAt": "2026-12-17T18:00:00-05:00",
-      "category": "outdoors",
-      "sourceUrl": "https://somervilleartscouncil.org/events/lantern-parade/",
-      "sourceLabel": "Somerville Arts Council",
-      "sourceCheckedAt": "2026-12-17T13:58:40.114610+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "f74a9a1c9b01beb419687c861c36e20e4579173ddd29a6ee4881356fa0e97ec2",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-17T23:00:00.000Z"
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "01ef8d2bb5c0196dd2d4b469392777f1c0c90187427d21a3f73858f152c5265e",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
+    "expiresAt": "2026-12-20T14:00:00.000Z"
   },
   {
     "facts": {
@@ -135,83 +51,16 @@
       "category": "food",
       "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
       "sourceLabel": "Arts at the Armory",
-      "sourceCheckedAt": "2026-12-17T13:58:40.920822+00:00",
+      "sourceCheckedAt": "2026-12-19T13:23:10.678852+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "90160eeb1637b7f2b34ab8cd9d1a723d20e7a04cd61c8d320cac02410e847fe1",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "053399d54d8ec8ba6e4b540910f253cb2a944c800977a4f323350c8dba720351",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
     "expiresAt": "2026-12-19T14:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "central-potluck-20261217",
-      "city": "boston",
-      "title": "Cookbook club and community potluck (bringing a dish is optional)",
-      "venue": "Central Square Branch Library, 45 Pearl St, Cambridge",
-      "startsAt": "2026-12-17T18:30:00-05:00",
-      "category": "food",
-      "sourceUrl": "https://www.cambridgema.gov/departments/cambridgepubliclibrary/calendar/view?guid=c823e281fc594d4d985b49441eed9b46",
-      "sourceLabel": "Cambridge Public Library",
-      "sourceCheckedAt": "2026-12-17T13:58:40.427273+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "a0fb0e4de56069d0e67f17a11542de44394767ed53613cc37ee7f67543c69276",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-17T23:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "collins-tea-20261217",
-      "title": "Winter tea and crafts at Collins (drop in; no registration)",
-      "venue": "Collins Branch Library, 64 Aberdeen Avenue, Cambridge",
-      "startsAt": "2026-12-17T14:00:00-05:00",
-      "category": "community",
-      "sourceLabel": "City of Cambridge / Collins Branch Library",
-      "price": null,
-      "city": "boston",
-      "sourceUrl": "https://www.cambridgema.gov/citycalendar/view?guid=090c0c9bb975422e90a992fd36e74c1a",
-      "sourceCheckedAt": "2026-12-17T13:58:40.799854+00:00",
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "885ff4f007d5218e68e674c37466327a29942ecf309ca35f355fab8bedc53e91",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-17T19:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "harvard-fair-20261218",
-      "title": "Harvard Square Holiday Fair (free entry; purchases separate)",
-      "venue": "Galeria lower level, JFK Street at Winthrop Street, Cambridge",
-      "startsAt": "2026-12-18T12:00:00-05:00",
-      "category": "arts",
-      "sourceLabel": "Harvard Square Holiday Fair",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "city": "boston",
-      "sourceUrl": "https://www.harvardsquareholidayfair.com/",
-      "sourceCheckedAt": "2026-12-17T13:58:41.344047+00:00",
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "a3d8cd9fddf701d64b6e33c7883476e6a10d85e3f54a0865625978c6a17129cf",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
-    "expiresAt": "2026-12-18T17:00:00.000Z"
   },
   {
     "facts": {
@@ -223,7 +72,7 @@
       "category": "music",
       "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
       "sourceLabel": "Arts at the Armory",
-      "sourceCheckedAt": "2026-12-17T13:58:40.920822+00:00",
+      "sourceCheckedAt": "2026-12-19T13:23:11.333747+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -233,9 +82,55 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-17T13:59:21.973Z",
-    "reviewDigest": "c92925ab5abe1a2707ef4049432a1961ba1ce9b02b04dbb8c550aceee109dd85",
-    "publishedAt": "2026-12-17T13:59:21.973Z",
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "c5d9f7a4a9d6e762df7b8734a5c4ee088f6ad5fd7dcd590ef7f2ca2c135506a0",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
     "expiresAt": "2026-12-19T15:00:00.000Z"
+  },
+  {
+    "facts": {
+      "id": "boudreau-mystery-20261222",
+      "title": "Mystery book discussion: A Study in Scarlet (register for in-person seat)",
+      "venue": "Boudreau Branch Library, 245 Concord Avenue, Cambridge",
+      "startsAt": "2026-12-22T12:00:00-05:00",
+      "category": "arts",
+      "sourceLabel": "Cambridge Public Library",
+      "price": null,
+      "city": "boston",
+      "sourceUrl": "https://cambridgepl.libcal.com/event/17885156",
+      "sourceCheckedAt": "2026-12-19T13:23:11.763454+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "97c719562c0d439edf08f9c1f2e416ffd5ae1dc557e73092df15c7578616aab3",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
+    "expiresAt": "2026-12-22T13:23:11.763Z"
+  },
+  {
+    "facts": {
+      "id": "lamplighter-trivia-20261222",
+      "title": "Broadway trivia (21+ with ID; teams 2–6; doors 7pm, game 7:30; first-come seats)",
+      "venue": "Lamplighter back taproom, 284 Broadway, Cambridge",
+      "startsAt": "2026-12-22T19:00:00-05:00",
+      "category": "community",
+      "sourceLabel": "Lamplighter Brewing",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "city": "boston",
+      "sourceUrl": "https://lamplighterbrewing.com/products/broadway-trivia-1",
+      "sourceCheckedAt": "2026-12-19T13:23:12.154503+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-19T13:23:27.054Z",
+    "reviewDigest": "a7aeeb96763490938f355b466cb56f70f3a85ead7cdc1fc45d06277e0a1653cb",
+    "publishedAt": "2026-12-19T13:23:27.054Z",
+    "expiresAt": "2026-12-22T13:23:12.154Z"
   }
 ]
