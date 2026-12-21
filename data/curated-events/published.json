@@ -1,94 +1,6 @@
 [
   {
     "facts": {
-      "id": "millforge-paint-20261219",
-      "city": "boston",
-      "title": "Miniature painting meetup ($20 nonmember drop-in listed; materials may cost extra)",
-      "venue": "Mill Forge Makerspace, 61 Endicott St, Building 46, Norwood",
-      "startsAt": "2026-12-19T13:00:00-05:00",
-      "category": "arts",
-      "sourceUrl": "https://millforge.org/event/miniature-model-painting-workshop-december-2026/",
-      "sourceLabel": "Mill Forge Makerspace",
-      "sourceCheckedAt": "2026-12-19T13:23:09.290969+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "fbc12a129dc8f5772b2c198034ef65630b11bd974c7016f3c478f03fea2a066e",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-19T18:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "breadbakers-20261220",
-      "city": "boston",
-      "title": "Bread bakers morning meetup (RSVP requested; bringing bread optional)",
-      "venue": "Elmendorf Baking Supplies & Cafe, 594 Cambridge St, Cambridge",
-      "startsAt": "2026-12-20T09:00:00-05:00",
-      "category": "food",
-      "sourceUrl": "https://www.meetup.com/boston-bread-bakers/events/qtsrwtyjcqbbc/",
-      "sourceLabel": "Boston Bread Bakers / Meetup",
-      "sourceCheckedAt": "2026-12-19T13:23:09.786249+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "01ef8d2bb5c0196dd2d4b469392777f1c0c90187427d21a3f73858f152c5265e",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-20T14:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "somerville-market-20261219",
-      "city": "boston",
-      "title": "Winter farmers market at the Armory (purchases separate)",
-      "venue": "Arts at the Armory, 191 Highland Avenue, Somerville",
-      "startsAt": "2026-12-19T09:30:00-05:00",
-      "category": "food",
-      "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
-      "sourceLabel": "Arts at the Armory",
-      "sourceCheckedAt": "2026-12-19T13:23:10.678852+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "053399d54d8ec8ba6e4b540910f253cb2a944c800977a4f323350c8dba720351",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-19T14:30:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "armory-jazz-20261219",
-      "city": "boston",
-      "title": "Saturday cafe jazz at the Armory (free; donations welcome; set times may vary)",
-      "venue": "Armory Cafe, 191 Highland Avenue, Somerville",
-      "startsAt": "2026-12-19T10:00:00-05:00",
-      "category": "music",
-      "sourceUrl": "https://artsatthearmory.org/events/2026-12-19/",
-      "sourceLabel": "Arts at the Armory",
-      "sourceCheckedAt": "2026-12-19T13:23:11.333747+00:00",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "c5d9f7a4a9d6e762df7b8734a5c4ee088f6ad5fd7dcd590ef7f2ca2c135506a0",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-19T15:00:00.000Z"
-  },
-  {
-    "facts": {
       "id": "boudreau-mystery-20261222",
       "title": "Mystery book discussion: A Study in Scarlet (register for in-person seat)",
       "venue": "Boudreau Branch Library, 245 Concord Avenue, Cambridge",
@@ -98,15 +10,15 @@
       "price": null,
       "city": "boston",
       "sourceUrl": "https://cambridgepl.libcal.com/event/17885156",
-      "sourceCheckedAt": "2026-12-19T13:23:11.763454+00:00",
+      "sourceCheckedAt": "2026-12-21T13:46:26.789637+00:00",
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "97c719562c0d439edf08f9c1f2e416ffd5ae1dc557e73092df15c7578616aab3",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-22T13:23:11.763Z"
+    "reviewedAt": "2026-12-21T13:47:04.369Z",
+    "reviewDigest": "1a3e24647ee02a5fb50b1159039494f4fa29215690279b364720994db62917ab",
+    "publishedAt": "2026-12-21T13:47:04.369Z",
+    "expiresAt": "2026-12-22T17:00:00.000Z"
   },
   {
     "facts": {
@@ -123,14 +35,56 @@
       },
       "city": "boston",
       "sourceUrl": "https://lamplighterbrewing.com/products/broadway-trivia-1",
-      "sourceCheckedAt": "2026-12-19T13:23:12.154503+00:00",
+      "sourceCheckedAt": "2026-12-21T13:46:27.337897+00:00",
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-19T13:23:27.054Z",
-    "reviewDigest": "a7aeeb96763490938f355b466cb56f70f3a85ead7cdc1fc45d06277e0a1653cb",
-    "publishedAt": "2026-12-19T13:23:27.054Z",
-    "expiresAt": "2026-12-22T13:23:12.154Z"
+    "reviewedAt": "2026-12-21T13:47:04.369Z",
+    "reviewDigest": "2de4555b05fc798656179201c2b11262ede120d5ea85f2027b8f43c8be8f03df",
+    "publishedAt": "2026-12-21T13:47:04.369Z",
+    "expiresAt": "2026-12-23T00:00:00.000Z"
+  },
+  {
+    "facts": {
+      "id": "boudreau-chess-20261228",
+      "title": "Chess hour at Boudreau (all skill levels; drop in; not a lesson)",
+      "venue": "Boudreau Branch Library, 245 Concord Avenue, Cambridge",
+      "startsAt": "2026-12-28T17:00:00-05:00",
+      "city": "boston",
+      "category": "community",
+      "sourceLabel": "City of Cambridge / Public Library",
+      "sourceUrl": "https://www.cambridgema.gov/departments/capitalbuildingprojects/calendar/view?guid=3c59d96223f64bfc990afd9e660229f4",
+      "sourceCheckedAt": "2026-12-21T13:46:27.675799+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-21T13:47:04.369Z",
+    "reviewDigest": "5eba8b050ee6178e9416e4a292a094e98daa1c2b99465aaf2d819c02cf3e5429",
+    "publishedAt": "2026-12-21T13:47:04.369Z",
+    "expiresAt": "2026-12-24T13:46:27.675Z"
+  },
+  {
+    "facts": {
+      "id": "cambridge-puzzle-20261231",
+      "title": "Jigsaw puzzles and conversation at the Main Library",
+      "venue": "Richard C. Rossi Room, Main Library, 449 Broadway, Cambridge",
+      "startsAt": "2026-12-31T14:30:00-05:00",
+      "city": "boston",
+      "category": "community",
+      "sourceLabel": "City of Cambridge / Public Library",
+      "sourceUrl": "https://www.cambridgema.gov/departments/americanfreedmencommission/calendar/view?guid=0e875f7f18cd4223b59975a8e4067b6a",
+      "sourceCheckedAt": "2026-12-21T13:46:28.063906+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-21T13:47:04.369Z",
+    "reviewDigest": "20ba67cea3798db2d5e5502aa9d601bb5210c58a8ade5d20bd46dfdc122f91f0",
+    "publishedAt": "2026-12-21T13:47:04.369Z",
+    "expiresAt": "2026-12-24T13:46:28.063Z"
   }
 ]
