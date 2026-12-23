@@ -1,49 +1,24 @@
 [
   {
     "facts": {
-      "id": "boudreau-mystery-20261222",
-      "title": "Mystery book discussion: A Study in Scarlet (register for in-person seat)",
-      "venue": "Boudreau Branch Library, 245 Concord Avenue, Cambridge",
-      "startsAt": "2026-12-22T12:00:00-05:00",
+      "id": "breakrock-book-swap-20261227",
+      "city": "boston",
+      "title": "Book swap at Break Rock (register; $10 base plus possible fees; bring books; drinks extra)",
+      "venue": "Break Rock Brewing, 534 Victory Road, Quincy",
+      "startsAt": "2026-12-27T12:00:00-05:00",
       "category": "arts",
-      "sourceLabel": "Cambridge Public Library",
+      "sourceLabel": "Break Rock Brewing / Books and Brews Boston",
+      "sourceUrl": "https://breakrockbrewing.com/event/books-brews-and-jewels/",
+      "sourceCheckedAt": "2026-12-23T13:51:39.122172+00:00",
       "price": null,
-      "city": "boston",
-      "sourceUrl": "https://cambridgepl.libcal.com/event/17885156",
-      "sourceCheckedAt": "2026-12-21T13:46:26.789637+00:00",
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-21T13:47:04.369Z",
-    "reviewDigest": "1a3e24647ee02a5fb50b1159039494f4fa29215690279b364720994db62917ab",
-    "publishedAt": "2026-12-21T13:47:04.369Z",
-    "expiresAt": "2026-12-22T17:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "lamplighter-trivia-20261222",
-      "title": "Broadway trivia (21+ with ID; teams 2–6; doors 7pm, game 7:30; first-come seats)",
-      "venue": "Lamplighter back taproom, 284 Broadway, Cambridge",
-      "startsAt": "2026-12-22T19:00:00-05:00",
-      "category": "community",
-      "sourceLabel": "Lamplighter Brewing",
-      "price": {
-        "min": 0,
-        "max": 0,
-        "currency": "USD"
-      },
-      "city": "boston",
-      "sourceUrl": "https://lamplighterbrewing.com/products/broadway-trivia-1",
-      "sourceCheckedAt": "2026-12-21T13:46:27.337897+00:00",
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-21T13:47:04.369Z",
-    "reviewDigest": "2de4555b05fc798656179201c2b11262ede120d5ea85f2027b8f43c8be8f03df",
-    "publishedAt": "2026-12-21T13:47:04.369Z",
-    "expiresAt": "2026-12-23T00:00:00.000Z"
+    "reviewedAt": "2026-12-23T13:52:10.485Z",
+    "reviewDigest": "23062c03c001ce9e702f907b0e95970ccc042a926504f5cc03b9bd6494f6892c",
+    "publishedAt": "2026-12-23T13:52:10.485Z",
+    "expiresAt": "2026-12-26T13:51:39.122Z"
   },
   {
     "facts": {
@@ -55,16 +30,16 @@
       "category": "community",
       "sourceLabel": "City of Cambridge / Public Library",
       "sourceUrl": "https://www.cambridgema.gov/departments/capitalbuildingprojects/calendar/view?guid=3c59d96223f64bfc990afd9e660229f4",
-      "sourceCheckedAt": "2026-12-21T13:46:27.675799+00:00",
+      "sourceCheckedAt": "2026-12-23T13:51:38.339121+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-21T13:47:04.369Z",
-    "reviewDigest": "5eba8b050ee6178e9416e4a292a094e98daa1c2b99465aaf2d819c02cf3e5429",
-    "publishedAt": "2026-12-21T13:47:04.369Z",
-    "expiresAt": "2026-12-24T13:46:27.675Z"
+    "reviewedAt": "2026-12-23T13:52:10.485Z",
+    "reviewDigest": "8fbab61289d6f00845b424081482d14268a837e5f3c5102e10bdbf24099d184a",
+    "publishedAt": "2026-12-23T13:52:10.485Z",
+    "expiresAt": "2026-12-26T13:51:38.339Z"
   },
   {
     "facts": {
@@ -76,15 +51,40 @@
       "category": "community",
       "sourceLabel": "City of Cambridge / Public Library",
       "sourceUrl": "https://www.cambridgema.gov/departments/americanfreedmencommission/calendar/view?guid=0e875f7f18cd4223b59975a8e4067b6a",
-      "sourceCheckedAt": "2026-12-21T13:46:28.063906+00:00",
+      "sourceCheckedAt": "2026-12-23T13:51:38.610543+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-21T13:47:04.369Z",
-    "reviewDigest": "20ba67cea3798db2d5e5502aa9d601bb5210c58a8ade5d20bd46dfdc122f91f0",
-    "publishedAt": "2026-12-21T13:47:04.369Z",
-    "expiresAt": "2026-12-24T13:46:28.063Z"
+    "reviewedAt": "2026-12-23T13:52:10.485Z",
+    "reviewDigest": "46c70e117246276f97f44e3285293ac9645202ad763259c31c4c6916ba08413a",
+    "publishedAt": "2026-12-23T13:52:10.485Z",
+    "expiresAt": "2026-12-26T13:51:38.610Z"
+  },
+  {
+    "facts": {
+      "id": "beantown-light-games-20270104",
+      "city": "boston",
+      "title": "Light games in Kendall Square (free; optional RSVP; newcomers welcome)",
+      "venue": "Public lobby, 325 Main Street, Kendall Square, Cambridge",
+      "startsAt": "2027-01-04T19:00:00-05:00",
+      "category": "community",
+      "sourceLabel": "Beantown Gamers",
+      "sourceUrl": "https://www.meetup.com/boardgames-boston/events/317816918/",
+      "sourceCheckedAt": "2026-12-23T13:51:38.865878+00:00",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-23T13:52:10.485Z",
+    "reviewDigest": "88e51b56c3b652e41d0f9fda439097d09a02d28ce39a1fd2e1db42a7e3b3ac27",
+    "publishedAt": "2026-12-23T13:52:10.485Z",
+    "expiresAt": "2026-12-26T13:51:38.865Z"
   }
 ]
