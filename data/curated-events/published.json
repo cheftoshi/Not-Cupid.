@@ -1,6 +1,31 @@
 [
   {
     "facts": {
+      "id": "waltham-gallery-tour-20261226",
+      "title": "Manufacturing the Modern World (free guided tour only; general museum admission separate)",
+      "venue": "Charles River Museum, 154 Moody Street, Waltham",
+      "startsAt": "2026-12-26T11:00:00-05:00",
+      "category": "arts",
+      "sourceLabel": "Charles River Museum",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "city": "boston",
+      "sourceUrl": "https://www.charlesrivermuseum.org/events-list/2025/2/8/manufacturingthemodernworld-tejdr-j5f44-fpnf8-5ttcg-xdb85-fyk3l-ys9n3-yf93k-c4m2w",
+      "sourceCheckedAt": "2026-12-25T13:58:57.122962+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "5a548c9e5840db233f1caae4592e28199a73fcaab9555100282727e0213b2a51",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-26T16:00:00.000Z"
+  },
+  {
+    "facts": {
       "id": "breakrock-book-swap-20261227",
       "city": "boston",
       "title": "Book swap at Break Rock (register; $10 base plus possible fees; bring books; drinks extra)",
@@ -9,16 +34,16 @@
       "category": "arts",
       "sourceLabel": "Break Rock Brewing / Books and Brews Boston",
       "sourceUrl": "https://breakrockbrewing.com/event/books-brews-and-jewels/",
-      "sourceCheckedAt": "2026-12-23T13:51:39.122172+00:00",
+      "sourceCheckedAt": "2026-12-25T13:58:52.838210+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-23T13:52:10.485Z",
-    "reviewDigest": "23062c03c001ce9e702f907b0e95970ccc042a926504f5cc03b9bd6494f6892c",
-    "publishedAt": "2026-12-23T13:52:10.485Z",
-    "expiresAt": "2026-12-26T13:51:39.122Z"
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "e496cf294ce76f1fb1d84c4b113cf15eeb52ef4d12683065c05a0ce068cf4d86",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-27T17:00:00.000Z"
   },
   {
     "facts": {
@@ -30,16 +55,16 @@
       "category": "community",
       "sourceLabel": "City of Cambridge / Public Library",
       "sourceUrl": "https://www.cambridgema.gov/departments/capitalbuildingprojects/calendar/view?guid=3c59d96223f64bfc990afd9e660229f4",
-      "sourceCheckedAt": "2026-12-23T13:51:38.339121+00:00",
+      "sourceCheckedAt": "2026-12-25T13:58:53.187143+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-23T13:52:10.485Z",
-    "reviewDigest": "8fbab61289d6f00845b424081482d14268a837e5f3c5102e10bdbf24099d184a",
-    "publishedAt": "2026-12-23T13:52:10.485Z",
-    "expiresAt": "2026-12-26T13:51:38.339Z"
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "21be01d1935370881abb0595b475e0991436dafdff2ca801e110e15b302f95f6",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-28T13:58:53.187Z"
   },
   {
     "facts": {
@@ -51,16 +76,37 @@
       "category": "community",
       "sourceLabel": "City of Cambridge / Public Library",
       "sourceUrl": "https://www.cambridgema.gov/departments/americanfreedmencommission/calendar/view?guid=0e875f7f18cd4223b59975a8e4067b6a",
-      "sourceCheckedAt": "2026-12-23T13:51:38.610543+00:00",
+      "sourceCheckedAt": "2026-12-25T13:58:53.709928+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-23T13:52:10.485Z",
-    "reviewDigest": "46c70e117246276f97f44e3285293ac9645202ad763259c31c4c6916ba08413a",
-    "publishedAt": "2026-12-23T13:52:10.485Z",
-    "expiresAt": "2026-12-26T13:51:38.610Z"
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "55acdc5c855e9c2aff85a15ec260ce2105bf5a3ad67472bf4bbf2318c3b502df",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-28T13:58:53.709Z"
+  },
+  {
+    "facts": {
+      "id": "chinatown-rust-lunch-20270102",
+      "title": "Chinatown Rust lunch (programming-interest meetup; food and drinks purchased separately)",
+      "venue": "Jaho Coffee Roasters & Wine Bar, 665 Washington Street, Boston",
+      "startsAt": "2027-01-02T11:00:00-05:00",
+      "category": "community",
+      "sourceLabel": "Boston Rust Meetup",
+      "price": null,
+      "city": "boston",
+      "sourceUrl": "https://www.meetup.com/bostonrust/events/317664739/",
+      "sourceCheckedAt": "2026-12-25T13:58:55.264810+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "840970049743f352b142ab223a6905a6bec402848a71c4eecd365028a3309712",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-28T13:58:55.264Z"
   },
   {
     "facts": {
@@ -72,7 +118,7 @@
       "category": "community",
       "sourceLabel": "Beantown Gamers",
       "sourceUrl": "https://www.meetup.com/boardgames-boston/events/317816918/",
-      "sourceCheckedAt": "2026-12-23T13:51:38.865878+00:00",
+      "sourceCheckedAt": "2026-12-25T13:58:54.172627+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -82,9 +128,34 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-23T13:52:10.485Z",
-    "reviewDigest": "88e51b56c3b652e41d0f9fda439097d09a02d28ce39a1fd2e1db42a7e3b3ac27",
-    "publishedAt": "2026-12-23T13:52:10.485Z",
-    "expiresAt": "2026-12-26T13:51:38.865Z"
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "31b29358b812500e676fba539b27ccd80aa530853c7e7750e8d7ecb94969b5ce",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-28T13:58:54.172Z"
+  },
+  {
+    "facts": {
+      "id": "strummerville-melrose-20270104",
+      "title": "Ukulele play-and-sing along (all levels; free, optional donation; doors 6:45pm; bring your uke)",
+      "venue": "Follow Your Art Community Studios, 647 Main Street, Melrose",
+      "startsAt": "2027-01-04T19:00:00-05:00",
+      "category": "music",
+      "sourceLabel": "Follow Your Art / Strummerville Ukulele Club",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "city": "boston",
+      "sourceUrl": "https://www.fyamelrose.org/ukulele/",
+      "sourceCheckedAt": "2026-12-25T13:58:55.744250+00:00",
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-25T13:59:48.579Z",
+    "reviewDigest": "e2cbdc40f4156d5ce16c27cf522fa890ecba7f30e256c05a6962a298d462aa7e",
+    "publishedAt": "2026-12-25T13:59:48.579Z",
+    "expiresAt": "2026-12-28T13:58:55.744Z"
   }
 ]
