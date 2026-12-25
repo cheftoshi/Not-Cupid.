@@ -9,7 +9,7 @@ import Wordmark from '@/components/wordmark'
 import TypeStoryCard from '@/components/type-story-card'
 import { readQuizDraft, quizDraftKey, type QuizDraft } from '@/lib/quiz-draft'
 import { suggestEmailCorrection } from '@/lib/email-typos'
-import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug, FRIEND_VIBE_KEYS, questionWording } from '@/lib/quiz-data'
+import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug, vibeOrderFor, recordVibeAnswer, questionWording } from '@/lib/quiz-data'
 import type { VibeKey } from '@/lib/quiz-data'
 import { parseResponse } from '@/lib/fetch-helpers'
 import { toast } from '@/components/feedback'
@@ -176,7 +176,6 @@ function QuizInner() {
   const [currentVibeQ, setCurrentVibeQ] = useState(0)
   const [vibeAnswers, setVibeAnswers] = useState<number[]>([])
   const [vibeSelected, setVibeSelected] = useState<number|null>(null)
-  const [shareStatus, setShareStatus] = useState('')
   // v2: attachment (Likert 1–5) + values (single-choice)
   const [currentAttachQ, setCurrentAttachQ] = useState(0)
   const [attachAnswers, setAttachAnswers] = useState<number[]>([])
@@ -297,7 +296,7 @@ function QuizInner() {
   const friendOnly = intent === 'friends'
   // Friend Line-only signups skip the dating Day to day questions. Answers stay
   // aligned to VIBE_QUESTIONS by index; questions not asked are stored as skips.
-  const vibeOrder = VIBE_QUESTIONS.map((_, i) => i).filter(i => !friendOnly || FRIEND_VIBE_KEYS.includes(VIBE_QUESTIONS[i].key))
+  const vibeOrder = vibeOrderFor(friendOnly)
   const vibeQ = VIBE_QUESTIONS[vibeOrder[currentVibeQ] ?? -1]
   const loveDeepPreferenceValid = ['m', 'f', 'b'].includes(form.seek) &&
     parseInt(form.ageMin) >= 18 && parseInt(form.ageMax) > parseInt(form.ageMin) && parseInt(form.ageMax) <= 99
@@ -588,7 +587,7 @@ function QuizInner() {
 
   const advanceVibe = useCallback((ans: number) => {
     const asked = vibeOrder[currentVibeQ]
-    const newAnswers = VIBE_QUESTIONS.map((_, i) => i === asked ? ans : (vibeAnswers[i] ?? -1))
+    const newAnswers = recordVibeAnswer(vibeAnswers, asked, ans)
     setVibeAnswers(newAnswers)
     setVibeSelected(null)
     if (currentVibeQ + 1 >= vibeOrder.length) {
@@ -690,20 +689,6 @@ function QuizInner() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [screen, vibeSelected, nextVibe])
-
-  // Share the public type page (/type/<slug>). Native share sheet where the
-  // browser has one, otherwise copy the link. Shares nothing about the person.
-  async function shareType(name: string) {
-    const url = `${window.location.origin}/type/${typeSlug(name)}`
-    const text = `I'm ${name} on NotCupid. What are you?`
-    try {
-      if (typeof navigator.share === 'function') { await navigator.share({ title: name, text, url }); return }
-      await navigator.clipboard.writeText(`${text} ${url}`)
-      setShareStatus('Link copied.')
-    } catch (err) {
-      if ((err as Error)?.name !== 'AbortError') setShareStatus('Could not share. The link is ' + url)
-    }
-  }
 
   const q = QUESTIONS[currentQ]
   const qWording = q ? questionWording(q, friendOnly) : null
@@ -1340,11 +1325,6 @@ function QuizInner() {
             <div className={styles.resultDescCard}>
               <p className={styles.resultDesc}>{friendOnly && archetype.friendDesc ? archetype.friendDesc : archetype.desc}</p>
             </div>
-            <button type="button" className="btn-ghost" onClick={() => void shareType(archetype.name)}
-              style={{width:'100%',justifyContent:'center',marginTop:'1rem'}}>
-              Share my type
-            </button>
-            {shareStatus && <p role="status" className={styles.formNote}>{shareStatus}</p>}
             <p className={styles.formNote}>{friendOnly
               ? 'Add a few details and verify your email to keep your type and meet people who fit. Nothing is saved until you do.'
               : 'Add a few details and verify your email to keep your type and get matched. Nothing is saved until you do.'}</p>

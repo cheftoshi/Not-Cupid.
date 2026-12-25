@@ -214,6 +214,17 @@ export const VIBE_QUESTIONS: VibeQuestion[] = [
   },
 ]
 
+// Indexes into VIBE_QUESTIONS, in the order a signup path asks them.
+export function vibeOrderFor(friendOnly: boolean): number[] {
+  return VIBE_QUESTIONS.map((_, i) => i).filter(i => !friendOnly || FRIEND_VIBE_KEYS.includes(VIBE_QUESTIONS[i].key))
+}
+
+// Record one Day to day answer at its question's index. The result always has
+// one slot per VIBE_QUESTIONS entry; questions not asked (yet) hold -1 (skip).
+export function recordVibeAnswer(answers: readonly number[], questionIndex: number, answer: number): number[] {
+  return VIBE_QUESTIONS.map((_, i) => i === questionIndex ? answer : (answers[i] ?? -1))
+}
+
 export function vibesFromAnswers(answers: number[]): Record<VibeKey, number> {
   const out: Partial<Record<VibeKey, number>> = {}
   VIBE_QUESTIONS.forEach((q, i) => {
