@@ -9,7 +9,7 @@ import Wordmark from '@/components/wordmark'
 import TypeStoryCard from '@/components/type-story-card'
 import { readQuizDraft, quizDraftKey, type QuizDraft } from '@/lib/quiz-draft'
 import { suggestEmailCorrection } from '@/lib/email-typos'
-import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug } from '@/lib/quiz-data'
+import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug, FRIEND_VIBE_KEYS, questionWording } from '@/lib/quiz-data'
 import type { VibeKey } from '@/lib/quiz-data'
 import { parseResponse } from '@/lib/fetch-helpers'
 import { toast } from '@/components/feedback'
@@ -66,7 +66,7 @@ const CHAPTERS: Record<string, { n: number; total: number; title: string; lede: 
   values:  { n: 3, total: 3, title: 'What matters',         eyebrow: 'Love Line', lede: 'The things that make or break a match, like kids, faith and ambition.', sub: '7 honest ones.' },
 }
 
-function ChapterCard({ k, onStart, onSkip, styles }: { k: string; onStart: () => void; onSkip?: () => void; styles: any }) {
+function ChapterCard({ k, onStart, onSkip, styles, sub }: { k: string; onStart: () => void; onSkip?: () => void; styles: any; sub?: string }) {
   const c = CHAPTERS[k]
   if (!c) return null
   // Staggered reveal — eyebrow → title → lede → button (inline animation names
@@ -85,7 +85,7 @@ function ChapterCard({ k, onStart, onSkip, styles }: { k: string; onStart: () =>
           </h1>
           <p className={styles.introLede} style={stag(0.38)}>
             {c.lede}<br />
-            <span className={styles.introLedeSub}>{c.sub}</span>
+            <span className={styles.introLedeSub}>{sub ?? c.sub}</span>
           </p>
         </div>
         <button className="btn-primary" onClick={onStart} style={{ width: '100%', justifyContent: 'center', ...stag(0.55) }}>
@@ -176,6 +176,7 @@ function QuizInner() {
   const [currentVibeQ, setCurrentVibeQ] = useState(0)
   const [vibeAnswers, setVibeAnswers] = useState<number[]>([])
   const [vibeSelected, setVibeSelected] = useState<number|null>(null)
+  const [shareStatus, setShareStatus] = useState('')
   // v2: attachment (Likert 1–5) + values (single-choice)
   const [currentAttachQ, setCurrentAttachQ] = useState(0)
   const [attachAnswers, setAttachAnswers] = useState<number[]>([])
@@ -294,6 +295,10 @@ function QuizInner() {
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
   const friendOnly = intent === 'friends'
+  // Friend Line-only signups skip the dating Day to day questions. Answers stay
+  // aligned to VIBE_QUESTIONS by index; questions not asked are stored as skips.
+  const vibeOrder = VIBE_QUESTIONS.map((_, i) => i).filter(i => !friendOnly || FRIEND_VIBE_KEYS.includes(VIBE_QUESTIONS[i].key))
+  const vibeQ = VIBE_QUESTIONS[vibeOrder[currentVibeQ] ?? -1]
   const loveDeepPreferenceValid = ['m', 'f', 'b'].includes(form.seek) &&
     parseInt(form.ageMin) >= 18 && parseInt(form.ageMax) > parseInt(form.ageMin) && parseInt(form.ageMax) <= 99
   const lovePreferenceValid = friendOnly || (form.seek && parseInt(form.ageMin) >= 18 && parseInt(form.ageMax) > parseInt(form.ageMin))
@@ -582,13 +587,14 @@ function QuizInner() {
   function skipQ() { advance(-1) }
 
   const advanceVibe = useCallback((ans: number) => {
-    const newAnswers = [...vibeAnswers, ans]
+    const asked = vibeOrder[currentVibeQ]
+    const newAnswers = VIBE_QUESTIONS.map((_, i) => i === asked ? ans : (vibeAnswers[i] ?? -1))
     setVibeAnswers(newAnswers)
     setVibeSelected(null)
-    if (currentVibeQ + 1 >= VIBE_QUESTIONS.length) {
+    if (currentVibeQ + 1 >= vibeOrder.length) {
       setScreen('rapid-intro') // core chapter 3: rapid fire
     } else { setCurrentVibeQ(q => q + 1) }
-  }, [vibeAnswers, currentVibeQ])
+  }, [vibeAnswers, currentVibeQ, vibeOrder])
 
   function nextVibe() { if (vibeSelected !== null) advanceVibe(vibeSelected) }
   function skipVibe() { advanceVibe(-1) }
@@ -685,7 +691,22 @@ function QuizInner() {
     return () => window.removeEventListener('keydown', onKey)
   }, [screen, vibeSelected, nextVibe])
 
+  // Share the public type page (/type/<slug>). Native share sheet where the
+  // browser has one, otherwise copy the link. Shares nothing about the person.
+  async function shareType(name: string) {
+    const url = `${window.location.origin}/type/${typeSlug(name)}`
+    const text = `I'm ${name} on NotCupid. What are you?`
+    try {
+      if (typeof navigator.share === 'function') { await navigator.share({ title: name, text, url }); return }
+      await navigator.clipboard.writeText(`${text} ${url}`)
+      setShareStatus('Link copied.')
+    } catch (err) {
+      if ((err as Error)?.name !== 'AbortError') setShareStatus('Could not share. The link is ' + url)
+    }
+  }
+
   const q = QUESTIONS[currentQ]
+  const qWording = q ? questionWording(q, friendOnly) : null
   const progress = (currentQ / QUESTIONS.length) * 100
   const MAX_SCORE = 8 // HEXACO trimmed to 2 questions/dim × 4 pts
 
@@ -1046,13 +1067,12 @@ function QuizInner() {
         <ChapterCard k="who" onStart={() => setScreen('quiz')} styles={styles} />
       )}
 
-      {screen === 'quiz' && q && (
+      {screen === 'quiz' && q && qWording && (
         <div className={styles.screen}>
           <div className={styles.quizWrap}>
             <div className={styles.quizTop}>
               <Wordmark size={1.1} />
               <div className={styles.qMeta}>
-                <span className={styles.qDim}>{q.short}</span>
                 <span className={styles.qCount}>{currentQ + 1}/{QUESTIONS.length}</span>
               </div>
             </div>
@@ -1062,7 +1082,7 @@ function QuizInner() {
             </div>
 
             <div className={styles.quizTools}>
-              <span>{QUESTIONS.length - currentQ} questions left in this section</span>
+              <span>{QUESTIONS.length - currentQ === 1 ? 'Last question in this section' : `${QUESTIONS.length - currentQ} questions left in this section`}</span>
               <label><input type="checkbox" checked={autoAdvance} onChange={e => setAutoAdvance(e.target.checked)} /> Advance after choosing</label>
             </div>
             {savedDraft && currentQ === 0 && <div className={styles.draftNotice}>
@@ -1073,10 +1093,10 @@ function QuizInner() {
             {currentQ === Math.floor(QUESTIONS.length / 2) && <p className={styles.draftNotice}>Halfway through the personality questions. Your type is based on the full set of dimensions.</p>}
             {/* keyed by question index so each step slides in instead of hard-cutting */}
             <div key={currentQ} className={styles.qStep}>
-              <p className={styles.qText} tabIndex={-1} ref={questionRef}>{q.q}</p>
+              <p className={styles.qText} tabIndex={-1} ref={questionRef}>{qWording.q}</p>
 
               <div className={styles.qOptions}>
-                {q.opts.map((opt, i) => (
+                {qWording.opts.map((opt, i) => (
                   <button key={i}
                     className={`${styles.qOpt} ${selectedOpt === i ? styles.qOptSelected : ''}`}
                     aria-pressed={selectedOpt === i}
@@ -1102,28 +1122,28 @@ function QuizInner() {
       )}
 
       {screen === 'vibes-intro' && (
-        <ChapterCard k="vibes" onStart={() => setScreen('vibes')} styles={styles} />
+        <ChapterCard k="vibes" onStart={() => setScreen('vibes')} styles={styles} sub={`${vibeOrder.length} quick ones.`} />
       )}
 
-      {screen === 'vibes' && VIBE_QUESTIONS[currentVibeQ] && (
+      {screen === 'vibes' && vibeQ && (
         <div className={styles.screen}>
           <div className={styles.quizWrap}>
             <div className={styles.quizTop}>
               <Wordmark size={1.1} />
               <div className={styles.qMeta}>
-                <span className={styles.qDim}>{VIBE_QUESTIONS[currentVibeQ].short}</span>
-                <span className={styles.qCount}>{currentVibeQ + 1}/{VIBE_QUESTIONS.length}</span>
+                <span className={styles.qDim}>{vibeQ.short}</span>
+                <span className={styles.qCount}>{currentVibeQ + 1}/{vibeOrder.length}</span>
               </div>
             </div>
 
             <div className={styles.progressBar}>
-              <div className={styles.progressFill} style={{width:`${(currentVibeQ / VIBE_QUESTIONS.length) * 100}%`}} />
+              <div className={styles.progressFill} style={{width:`${(currentVibeQ / vibeOrder.length) * 100}%`}} />
             </div>
 
-            <p className={styles.qText}>{VIBE_QUESTIONS[currentVibeQ].q}</p>
+            <p className={styles.qText}>{vibeQ.q}</p>
 
             <div className={styles.qOptions}>
-              {VIBE_QUESTIONS[currentVibeQ].opts.map((opt, i) => (
+              {vibeQ.opts.map((opt, i) => (
                 <button key={i}
                   className={`${styles.qOpt} ${vibeSelected === i ? styles.qOptSelected : ''}`}
                   onClick={() => setVibeSelected(i)}>
@@ -1136,7 +1156,7 @@ function QuizInner() {
             <div className={styles.qNav}>
               <button className={styles.qSkip} onClick={skipVibe}>Skip this one</button>
               <button className="btn-primary" onClick={nextVibe} disabled={vibeSelected === null}>
-                {currentVibeQ + 1 === VIBE_QUESTIONS.length ? 'Finish' : 'Next'}
+                {currentVibeQ + 1 === vibeOrder.length ? 'Finish' : 'Next'}
               </button>
             </div>
           </div>
@@ -1318,9 +1338,16 @@ function QuizInner() {
               <p className={styles.resultTag}>{archetype.tag}</p>
             </div>
             <div className={styles.resultDescCard}>
-              <p className={styles.resultDesc}>{archetype.desc}</p>
+              <p className={styles.resultDesc}>{friendOnly && archetype.friendDesc ? archetype.friendDesc : archetype.desc}</p>
             </div>
-            <p className={styles.formNote}>Add a few details and verify your email to keep your type and get matched. Nothing is saved until you do.</p>
+            <button type="button" className="btn-ghost" onClick={() => void shareType(archetype.name)}
+              style={{width:'100%',justifyContent:'center',marginTop:'1rem'}}>
+              Share my type
+            </button>
+            {shareStatus && <p role="status" className={styles.formNote}>{shareStatus}</p>}
+            <p className={styles.formNote}>{friendOnly
+              ? 'Add a few details and verify your email to keep your type and meet people who fit. Nothing is saved until you do.'
+              : 'Add a few details and verify your email to keep your type and get matched. Nothing is saved until you do.'}</p>
             <button className="btn-primary" onClick={() => setScreen('details')}
               style={{width:'100%',justifyContent:'center',marginTop:'1rem'}}>
               Save my type
@@ -1380,7 +1407,7 @@ function QuizInner() {
             </div>
 
             <div className={styles.resultDescCard}>
-              <p className={styles.resultDesc}>{archetype.desc}</p>
+              <p className={styles.resultDesc}>{friendOnly && archetype.friendDesc ? archetype.friendDesc : archetype.desc}</p>
             </div>
 
             {postQuizPath && (
