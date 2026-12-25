@@ -385,8 +385,14 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
   await expect(page.getByText('2/12', {exact:true})).toBeVisible();
   await page.getByRole('button', {name:'Back',exact:true}).click();
   for (let i=0;i<12;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
+  // Friend Line-only signups get the 3 non-dating Day to day questions.
+  await expect(page.getByText('3 quick ones.')).toBeVisible();
   await page.getByRole('button', {name:'Start',exact:true}).click();
-  for (let i=0;i<6;i++) await page.getByRole('button', {name:'Skip this one',exact:true}).click();
+  await expect(page.getByText('1/3', {exact:true})).toBeVisible();
+  for (let i=0;i<3;i++) {
+    await expect(page.getByText(/dating someone|looking for\?|into someone/)).toHaveCount(0);
+    await page.getByRole('button', {name:'Skip this one',exact:true}).click();
+  }
   await page.getByRole('button', {name:'Let’s go',exact:true}).click();
   for (let i=0;i<8;i++) await page.getByRole('button', {name:'No preference',exact:true}).click();
   await expect(page.getByRole('heading', {name:/The Honest Eccentric/})).toBeVisible();
