@@ -12,12 +12,23 @@ export interface Question {
   q: string
   opts: string[]
   score: number[]
+  // Friend Line-only signups see this wording instead. Same trait, same score
+  // per option position, so types and matching are unchanged.
+  friendQ?: string
+  friendOpts?: string[]
 }
 
 export interface Archetype {
   name: string
   desc: string
+  // Shown at the reveal to Friend Line-only signups (no "your match").
+  friendDesc?: string
   tag: string
+}
+
+// The wording a given signup path sees for one core question.
+export function questionWording(q: Question, friendOnly: boolean): { q: string; opts: string[] } {
+  return friendOnly && q.friendQ && q.friendOpts ? { q: q.friendQ, opts: q.friendOpts } : { q: q.q, opts: q.opts }
 }
 
 export const DIMS: Dimension[] = [
@@ -40,6 +51,8 @@ export const QUESTIONS: Question[] = [
     dim: 'Honesty-Humility', short: 'Honesty',
     q: 'Your ex texts "hey" at 11pm. You:',
     opts: ["Leave it. I'm an adult.", '"Hey" back. Chaos is fun.', 'Screenshot first, decide later.', 'Already typing.'],
+    friendQ: 'The cashier hands you $20 too much in change. You:',
+    friendOpts: ['Hand it back. Obviously.', 'Mention it if I notice in time.', 'Depends how big the store is.', 'Free twenty.'],
     score: [4, 2, 2, 1],
   },
   {
@@ -82,6 +95,8 @@ export const QUESTIONS: Question[] = [
     dim: 'Agreeableness', short: 'Agreeableness',
     q: "First date going well. They say something confidently wrong. You:",
     opts: ["Gently correct it. Can't let it stand.", 'Ask a question that leads them there.', "Let it go. It's date one.", 'Agree. Vibes are too good.'],
+    friendQ: 'First hangout with new people is going well. Someone says something confidently wrong. You:',
+    friendOpts: ["Gently correct it. Can't let it stand.", 'Ask a question that leads them there.', "Let it go. We just met.", 'Agree. Vibes are too good.'],
     score: [3, 4, 2, 1],
   },
   {
@@ -145,6 +160,11 @@ export function relationshipStyleLabel(v: string | null | undefined): string | n
 //     user.vibes JSONB and factored into compatibilityScore at 20% weight.
 export type VibeKey = 'chronotype' | 'date_freq' | 'future' | 'comm' | 'social' | 'risk'
 
+// Day to day questions a Friend Line-only signup is asked. The dating ones
+// (date_freq, future, comm) are left out; matching already skips missing keys,
+// and the Love deep quiz asks relationship intent if they join Love later.
+export const FRIEND_VIBE_KEYS: readonly VibeKey[] = ['chronotype', 'social', 'risk']
+
 export interface VibeQuestion {
   key: VibeKey
   short: string
@@ -193,6 +213,17 @@ export const VIBE_QUESTIONS: VibeQuestion[] = [
     score: [4, 3, 2, 1],
   },
 ]
+
+// Indexes into VIBE_QUESTIONS, in the order a signup path asks them.
+export function vibeOrderFor(friendOnly: boolean): number[] {
+  return VIBE_QUESTIONS.map((_, i) => i).filter(i => !friendOnly || FRIEND_VIBE_KEYS.includes(VIBE_QUESTIONS[i].key))
+}
+
+// Record one Day to day answer at its question's index. The result always has
+// one slot per VIBE_QUESTIONS entry; questions not asked (yet) hold -1 (skip).
+export function recordVibeAnswer(answers: readonly number[], questionIndex: number, answer: number): number[] {
+  return VIBE_QUESTIONS.map((_, i) => i === questionIndex ? answer : (answers[i] ?? -1))
+}
 
 export function vibesFromAnswers(answers: number[]): Record<VibeKey, number> {
   const out: Partial<Record<VibeKey, number>> = {}
@@ -442,31 +473,37 @@ export const ARCHETYPES = [
     name: 'The Curious Realist',
     tag: 'High Openness · Grounded Honesty',
     desc: "You see the world clearly and still find it interesting. Your match can keep up intellectually and won't sugarcoat anything.",
+    friendDesc: "You see the world clearly and still find it interesting. Your people can keep up with you and won't sugarcoat anything.",
   },
   {
     name: 'The Principled Adventurer',
     tag: 'Strong Values · Genuine Curiosity',
     desc: 'Strong moral compass, real appetite for novelty. Your match challenges you without compromising who you are.',
+    friendDesc: 'Strong moral compass, real appetite for novelty. You need friends who say yes to the odd plan and keep you honest.',
   },
   {
     name: 'The Warm Skeptic',
     tag: 'High Emotionality · Selective Trust',
     desc: 'Emotionally intelligent, selectively trusting. You care deeply about the right people. Your match had to clear a bar. They did.',
+    friendDesc: 'Emotionally intelligent, selectively trusting. You care deeply about the right people, and they had to earn it.',
   },
   {
     name: 'The Grounded Optimist',
     tag: 'Conscientious · Quietly Open',
     desc: "You make things work and don't make a big deal about it. Your match appreciates reliability and won't mistake it for boring.",
+    friendDesc: "You make things work and don't make a big deal about it. You're the friend who shows up, and you want people who do too.",
   },
   {
     name: 'The Deliberate Charmer',
     tag: 'High Extraversion · Real Depth',
     desc: 'The person everyone wants at the party and the person people actually call. Your match can hold their own.',
+    friendDesc: 'The person everyone wants at the party and the person people actually call. Your people can hold their own.',
   },
   {
     name: 'The Honest Eccentric',
     tag: 'High Honesty · High Openness',
     desc: 'You say what you mean and mean something interesting. Your match has the emotional range to appreciate both.',
+    friendDesc: 'You say what you mean and mean something interesting. Your people get both.',
   },
 ]
 
