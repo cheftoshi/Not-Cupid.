@@ -1,45 +1,24 @@
 [
   {
     "facts": {
-      "id": "breakrock-book-swap-20261227",
+      "id": "adams-crafts-20261230",
       "city": "boston",
-      "title": "Book swap at Break Rock (register; $10 base plus possible fees; bring books; drinks extra)",
-      "venue": "Break Rock Brewing, 534 Victory Road, Quincy",
-      "startsAt": "2026-12-27T12:00:00-05:00",
+      "title": "Knitting and crafts circle (adult skill-sharing, not a class; bring your project)",
+      "venue": "Adams Street Library community room, 690 Adams Street, Dorchester",
+      "startsAt": "2026-12-30T14:00:00-05:00",
       "category": "arts",
-      "sourceLabel": "Break Rock Brewing / Books and Brews Boston",
-      "sourceUrl": "https://breakrockbrewing.com/event/books-brews-and-jewels/",
-      "sourceCheckedAt": "2026-12-26T17:27:55.715605+00:00",
+      "sourceLabel": "Boston Public Library",
+      "sourceUrl": "https://bpl.bibliocommons.com/v2/events/6aa1c2b34ea230006f33709d",
+      "sourceCheckedAt": "2026-12-29T13:52:54.405826+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.905Z",
-    "reviewDigest": "47e20a215b4c61bd6923ca808a6439c1ddd416ebc4a4e258843b55485167efba",
-    "publishedAt": "2026-12-26T17:28:23.916Z",
-    "expiresAt": "2026-12-27T17:00:00.000Z"
-  },
-  {
-    "facts": {
-      "id": "boudreau-chess-20261228",
-      "title": "Chess hour at Boudreau (all skill levels; drop in; not a lesson)",
-      "venue": "Boudreau Branch Library, 245 Concord Avenue, Cambridge",
-      "startsAt": "2026-12-28T17:00:00-05:00",
-      "city": "boston",
-      "category": "community",
-      "sourceLabel": "City of Cambridge / Public Library",
-      "sourceUrl": "https://www.cambridgema.gov/departments/capitalbuildingprojects/calendar/view?guid=3c59d96223f64bfc990afd9e660229f4",
-      "sourceCheckedAt": "2026-12-26T17:27:56.039207+00:00",
-      "price": null,
-      "publicAdmissionConfirmed": true,
-      "timeConfirmed": true
-    },
-    "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.916Z",
-    "reviewDigest": "ec491286b313d6af2ea2c63ac49e6303199827049d83bba491db66fa4085bf31",
-    "publishedAt": "2026-12-26T17:28:23.916Z",
-    "expiresAt": "2026-12-28T22:00:00.000Z"
+    "reviewedAt": "2026-12-29T13:54:00.487Z",
+    "reviewDigest": "fe6c40ab6974c3980e6d602ad830175e43111b9630926954725c63b987d56132",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2026-12-30T19:00:00.000Z"
   },
   {
     "facts": {
@@ -51,16 +30,16 @@
       "category": "community",
       "sourceLabel": "City of Cambridge / Public Library",
       "sourceUrl": "https://www.cambridgema.gov/departments/americanfreedmencommission/calendar/view?guid=0e875f7f18cd4223b59975a8e4067b6a",
-      "sourceCheckedAt": "2026-12-26T17:27:56.322329+00:00",
+      "sourceCheckedAt": "2026-12-29T13:52:52.688919+00:00",
       "price": null,
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.916Z",
-    "reviewDigest": "82247dd5db8f506b56f002d3d402b52806fcb49a9ae6441be83f695ebf004f43",
-    "publishedAt": "2026-12-26T17:28:23.916Z",
-    "expiresAt": "2026-12-29T17:27:56.322Z"
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "c8e12a64fbf46422d0ecdb5f6bb58670ac252bc6a9bdb56014a620293d61a837",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2026-12-31T19:30:00.000Z"
   },
   {
     "facts": {
@@ -73,15 +52,15 @@
       "price": null,
       "city": "boston",
       "sourceUrl": "https://www.meetup.com/bostonrust/events/317664739/",
-      "sourceCheckedAt": "2026-12-26T17:27:56.500541+00:00",
+      "sourceCheckedAt": "2026-12-29T13:52:52.736618+00:00",
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.916Z",
-    "reviewDigest": "8fb469577c09705544f6a1a173c3ecbef7c9c0cf1eb5062133cd30692e347ee9",
-    "publishedAt": "2026-12-26T17:28:23.916Z",
-    "expiresAt": "2026-12-29T17:27:56.500Z"
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "8b0f3fa038c6663abb0255545d57e2fbf953ecd65be36f04c8b2ecb1c030a272",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2027-01-01T13:52:52.736Z"
   },
   {
     "facts": {
@@ -93,7 +72,7 @@
       "category": "community",
       "sourceLabel": "Beantown Gamers",
       "sourceUrl": "https://www.meetup.com/boardgames-boston/events/317816918/",
-      "sourceCheckedAt": "2026-12-26T17:27:56.999120+00:00",
+      "sourceCheckedAt": "2026-12-29T13:52:52.713754+00:00",
       "price": {
         "min": 0,
         "max": 0,
@@ -103,10 +82,10 @@
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.916Z",
-    "reviewDigest": "53182ac5cf5e911c156f9618c625b014bb2cf41879610076ab229f9c9bd34791",
-    "publishedAt": "2026-12-26T17:28:23.918Z",
-    "expiresAt": "2026-12-29T17:27:56.999Z"
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "fac2b84e6753c7c96c4cff39a162217631f190c3655facaa34c1718912b52b92",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2027-01-01T13:52:52.713Z"
   },
   {
     "facts": {
@@ -123,14 +102,60 @@
       },
       "city": "boston",
       "sourceUrl": "https://www.fyamelrose.org/ukulele/",
-      "sourceCheckedAt": "2026-12-26T17:27:57.461356+00:00",
+      "sourceCheckedAt": "2026-12-29T13:52:53.744074+00:00",
       "publicAdmissionConfirmed": true,
       "timeConfirmed": true
     },
     "state": "published",
-    "reviewedAt": "2026-12-26T17:28:23.918Z",
-    "reviewDigest": "7f88287be3b9d9bb19d61d0a6bff425a18e30d4eeb4951dc81cf5ac04afa00ae",
-    "publishedAt": "2026-12-26T17:28:23.918Z",
-    "expiresAt": "2026-12-29T17:27:57.461Z"
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "5b47c8788d7bbc25f4ce08b62967f6b2a2aeaf6520ef91eb7e508931503667d8",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2027-01-01T13:52:53.744Z"
+  },
+  {
+    "facts": {
+      "id": "beginner-house-20270107",
+      "city": "boston",
+      "title": "Beginner house dance (16+; $20 class plus required membership, guest pass or $5 day pass; clean shoes)",
+      "venue": "Dance Complex, Studio 7, 536 Massachusetts Avenue, Cambridge",
+      "startsAt": "2027-01-07T18:30:00-05:00",
+      "category": "music",
+      "sourceLabel": "The Dance Complex / Sean Bjerke",
+      "sourceUrl": "https://www.dancecomplex.org/event/beginner-house-9/2027-01-07/",
+      "sourceCheckedAt": "2026-12-29T13:52:53.745883+00:00",
+      "price": null,
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "18f7387278425934a97f8f78f39dc560ca12d41a9792efceadaf436f0ed7da64",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2027-01-01T13:52:53.745Z"
+  },
+  {
+    "facts": {
+      "id": "waltham-repair-20270109",
+      "city": "boston",
+      "title": "Repair Cafe (free; bring a broken item; entry waiver required; repairs not guaranteed)",
+      "venue": "Charles River Museum, 154 Moody Street, Waltham; follow footbridge entrance signs",
+      "startsAt": "2027-01-09T11:00:00-05:00",
+      "category": "community",
+      "sourceLabel": "Waltham Repair Cafe",
+      "sourceUrl": "https://www.walthamrc.org/events",
+      "sourceCheckedAt": "2026-12-29T13:52:53.141610+00:00",
+      "price": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD"
+      },
+      "publicAdmissionConfirmed": true,
+      "timeConfirmed": true
+    },
+    "state": "published",
+    "reviewedAt": "2026-12-29T13:54:00.493Z",
+    "reviewDigest": "dfccf2df021866a792f0501cee6a48bba7afc944b9c1dd9be8c8cea7ed94bdf6",
+    "publishedAt": "2026-12-29T13:54:00.493Z",
+    "expiresAt": "2027-01-01T13:52:53.141Z"
   }
 ]
