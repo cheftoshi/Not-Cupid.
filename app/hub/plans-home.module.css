@@ -62,7 +62,7 @@
 @media(max-width:350px){.headerSketch{display:none}.header .primary{margin-right:0}.header h1{font-size:34px}}
 @media(max-width:700px){.headerSketch{width:110px;height:74px;bottom:17px}.header .primary{margin-right:108px}}
 
-.nextAction{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--h-surface);border:1px solid var(--h-border);border-left:5px solid var(--brand-teal);border-radius:16px;padding:26px;margin:0 0 28px;min-height:150px}.nextAction h2{font:600 clamp(24px,3vw,32px)/1.15 var(--font-display);letter-spacing:-.04em;margin:10px 0}.nextAction p{font-size:14px;line-height:1.6;max-width:55ch;color:var(--h-text-dim)}.nextAction button{flex-shrink:0}.secondaryInvite{align-self:flex-end;z-index:1;position:relative;background:transparent!important;color:#fff!important;border:1px solid #ffffff88!important;min-height:44px}.feed{scroll-margin-top:calc(var(--app-top-nav-height) + 20px)}@media(max-width:700px){.nextAction{align-items:stretch;flex-direction:column;padding:22px;gap:12px}.header .secondaryInvite{align-self:flex-start;margin-right:110px;font-size:13px}.header{min-height:0}}
+.nextAction{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--h-surface);border:1px solid var(--h-border);border-left:5px solid var(--brand-teal);border-radius:16px;padding:26px;margin:0 0 28px;min-height:150px}.nextAction h2{font:600 clamp(24px,3vw,32px)/1.15 var(--font-display);letter-spacing:-.04em;margin:10px 0}.nextAction p{font-size:14px;line-height:1.6;max-width:55ch;color:var(--h-text-dim)}.nextAction button{flex-shrink:0}.secondaryInvite{align-self:flex-end;z-index:1;position:relative;background:transparent;color:#fff;border:1px solid #fff;min-height:44px}.feed{scroll-margin-top:calc(var(--app-top-nav-height) + 20px)}@media(max-width:700px){.nextAction{align-items:stretch;flex-direction:column;padding:22px;gap:12px}.header .secondaryInvite{align-self:flex-start;margin-right:110px;font-size:13px}.header{min-height:0}}
 
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px}.steps li{padding:10px 6px;border-bottom:3px solid var(--h-border)}.steps [aria-current]{border-color:var(--brand-teal);font-weight:700}.stepFields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:18px}.stepFields[hidden]{display:none}.stepFields>legend{font:600 20px var(--font-display);padding:12px 0}.invitationReview{padding:22px;background:var(--h-surface-2);border:1px solid var(--h-border);border-radius:14px;overflow-wrap:anywhere}.invitationReview p{line-height:1.6}.invitationReview h3{font:600 26px var(--font-display)}
 .steps li{font-size:11px;padding:10px 2px;overflow-wrap:normal}
@@ -85,10 +85,13 @@
 .header h1 { font: 600 clamp(2rem, 4vw, 3rem)/1.15 var(--font-display); letter-spacing: -.035em; margin: 8px 0; }
 .header p { font-size: 1rem; line-height: 1.5; margin: 8px 0 0; }
 .header > div { max-width: 100%; }
-.header .secondaryInvite { min-height: 44px; padding: 8px 16px; font: 500 1rem/1.5 var(--font-ui); border-radius: 8px; background: var(--app-saffron); border-color: var(--app-saffron); color: var(--app-on-saffron); }
+.header .secondaryInvite { min-height: 44px; padding: 8px 16px; font: 500 1rem/1.5 var(--font-ui); border-radius: 8px; background: transparent; border-color: #fff; color: #fff; }
 .eyebrow { font: 500 .875rem/1.5 var(--font-ui); text-transform: none; letter-spacing: .02em; }
 .home button, .button { font-family: var(--font-ui); font-weight: 500; letter-spacing: 0; border-radius: 8px; }
 .home .primary { background: var(--app-saffron); border-color: var(--app-saffron); color: var(--app-on-saffron); }
+.home .primary:not(:disabled):hover { background: var(--blue-deep, #b52d25); border-color: var(--blue-deep, #b52d25); }
+.home .primary:disabled { opacity: 1; background: var(--app-paper); color: var(--app-ink); border-color: var(--app-muted); cursor: not-allowed; }
+.header .secondaryInvite:hover { background: #fff; color: var(--app-saffron); }
 .home .primary:focus-visible, .header .secondaryInvite:focus-visible { outline-color: var(--h-accent); }
 .header .secondaryInvite:focus-visible { outline-color: white; }
 .filters { margin: 24px 0; gap: 8px; padding: 8px; }

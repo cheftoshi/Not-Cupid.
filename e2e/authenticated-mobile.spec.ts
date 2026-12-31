@@ -1,8 +1,38 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
 
 const session = process.env.E2E_TEST_SESSION;
 if (process.env.E2E_REQUIRE_AUTH === '1' && !session) {
   throw new Error('Authenticated release checks require E2E_TEST_SESSION for a seeded non-production test account.');
+}
+
+// Measure actual computed colors on real controls, including a transparent header button.
+async function checkActionContrast(control: Locator, minimum = 4.5) {
+  await expect(control).toBeVisible();
+  const measured = await control.evaluate(el => {
+    const asRgb = (value: string) => value.match(/[\d.]+/g)?.map(Number) || [];
+    const resolveBackground = (node: Element | null): number[] => {
+      while (node) {
+        const rgb = asRgb(getComputedStyle(node).backgroundColor);
+        if (rgb.length === 3 || rgb[3] === 1) return rgb.slice(0, 3);
+        node = node.parentElement;
+      }
+      throw new Error('No opaque background found for action');
+    };
+    const luminance = (rgb: number[]) => rgb.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+      .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    const css = getComputedStyle(el), fill = resolveBackground(el), fg = asRgb(css.color);
+    const ratio = (a: number[], b: number[]) => {
+      const l = luminance(a), r = luminance(b);
+      return (Math.max(l, r) + .05) / (Math.min(l, r) + .05);
+    };
+    return { fill, fg, ratio: ratio(fill, fg), outline: css.outlineStyle,
+      outlineRatio: ratio(asRgb(css.outlineColor), resolveBackground(el.parentElement)),
+      opacity: Number(css.opacity), text: el.textContent?.trim() };
+  });
+  expect(measured.text).toBeTruthy();
+  expect(measured.opacity, 'action remains visible').toBe(1);
+  expect(measured.ratio, JSON.stringify(measured)).toBeGreaterThanOrEqual(minimum);
+  return measured;
 }
 
 test.describe('authenticated test-realm mobile path', () => {
@@ -56,6 +86,97 @@ test.describe('authenticated test-realm mobile path', () => {
       ? route.continue()
       : route.fulfill({ status: 503, json: { error: 'QA blocks outbound mutations' } }));
   });
+
+  // This catches shared fill/foreground token collisions in the actual signed-in app,
+  // not simply equal CSS strings. All publication attempts are intercepted with a mock.
+  for (const width of [390, 515, 1280]) for (const theme of ['light', 'dark']) {
+    test(`signed-in primary actions are readable at ${width}px (${theme})`, async ({ page }, testInfo) => {
+      test.setTimeout(60_000);
+      const event = { id: 'live:tm:qa-event', title: 'QA live music', venue: 'QA public theater',
+        startsAt: new Date(Date.now() + 86400000).toISOString(),
+        url: 'https://www.ticketmaster.com/event/qa', category: 'music', price: null };
+      const common = { kind: 'event', category: 'hang', area: 'Back Bay', authorName: 'QA Host',
+        authorId: 'qa', eligible: true, happens_at: event.startsAt, expires_at: '2099-01-01T00:00:00Z',
+        created_at: new Date().toISOString(), capacity: 4 };
+      const joined = { ...common, id: '00000000-0000-4000-8000-000000000901', title: 'QA joined plan',
+        isMine: true, myResponse: 'yes', responses: { yes: 2, maybe: 0, no: 0 } };
+      const available = { ...common, id: '00000000-0000-4000-8000-000000000902', title: 'QA joinable plan',
+        isMine: false, myResponse: null, responses: { yes: 1, maybe: 0, no: 0 } };
+      await page.setViewportSize({ width, height: 860 });
+      await page.addInitScript(t => localStorage.setItem('nc-theme', t), theme);
+      await page.route('**/api/friend/activities?*', route => route.fulfill({ json: {
+        activities: route.request().url().includes('scope=conversations') ? [joined] : [joined, available],
+        areas: ['Back Bay'], origin: 'Back Bay',
+      } }));
+      await page.route('**/api/date-plans?*', route => route.fulfill({ json: { activities: [], outcomes: [], preferences: [] } }));
+      await page.route('**/api/friend/events', route => route.fulfill({ json: { status: 'ready', events: [event], metro: 'boston' } }));
+      let releasePublish!: () => void;
+      const pausePublish = new Promise<void>(resolve => { releasePublish = resolve; });
+      await page.route('**/api/friend/activities', async route => {
+        await pausePublish;
+        return route.fulfill({ status: 503, json: { error: 'QA publication intentionally blocked' } });
+      });
+      await page.goto('/hub');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const invite = page.getByRole('button', { name: '＋ Invite someone', exact: true });
+      await expect(invite).toHaveAccessibleName('＋ Invite someone');
+      await checkActionContrast(invite);
+      await page.keyboard.press('Tab');
+      await invite.focus();
+      const inviteFocus = await checkActionContrast(invite);
+      expect(inviteFocus.outline).toBe('solid');
+      expect(inviteFocus.outlineRatio).toBeGreaterThanOrEqual(3);
+      await checkActionContrast(page.getByRole('button', { name: 'Open conversation', exact: true }));
+      const open = page.locator('#home-plan-' + joined.id).getByRole('button', { name: /Open chat/ });
+      await checkActionContrast(open);
+      const join = page.locator('#home-plan-' + available.id).getByRole('button', { name: 'Join plan', exact: true });
+      await checkActionContrast(join);
+      await page.getByRole('button', { name: 'Find something to do', exact: true }).click();
+      await checkActionContrast(page.locator('[data-discovery-heading] span'));
+      const heroLink = page.getByRole('link', { name: /See member plans/ });
+      await page.keyboard.press('Tab');
+      await heroLink.focus();
+      const heroFocus = await checkActionContrast(heroLink);
+      expect(heroFocus.outline).toBe('solid');
+      expect(heroFocus.outlineRatio).toBeGreaterThanOrEqual(3);
+      const eventAction = page.getByRole('button', { name: 'Find people to go with', exact: true });
+      await expect(eventAction).toHaveAccessibleName('Find people to go with');
+      await checkActionContrast(eventAction);
+      await eventAction.hover();
+      await checkActionContrast(eventAction);
+      await page.mouse.move(0, 0);
+      await page.keyboard.press('Tab');
+      await eventAction.focus();
+      const focused = await checkActionContrast(eventAction);
+      expect(focused.outline).toBe('solid');
+      expect(focused.outlineRatio).toBeGreaterThanOrEqual(3);
+      // capture only synthetic member/plan data for visual review
+      await eventAction.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: testInfo.outputPath('event-action.png') });
+
+      await eventAction.click();
+      const form = page.getByRole('form', { name: 'Create an invitation' });
+      for (let i = 0; i < 3; i++) {
+        const next = form.getByRole('button', { name: 'Continue', exact: true });
+        await checkActionContrast(next);
+        await next.click();
+      }
+      const create = form.getByRole('button', { name: 'Create invitation', exact: true });
+      await expect(create).toHaveAccessibleName('Create invitation');
+      await checkActionContrast(create);
+      await create.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: testInfo.outputPath('review-action.png') });
+      try {
+        await create.click();
+        const publishing = form.getByRole('button', { name: 'Publishing…', exact: true });
+        await expect(publishing).toBeDisabled();
+        await checkActionContrast(publishing);
+      } finally { releasePublish(); }
+      await expect(form.getByRole('alert')).toContainText('QA publication intentionally blocked');
+      await page.goto('/friends/profile');
+      await checkActionContrast(page.getByRole('button', { name: 'Save my card', exact: true }));
+    });
+  }
 
   for (const route of ['/hub', '/dashboard', '/profile', '/friends']) {
     test(`${route} is viewport-safe for a seeded test account`, async ({ page }) => {
@@ -121,6 +242,7 @@ test.describe('authenticated test-realm mobile path', () => {
     });
     await page.goto('/hub');
     await page.getByRole('button',{name:'Dates',exact:true}).click();
+    await checkActionContrast(page.getByRole('button',{name:'Accept request',exact:true}));
     await page.getByRole('button',{name:'Accept request',exact:true}).click();
     const dialog=page.getByRole('dialog',{name:'Your conversations'});
     await expect(dialog).toBeVisible();
