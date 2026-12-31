@@ -219,20 +219,27 @@ export function vibeOrderFor(friendOnly: boolean): number[] {
   return VIBE_QUESTIONS.map((_, i) => i).filter(i => !friendOnly || FRIEND_VIBE_KEYS.includes(VIBE_QUESTIONS[i].key))
 }
 
+// Completion is tracked separately from answers because an explicit skip and an
+// as-yet unasked question share the same -1 storage sentinel.
+export function missingVibeQuestions(friendOnly: boolean, completed: readonly number[]): number[] {
+  return vibeOrderFor(friendOnly).filter(i => !completed.includes(i))
+}
+
 // Record one Day to day answer at its question's index. The result always has
-// one slot per VIBE_QUESTIONS entry; questions not asked (yet) hold -1 (skip).
+// one slot per VIBE_QUESTIONS entry; unasked and skipped questions hold -1.
 export function recordVibeAnswer(answers: readonly number[], questionIndex: number, answer: number): number[] {
   return VIBE_QUESTIONS.map((_, i) => i === questionIndex ? answer : (answers[i] ?? -1))
 }
 
-export function vibesFromAnswers(answers: number[]): Record<VibeKey, number> {
+export function vibesFromAnswers(answers: readonly number[], friendOnly = false): Partial<Record<VibeKey, number>> {
   const out: Partial<Record<VibeKey, number>> = {}
-  VIBE_QUESTIONS.forEach((q, i) => {
+  for (const i of vibeOrderFor(friendOnly)) {
+    const q = VIBE_QUESTIONS[i]
     const idx = answers[i]
-    if (idx === undefined || idx < 0 || idx >= q.opts.length) return
+    if (idx === undefined || idx < 0 || idx >= q.opts.length) continue
     out[q.key] = q.score[idx]
-  })
-  return out as Record<VibeKey, number>
+  }
+  return out
 }
 
 // Human-readable label per (key, score 1..4) for display on results / profile.

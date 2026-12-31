@@ -9,7 +9,7 @@ import Wordmark from '@/components/wordmark'
 import TypeStoryCard from '@/components/type-story-card'
 import { readQuizDraft, quizDraftKey, type QuizDraft } from '@/lib/quiz-draft'
 import { suggestEmailCorrection } from '@/lib/email-typos'
-import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug, vibeOrderFor, recordVibeAnswer, questionWording } from '@/lib/quiz-data'
+import { QUESTIONS, DIMS, DIM_SHORT, VIBE_QUESTIONS, VIBE_HEADS, vibesFromAnswers, vibeLabel, validateZip, computeScores, pickArchetype, ATTACHMENT_QUESTIONS, computeAttachment, VALUES_QUESTIONS, valuesFromAnswers, RAPID_FIRE, rapidFromAnswers, PARTNER_QUESTIONS, partnerFromAnswers, typeSlug, vibeOrderFor, missingVibeQuestions, recordVibeAnswer, questionWording } from '@/lib/quiz-data'
 import type { VibeKey } from '@/lib/quiz-data'
 import { parseResponse } from '@/lib/fetch-helpers'
 import { toast } from '@/components/feedback'
@@ -175,6 +175,10 @@ function QuizInner() {
   const [answers, setAnswers] = useState<number[]>([])
   const [currentVibeQ, setCurrentVibeQ] = useState(0)
   const [vibeAnswers, setVibeAnswers] = useState<number[]>([])
+  const [vibeCompleted, setVibeCompleted] = useState<number[]>([])
+  // A path change after the reveal asks only the newly required questions.
+  // Keep this order fixed while answering it, not filtered on every render.
+  const [vibeResumeOrder, setVibeResumeOrder] = useState<number[] | null>(null)
   const [vibeSelected, setVibeSelected] = useState<number|null>(null)
   // v2: attachment (Likert 1–5) + values (single-choice)
   const [currentAttachQ, setCurrentAttachQ] = useState(0)
@@ -294,9 +298,10 @@ function QuizInner() {
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
   const friendOnly = intent === 'friends'
-  // Friend Line-only signups skip the dating Day to day questions. Answers stay
-  // aligned to VIBE_QUESTIONS by index; questions not asked are stored as skips.
-  const vibeOrder = vibeOrderFor(friendOnly)
+  // A Friend-only path asks only shared Day to day questions. Completion is
+  // separate from the score slots: -1 is also used for explicit optional skips.
+  const missingVibes = missingVibeQuestions(friendOnly, vibeCompleted)
+  const vibeOrder = vibeResumeOrder ?? vibeOrderFor(friendOnly)
   const vibeQ = VIBE_QUESTIONS[vibeOrder[currentVibeQ] ?? -1]
   const loveDeepPreferenceValid = ['m', 'f', 'b'].includes(form.seek) &&
     parseInt(form.ageMin) >= 18 && parseInt(form.ageMax) > parseInt(form.ageMin) && parseInt(form.ageMax) <= 99
@@ -304,28 +309,27 @@ function QuizInner() {
   const formValid = form.name.trim() && parseInt(form.age) >= 18 && form.gender && lovePreferenceValid &&
     emailValid && zipStatus === 'valid'
   const otpComplete = otp.every(d => d !== '')
-  const coreAnswersComplete = !!archetype &&
+  const otherCoreAnswersComplete = !!archetype &&
     answers.length === QUESTIONS.length &&
-    vibeAnswers.length === VIBE_QUESTIONS.length &&
     rapidAnswers.length === RAPID_FIRE.length
+  const coreAnswersComplete = otherCoreAnswersComplete && missingVibes.length === 0
 
   function continueFromIntent() {
     if (!intent) return
-    if (intent === 'friends') {
-      // The core users table predates Friend Line and still requires Love
-      // preference columns. Use broad, neutral defaults for Friend-first signup;
-      // if they enter Love later, the Love setup asks them to tune the profile.
-      setForm((current) => ({
-        ...current,
-        seek: current.seek || 'b',
-        ageMin: '18',
-        ageMax: '99',
-      }))
+    // Quiz first: keep the completed shared answers when changing paths from
+    // Account details. Ask any missing Day to day prompts before returning.
+    if (otherCoreAnswersComplete) {
+      if (missingVibes.length > 0) {
+        setVibeResumeOrder(missingVibes)
+        setCurrentVibeQ(0)
+        setVibeSelected(null)
+        setScreen('vibes-intro')
+      } else {
+        setScreen('details')
+      }
+    } else {
+      setScreen('quiz-intro')
     }
-    // Quiz first: new people answer and see their type before giving an email.
-    // If they already finished the questions (and came back to change path),
-    // go straight to saving.
-    setScreen(coreAnswersComplete ? 'details' : 'quiz-intro')
   }
 
   function handleZip(z: string) {
@@ -424,7 +428,7 @@ function QuizInner() {
   const submitCore = useCallback(async (finalScores: Record<string, number>, arch: ReturnType<typeof pickArchetype>, vibeAns: number[], rapidAns: number[]) => {
     try {
       // Rapid-fire ⚡ lives under vibes.rapid (light this-or-that signal).
-      const vibes = { ...vibesFromAnswers(vibeAns), rapid: rapidFromAnswers(rapidAns) }
+      const vibes = { ...vibesFromAnswers(vibeAns, intent === 'friends'), rapid: rapidFromAnswers(rapidAns) }
       const scorePayload = {
         score_honesty: finalScores['Honesty-Humility'] ?? 0,
         score_emotionality: finalScores['Emotionality'] ?? 0,
@@ -467,8 +471,13 @@ function QuizInner() {
       const res = await fetch('/api/submit', {
         method: 'POST', headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          name: form.name, age: form.age, gender: form.gender, seeking: form.seek,
-          zip: form.zip, email: form.email, age_min: parseInt(form.ageMin), age_max: parseInt(form.ageMax),
+          name: form.name, age: form.age, gender: form.gender,
+          zip: form.zip, email: form.email,
+          // Friend-only signup keeps neutral defaults for the legacy required
+          // Love columns, even if they previously entered dating preferences.
+          ...(intent === 'friends'
+            ? { seeking: 'b', age_min: 18, age_max: 99 }
+            : { seeking: form.seek, age_min: parseInt(form.ageMin), age_max: parseInt(form.ageMax) }),
           ...(refCode ? { ref: refCode } : {}),
           acquisition: readStoredAcquisition(),
           ...scorePayload,
@@ -589,11 +598,17 @@ function QuizInner() {
     const asked = vibeOrder[currentVibeQ]
     const newAnswers = recordVibeAnswer(vibeAnswers, asked, ans)
     setVibeAnswers(newAnswers)
+    setVibeCompleted(completed => completed.includes(asked) ? completed : [...completed, asked])
     setVibeSelected(null)
     if (currentVibeQ + 1 >= vibeOrder.length) {
-      setScreen('rapid-intro') // core chapter 3: rapid fire
+      if (vibeResumeOrder !== null) {
+        setVibeResumeOrder(null)
+        setScreen('details')
+      } else {
+        setScreen('rapid-intro') // core chapter 3: rapid fire
+      }
     } else { setCurrentVibeQ(q => q + 1) }
-  }, [vibeAnswers, currentVibeQ, vibeOrder])
+  }, [vibeAnswers, currentVibeQ, vibeOrder, vibeResumeOrder])
 
   function nextVibe() { if (vibeSelected !== null) advanceVibe(vibeSelected) }
   function skipVibe() { advanceVibe(-1) }
@@ -1452,7 +1467,8 @@ function QuizInner() {
                   <span className={styles.profileTitle}>Your vibes</span>
                 </div>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'.4rem'}}>
-                  {VIBE_QUESTIONS.map((vq, i) => {
+                  {vibeOrderFor(friendOnly).map(i => {
+                    const vq = VIBE_QUESTIONS[i]
                     const idx = vibeAnswers[i]
                     if (idx === undefined || idx < 0) return null
                     const score = vq.score[idx]
@@ -1496,7 +1512,24 @@ function QuizInner() {
             </div>
 
             <button className="btn-ghost"
-              onClick={() => { setScreen('intro'); setAnswers([]); setCurrentQ(0); setOtp(['','','','','','']) }}
+              onClick={() => {
+                setScreen('intro')
+                setAnswers([])
+                setCurrentQ(0)
+                setSelectedOpt(null)
+                setRestoredSelection(false)
+                setVibeAnswers([])
+                setVibeCompleted([])
+                setVibeResumeOrder(null)
+                setCurrentVibeQ(0)
+                setVibeSelected(null)
+                setRapidAnswers([])
+                setCurrentRapidQ(0)
+                setRapidSelected(null)
+                setArchetype(null)
+                setScores({})
+                setOtp(['','','','','',''])
+              }}
               style={{marginTop:'1rem',width:'100%',justifyContent:'center'}}>
               Retake the quiz
             </button>
