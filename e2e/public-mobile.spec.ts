@@ -427,3 +427,210 @@ test('type story export is a local PNG with story dimensions', async ({ page }) 
 });
 
 });
+
+test.describe('quiz path changes preserve completed answers and exact plan intent without live writes', () => {
+  test.use({ serviceWorkers: 'block' });
+  test.setTimeout(60_000);
+  const paths = {
+    Friend: { radio: /I want more people around me/, next: 'Continue with Friend Line' },
+    Love: { radio: /I want to date/, next: 'Continue with Love Line' },
+    Both: { radio: /I am open to both/, next: 'Continue with both' },
+  } as const;
+  type Path = keyof typeof paths;
+  const shared = ['chronotype', 'social', 'risk'] as const;
+  const dating = ['date_freq', 'future', 'comm'] as const;
+  const prompts = {
+    chronotype: { text: 'When are you actually the best version of yourself?', option: 'A', score: 1 },
+    date_freq: { text: "You're dating someone you like. How often do you want to see them?", option: 'B', score: 3 },
+    future: { text: 'Big-picture, what are you looking for?', option: 'C', score: 2 },
+    comm: { text: "You're into someone. Your text frequency:", option: 'D', score: 1 },
+    social: { text: 'Ideal Saturday night, honestly:', option: 'B', score: 3 },
+    risk: { text: "Someone says 'let's just go.' No plan. You:", option: 'C', score: 2 },
+  } as const;
+  type Vibe = keyof typeof prompts;
+  const order = (path: Path): readonly Vibe[] => path === 'Friend'
+    ? shared : ['chronotype', ...dating, 'social', 'risk'];
+  const plan = '00000000-0000-4000-8000-000000000901';
+  const corePlan = '/quiz?next=friends&friendPlan=' + plan + '&from=daily-activity-drop';
+  const setupPlan = '/friends/quiz?friendPlan=' + plan + '&from=daily-activity-drop';
+
+  test.beforeEach(async ({ page, baseURL }) => {
+    const sameOrigin = new URL(baseURL!).origin;
+    // All external requests, potentially mutating methods and APIs are blocked.
+    // Only the synthetic endpoints installed within these cases are allowed.
+    await page.route('**/*', route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin !== sameOrigin) return route.abort();
+      if (url.pathname.startsWith('/api/') || !['GET', 'HEAD'].includes(request.method())) {
+        return route.fulfill({ status: 503, json: { error: 'QA blocked all other API calls' } });
+      }
+      return route.continue();
+    });
+    await page.route('**/api/profile', route => route.fulfill({ status: 401, json: { error: 'Not signed in' } }));
+    await page.route('**/api/send-otp', route => route.fulfill({ json: { success: true } }));
+    await page.route('**/api/verify-otp', route => route.fulfill({ json: { success: true, needsQuiz: true } }));
+  });
+
+  async function pickPath(page: import('@playwright/test').Page, path: Path) {
+    await page.getByRole('radio', { name: paths[path].radio }).click();
+    await page.getByRole('button', { name: paths[path].next, exact: true }).click();
+  }
+  async function personality(page: import('@playwright/test').Page) {
+    await page.locator('[data-core-answer]').first().click();
+    await expect(page.getByText('2/12', { exact: true })).toBeVisible();
+    for (let i = 1; i < 12; i++) await page.getByRole('button', { name: 'Skip this one', exact: true }).click();
+  }
+  async function answerVibes(page: import('@playwright/test').Page, keys: readonly Vibe[], skips: readonly Vibe[] = []) {
+    await expect(page.getByText(keys.length + ' quick ones.', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    for (const [index, key] of keys.entries()) {
+      await expect(page.getByText(prompts[key].text, { exact: true })).toBeVisible();
+      await expect(page.getByText(`${index + 1}/${keys.length}`, { exact: true })).toBeVisible();
+      if (skips.includes(key)) {
+        await page.getByRole('button', { name: 'Skip this one', exact: true }).click();
+      } else {
+        await page.getByRole('button', { name: new RegExp('^' + prompts[key].option + ' ') }).click();
+        await page.getByRole('button', { name: index === keys.length - 1 ? 'Finish' : 'Next', exact: true }).click();
+      }
+    }
+  }
+  async function rapid(page: import('@playwright/test').Page) {
+    await page.getByRole('button', { name: 'Let’s go', exact: true }).click();
+    await page.getByRole('button', { name: /^A Instant replier/ }).click();
+    for (let i = 1; i < 8; i++) await page.getByRole('button', { name: 'No preference', exact: true }).click();
+  }
+  async function firstPass(page: import('@playwright/test').Page, path: Path, skips: readonly Vibe[] = []) {
+    await page.goto(corePlan);
+    await pickPath(page, path);
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await personality(page);
+    await answerVibes(page, order(path), skips);
+    await rapid(page);
+    await page.getByRole('button', { name: 'Save my type', exact: true }).click();
+    await page.getByLabel('First name', { exact: true }).fill('Synthetic QA');
+    await page.getByLabel('Age', { exact: true }).fill('30');
+    await page.getByLabel('How do you describe yourself?').selectOption('nb');
+    await page.getByLabel('ZIP code').fill('02116');
+    await page.getByLabel('Email', { exact: true }).fill('path-switch@example.test');
+    if (path !== 'Friend') await lovePreferences(page);
+  }
+  async function lovePreferences(page: import('@playwright/test').Page) {
+    await page.getByLabel('Who should Love Line show you?').selectOption('f');
+    await page.getByLabel('Minimum match age').fill('25');
+    await page.getByLabel('Maximum match age').fill('45');
+  }
+  async function changePath(page: import('@playwright/test').Page, path: Path, missing: readonly Vibe[] = [], skips: readonly Vibe[] = []) {
+    await page.getByRole('button', { name: 'Change my path' }).click();
+    await pickPath(page, path);
+    if (missing.length) await answerVibes(page, missing, skips);
+    // No repeat of personality, shared vibes, rapid fire or reveal.
+    await expect(page.getByLabel('First name', { exact: true })).toHaveValue('Synthetic QA');
+    await expect(page.getByLabel('Email', { exact: true })).toHaveValue('path-switch@example.test');
+    await expect(page.getByLabel('Who should Love Line show you?')).toHaveCount(path === 'Friend' ? 0 : 1);
+  }
+  async function save(page: import('@playwright/test').Page, finalPath: Path, skips: readonly Vibe[] = []) {
+    let submitted: Record<string, unknown> | undefined;
+    await page.route('**/api/submit', route => {
+      submitted = route.request().postDataJSON();
+      return route.fulfill({ json: { userId: '00000000-0000-4000-8000-000000000321', sessionCreated: true } });
+    });
+    if (finalPath !== 'Friend') await lovePreferences(page);
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Verify my email' }).click();
+    for (let i = 1; i <= 6; i++) await page.getByLabel(`Verification code digit ${i}`).fill('1');
+    await page.getByRole('button', { name: 'Confirm code' }).click();
+    await expect(page.getByRole('button', { name: 'Save story image' })).toBeVisible();
+    expect(submitted).toMatchObject({
+      score_honesty: 6, score_emotionality: 4, score_extraversion: 4,
+      score_agreeableness: 4, score_conscientiousness: 4, score_openness: 4,
+      ...(finalPath === 'Friend'
+        ? { seeking: 'b', age_min: 18, age_max: 99 }
+        : { seeking: 'f', age_min: 25, age_max: 45 }),
+    });
+    const expected = Object.fromEntries(order(finalPath).filter(key => !skips.includes(key)).map(key => [key, prompts[key].score]));
+    expect(submitted?.vibes).toEqual({ ...expected, rapid: { texter: 0 } });
+    if (finalPath === 'Friend') {
+      for (const heading of ['how often', 'looking for', 'texting']) {
+        await expect(page.getByText(heading, { exact: true })).toHaveCount(0);
+      }
+    }
+  }
+
+  // Includes all six directions and all three same-line changes.
+  for (const from of Object.keys(paths) as Path[]) {
+    for (const to of Object.keys(paths) as Path[]) {
+      test(`${from} → ${to} asks only missing vibes and saves the final path`, async ({ page }) => {
+        await firstPass(page, from);
+        await changePath(page, to, from === 'Friend' && to !== 'Friend' ? dating : []);
+        await save(page, to);
+        if (to === 'Friend') {
+          await page.route(url => url.pathname === '/friends/quiz', route => route.fulfill({ contentType: 'text/html', body: '<title>QA setup</title>' }));
+          await page.getByRole('button', { name: 'Continue to Friend setup' }).click();
+          await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(setupPlan);
+        } else if (to === 'Both') {
+          await page.route(url => url.pathname === '/quiz' && url.searchParams.get('line') === 'love', route => route.fulfill({ contentType: 'text/html', body: '<title>QA Love setup</title>' }));
+          await page.getByRole('button', { name: 'Continue to Love setup' }).click();
+          await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(corePlan + '&line=love');
+        } else {
+          // Explicit Love-only intent does not force Friend setup; it leaves
+          // the exact linked plan available via the existing alternate route.
+          await expect(page.getByRole('link', { name: 'Return to your Friend plan instead' })).toHaveAttribute('href', setupPlan);
+          await page.route(url => url.pathname === '/quiz' && url.searchParams.get('line') === 'love', route => route.fulfill({ contentType: 'text/html', body: '<title>QA Love-only setup</title>' }));
+          await page.getByRole('button', { name: 'Continue to Love setup' }).click();
+          await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/quiz?line=love');
+        }
+      });
+    }
+  }
+
+  test('explicit shared and dating skips count as complete across repeated switches', async ({ page }) => {
+    await firstPass(page, 'Friend', ['social']);
+    await changePath(page, 'Both', dating, ['future']);
+    await changePath(page, 'Friend');
+    await changePath(page, 'Love');
+    await changePath(page, 'Both');
+    await save(page, 'Both', ['social', 'future']);
+  });
+
+  test('restarting the local result retake clears completed vibe and rapid state', async ({ page }) => {
+    await firstPass(page, 'Love');
+    await changePath(page, 'Friend');
+    await save(page, 'Friend');
+    await page.getByRole('button', { name: 'Retake the quiz' }).click();
+    await pickPath(page, 'Friend');
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await personality(page);
+    await answerVibes(page, shared, shared);
+    await rapid(page);
+    await page.getByRole('button', { name: 'Save my type' }).click();
+    // Old completion indexes must not suppress the newly requested dating prompts.
+    await changePath(page, 'Both', dating, dating);
+  });
+
+  test('signed-in exact-plan retake updates the core without creating an account', async ({ page }) => {
+    let updated: Record<string, unknown> | undefined;
+    let newAccount = false;
+    await page.route('**/api/profile', route => route.fulfill({ json: { user: {
+      id: '00000000-0000-4000-8000-000000000321', name: 'Synthetic QA',
+      email: 'path-switch@example.test', age: 30, gender: 'nb', zip: '02116',
+      archetype: 'QA baseline', seeking: 'f', age_min: 25, age_max: 45,
+    } } }));
+    await page.route('**/api/quiz/update', route => {
+      updated = route.request().postDataJSON();
+      return route.fulfill({ json: { success: true } });
+    });
+    await page.route('**/api/submit', route => {
+      newAccount = true;
+      return route.fulfill({ status: 503, json: { error: 'Unexpected signup blocked' } });
+    });
+    await page.route(url => url.pathname === '/friends/quiz', route => route.fulfill({ contentType: 'text/html', body: '<title>QA retake return</title>' }));
+    await page.goto(corePlan + '&retake=1');
+    await personality(page);
+    await answerVibes(page, shared);
+    await rapid(page);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(setupPlan);
+    expect(newAccount).toBe(false);
+    expect(updated?.vibes).toEqual({ chronotype: 1, social: 3, risk: 2, rapid: { texter: 0 } });
+  });
+});
