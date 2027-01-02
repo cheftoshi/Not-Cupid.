@@ -3,8 +3,8 @@
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Inter', system-ui, -apple-system, sans-serif;
   --app-tide: #26161c;
-  --app-saffron: #26161c;
-  --app-on-saffron: #26161c;
+  --app-saffron: var(--brand-saffron, #d6392f);
+  --app-on-saffron: var(--brand-on-saffron, #ffffff);
   --app-paper: var(--h-surface, #ffffff);
   --app-line: var(--h-border, #d3ddd4);
   --app-ink: var(--h-text, #26161c);
